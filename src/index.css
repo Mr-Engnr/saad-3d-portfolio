@@ -939,13 +939,6 @@ ul {
   .hero-trust-dot {
     display: none;
   }
-  /* The name drops to its own line, so it needs no separator. */
-  .hero-quote-by {
-    display: block;
-  }
-  .hero-quote-by::before {
-    content: none;
-  }
   /* The <details> menu takes over on phones. */
   .menu-button {
     display: flex;
@@ -2425,6 +2418,13 @@ ul {
   }
   .hero-description {
     font-size: 16px;
+  }
+  /* The name drops to its own line, so it needs no separator. */
+  .hero-quote-by {
+    display: block;
+  }
+  .hero-quote-by::before {
+    content: none;
   }
   .piece-map {
     margin-inline: -20px;
