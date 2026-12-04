@@ -16,6 +16,10 @@ const FADE_TARGETS = [
   ".web-builds-cta",
   ".experience-row",
   ".review-summary",
+  ".review-card",
+  ".process-heading",
+  ".process-step",
+  ".process-cta",
   ".about-layout > *",
   ".contact-section > *",
 ];

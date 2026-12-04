@@ -9,12 +9,28 @@ const navigation = [
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
-function NavigationLinks() {
-  return navigation.map(({ label, href }) => (
-    <a key={label} href={href}>
-      {label}
-    </a>
-  ));
+// `menu` adds the resume, which the header button no longer carries, to the
+// phone menu only (the desktop row has no room for a fifth link at 768px).
+function NavigationLinks({ menu = false }) {
+  return (
+    <>
+      {navigation.map(({ label, href }) => (
+        <a key={label} href={href}>
+          {label}
+        </a>
+      ))}
+      {menu && (
+        <a
+          href={site.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Resume PDF (opens in a new tab)"
+        >
+          Resume <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </>
+  );
 }
 export default function Navbar() {
   return (
@@ -29,12 +45,12 @@ export default function Navbar() {
           </div>
           <a
             className="button button-small"
-            href={site.resume}
+            href={site.calendly}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View resume PDF (opens in a new tab)"
+            aria-label="Book a call (opens in a new tab)"
           >
-            Resume
+            Book a call
             <Arrow />
           </a>
           <details className="mobile-navigation">
@@ -52,7 +68,7 @@ export default function Navbar() {
               </svg>
             </summary>
             <div className="nav-links">
-              <NavigationLinks />
+              <NavigationLinks menu />
             </div>
           </details>
         </div>

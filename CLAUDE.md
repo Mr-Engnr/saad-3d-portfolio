@@ -52,14 +52,15 @@ src/
   constants/index.js    ALL content data: blackRockCaseStudy, fxTradingAgent, aiProducts, clientProjects (web builds),
                         automationProjects, projects, additionalProjects, experiences, reviewSummary, reviews
   components/
-    Navbar.jsx          Sticky header: wordmark, desktop links (`navigation` array), Resume button, <details> mobile menu
-    Hero.jsx            Centred hero: eyebrow, H1, subline, CTA row (button + Resume text link), trust line; soft glow (.hero::before)
+    Navbar.jsx          Sticky header: wordmark, desktop links (`navigation` array), Book a call button (Calendly), <details> mobile menu (adds Resume)
+    Hero.jsx            Centred hero: eyebrow, H1, subline, CTA row (Book a call button + Resume text link), trust line (portrait, rating, one short review); soft glow (.hero::before)
     CaseStudy.jsx       01 Flagship launch (Black Rock Electric, #black-rock-electric): big title + one line, piece map (CSS radio group)
                         driving laptop/phone device frames, facts row, <details> full case study (Problem, Key features)
     AISystems.jsx       02 AI Systems: FX Trading Agent case study (NDA wording) + product cards (feature rows / compact)
     Carousel.jsx        Static scroll-snap screenshot carousel (used by AI product feature rows with a `gallery`; none at the moment)
     WebBuilds.jsx       03 Web builds: three open client-website cards (browser-frame screenshot, 2-image CSS radio switch, lightbox)
-    Testimonials.jsx    Client feedback: CSS marquee of Fiverr reviews (duplicated, aria-hidden copy)
+    Testimonials.jsx    Reviews (#reviews): three still cards for build work (`reviews` with `build: true`), directly under the flagship
+    Process.jsx         How working with me works (#process): three steps (`processSteps`) and the second Book a call button
     AutomationSystems.jsx 04 AI Automation Systems: grid of ProjectCard
     Works.jsx           05 Engineering Projects: grid of ProjectCard + "More Projects" links
     Experience.jsx      06 Experience timeline
@@ -104,17 +105,18 @@ Defined in `src/App.jsx`. The number in the heading eyebrow is hard-coded per co
 | — | Header / nav | — | `Navbar.jsx` | `site.js` |
 | — | Hero | `#top` | `Hero.jsx` | `site.js`, `reviewSummary` |
 | 01 | Flagship launch: Black Rock Electric | `#black-rock-electric` (opens the full case study); its heading is `#work` (nav target, does not open it) | `CaseStudy.jsx` | `blackRockCaseStudy` |
+| — | Reviews (three still cards, build work only) | `#reviews` | `Testimonials.jsx` | `reviews` (`build: true`), `reviewSummary` |
+| — | How working with me works + Book a call | `#process` | `Process.jsx` | `processSteps`, `site.js` |
 | 02 | AI Systems | `#ai-systems` (FX `#fx-trading-agent`) | `AISystems.jsx` | `fxTradingAgent`, `aiProducts` (published only) |
 | 03 | Web builds (open, three cards) | `#client-work` | `WebBuilds.jsx` | `clientProjects` |
 | 04 | AI Automation Systems | `#automation-systems` | `AutomationSystems.jsx` | `automationProjects` |
 | 05 | Engineering Projects | `#technical-work` | `Works.jsx` | `projects`, `additionalProjects` |
-| 06 | Experience | `#experience` | `Experience.jsx` | `experiences` |
-| — | Client feedback / reviews | `#reviews` | `Testimonials.jsx` | `reviews`, `reviewSummary` |
+| 06 | Experience | `#experience` | `Experience.jsx` | `experiences`, `experienceNote` |
 | 07 | About | `#about` | `About.jsx` | inline copy |
 | 08 | Contact | `#contact` | `Contact.jsx` | `site.js` |
 | — | Footer | — | `Footer.jsx` | inline |
 
-Nav links (`navigation` array in `Navbar.jsx`): Work `#work` (the flagship heading, start of the case study and project sections), Experience `#experience`, About `#about`, Contact `#contact`, plus the Resume button. They fit inline down to 768px; at ≤767px the nav uses the `<details>` menu (panel at `top: 70px`). Hero: View case study (`#black-rock-electric`, button) and Resume ↗ (PDF, plain text link); trust line = portrait + "4.9 from 43 Fiverr reviews" (`#reviews`) · "Also coaching founders on Claude Code" (`#contact`). Social links live in Contact and the footer, not the hero. A hash that targets a section containing a `<details>` opens it (`src/navigation.js`). If you add or reorder a numbered section, renumber the `number=` props, the case study eyebrow (hard-coded `01` in `CaseStudy.jsx`), and the Contact eyebrow (`08 / Let's talk` in `Contact.jsx`).
+Nav links (`navigation` array in `Navbar.jsx`): Work `#work` (the flagship heading, start of the case study and project sections), Experience `#experience`, About `#about`, Contact `#contact`, plus the Book a call button (Calendly). They fit inline down to 768px; at ≤767px the nav uses the `<details>` menu (panel at `top: 70px`), which also carries Resume. Hero: Book a call (Calendly, the page's primary action, filled button) and Resume ↗ (PDF, plain text link); trust line = portrait + "4.9 from 43 Fiverr reviews" (`#reviews`) · one short build-work review with the reviewer's username (the review with `short` in `reviews`). Book a call appears four times: header, hero, after the process steps, contact. Social links live in Contact and the footer, not the hero. A hash that targets a section containing a `<details>` opens it (`src/navigation.js`). If you add or reorder a numbered section, renumber the `number=` props, the case study eyebrow (hard-coded `01` in `CaseStudy.jsx`), and the Contact eyebrow (`08 / Let's talk` in `Contact.jsx`).
 
 ## 5. Adding a project card
 
@@ -227,13 +229,15 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 
 **Breakpoints** (desktop-first `max-width`): `1023px` (tablet), `767px` (mobile: single column, menu becomes `<details>`), `359px` (very small). `min-width: 1440px` (taller hero) and `1920px` (wider container).
 
-**Motion:** calm. Scroll reveals (`src/reveal.js`): fade + rise 24px, 560–620ms, `--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1)`, 70ms sibling stagger (max 280ms), once; only for elements below the first screen, never nested, off under reduced motion; anything at or above the viewport is shown on scroll (fast scrolls, End key, hash jumps never leave hidden content) and everything is shown in print; the device stage only rises (transform, 14px, 500ms) so it is never hidden. Piece switch: 450ms transform-only. Hover/press: 0.18–0.2s color/background, `scale(0.985)` on map pieces. Other transitions: 0.18–0.2s `ease` color/border/background. Client preview lifts `translateY(-3px)` on hover. Text-link arrows nudge `translate(2px,-2px)`. Reviews marquee runs 70s linear and pauses on hover/focus; it becomes a scroll-snap row on mobile. `prefers-reduced-motion` disables all animation/transition and smooth scroll. No JS animation.
+**Motion:** calm. Scroll reveals (`src/reveal.js`): fade + rise 24px, 560–620ms, `--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1)`, 70ms sibling stagger (max 280ms), once; only for elements below the first screen, never nested, off under reduced motion; anything at or above the viewport is shown on scroll (fast scrolls, End key, hash jumps never leave hidden content) and everything is shown in print; the device stage only rises (transform, 14px, 500ms) so it is never hidden. Piece switch: 450ms transform-only. Hover/press: 0.18–0.2s color/background, `scale(0.985)` on map pieces. Other transitions: 0.18–0.2s `ease` color/border/background. Client preview lifts `translateY(-3px)` on hover. Text-link arrows nudge `translate(2px,-2px)`. Reviews do not move: three still cards in a 3-column grid, and a swipeable scroll-snap row at ≤767px (no auto-scroll). `prefers-reduced-motion` disables all animation/transition and smooth scroll. No JS animation.
 
 **Carousel:** `.carousel` (column: viewport, controls), `.carousel-viewport` (scroll-snap x mandatory, `scroll-snap-stop: always`, hidden scrollbar, focusable with accent focus ring, smooth scroll only under `prefers-reduced-motion: no-preference`), `.carousel-frame` (16:10, `#202023`), `figcaption` 13px muted, `.carousel-controls` hidden until `.is-ready`, `.carousel-button` 44×44 with the button border `#4a494e` / hover `#242327` / active `#29282d`, disabled at 0.35 opacity, counter in tabular numerals. A global `.visually-hidden` utility now exists. Feature rows: `.product-feature`, `.product-media` (`#202023` well, 1px divider), `.product-highlights`, `.product-stack`, `.product-pieces` (`--bg` band, 220px name column, 1px row dividers).
 
 **Hero height budget:** the top of the flagship laptop must show in the first screen at 1440×800 and 1366×768 (measured: 56px and 42px visible). Anything added to the hero or the launch head has to give that height back.
 
-**Hero CTA + trust:** `.hero-ctas` (primary button + `.hero-text-link` Resume ↗), `.hero-trust` (13px muted: 28px portrait + rating link, a `·` separator hidden on mobile, coaching link). Measured first screen: laptop top visible by 213px at 1440×900 and 96px at 1366×768.
+**Hero CTA + trust:** `.hero-ctas` (primary Book a call button + `.hero-text-link` Resume ↗), `.hero-trust` (13px muted: 28px portrait + rating link, a `·` separator hidden on mobile, `.hero-quote` = one short review in `<q>` + `.hero-quote-by` username). The subline is two lines on desktop (three on phones). Measured first screen: laptop top visible by 185px at 1440×900, 85px at 1440×800 and 69px at 1366×768.
+
+**Reviews + process:** `.review-grid` (3 columns; swipe row at ≤767px), `.review-card` (surface, 1px border). `.process-layout` (heading + button in a 320px left column, `.process-steps` on the right; ≤1023px heading and button share a row above the steps; ≤767px heading, steps as rows, full-width button), `.process-step` (1px top hairline, accent `.process-number`, h3 20px, 14px muted line). These two sections have no eyebrow and use reduced section padding so the page did not grow. `.experience-note` is the one-line footer of the experience list.
 
 **Scrollbar:** thin, `--bg` track, `#3a3940` thumb with a 3px `--bg` border, lavender on hover (`::-webkit-scrollbar*`). Firefox gets `scrollbar-color` inside `@supports (-moz-appearance: none)` only, because a standard `scrollbar-color` overrides the WebKit pseudo-elements in Chrome 121+.
 
@@ -295,7 +299,7 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 - Game Bidding Platform: https://github.com/Mr-Engnr/game-bidding-platform
 - Enterprise Network Architecture: https://drive.google.com/drive/folders/1ItlTgba5bN4Yqpol6YGLm_LpkWXPISPN?usp=sharing
 
-**Other content:** 4 experience entries (Data Pilot, Manafa Technologies, Exarta Labs, ACM UET Lahore). 10 Fiverr reviews quoted verbatim (summary: 4.9 avg / 43 reviews). Socials, resume, and Calendly are in `site.js`.
+**Other content:** 3 experience entries (AI Engineer at Black Rock Electric first, Data Pilot, ACM UET Lahore) plus one line for the two campus ambassador roles (`experienceNote`). 10 Fiverr reviews in the data, quoted verbatim (summary: 4.9 avg / 43 reviews); the page shows the three marked `build: true`, and the hero shows the one with `short`. Process steps (`processSteps`) are owner-provided: free 30-minute call, fixed-scope build, launch and support. Socials, resume, and Calendly are in `site.js`.
 
 ## 9. Rules
 
@@ -327,3 +331,4 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 - 2026-11-18: Hero and first screen simplified: hero = eyebrow, H1, subline, CTA (button + Resume text link), trust line; socials and the "What I build with" row removed (`Capabilities.jsx` deleted). Flagship title about 65% of the hero H1; section and card titles scaled under it. Nav: Work, Experience, About, Contact + Resume (Work → `#work` on the flagship heading; AI Systems is now `#ai-systems`; menu only ≤767px). One page tone, one card surface (`#1c1c1f`), no muted bands. Glow a little stronger.
 - 2026-11-18: Cleanup. Customer-support screenshots re-cut without the browser address bar and with the mock customer's name blurred. EIDOPHOR Voice hidden (`published: false`) until it has highlights, a stack and a link.
 - 2026-11-18: Web builds upgraded (branch `web-builds`): now section 03, open, directly under AI Systems (Automation → 04, Engineering → 05). Three small cards with fresh 1440×900 captures (hero + one inner section each, `public/images/web/`), a two-image CSS radio switch, the shared lightbox, and a hover loop on the 8K AI Films card (`src/hoverloop.js`, `public/video/`). The collapsed `<details>` row and the old 1280×900 previews are gone; `#client-work` stays as the section id.
+- 2026-12-04: Conversion pass (branch `web-builds`), from a blind comparison against a clean-room build. Book a call is the primary action: hero button and header button (Resume stays as the hero text link and joins the phone menu). Hero copy: "AI that runs your repeat work." with a two-line subline; trust line gains one short build-work review. The auto-scrolling reviews row is gone: three still review cards sit directly under the flagship, followed by a three-step process block (`Process.jsx`, `processSteps`) and a second Book a call. Experience leads with AI Engineer at Black Rock Electric; the campus ambassador roles are one line. The Black Rock website slide has its location blurred in the eyebrow and headline. Page length is the same or shorter at every checked width.

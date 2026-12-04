@@ -140,7 +140,7 @@ export const blackRockCaseStudy = {
           frame: "laptop",
           src: "black-rock/1-website",
           caption: "The public website, blackrockelectric.pro.",
-          alt: "Black Rock Electric website homepage with the headline “Your Reliable Electrician in Summit County” and a contact form",
+          alt: "Black Rock Electric website homepage with a headline and a contact form; the location is blurred",
         },
       ],
     },
@@ -501,29 +501,20 @@ export const additionalProjects = [
 
 export const experiences = [
   {
+    role: "AI Engineer",
+    company: "Black Rock Electric",
+    date: "Sep 2026 – Present",
+    points: [
+      "Building the contractor’s website, custom crew portal, and building monitoring as connected pieces.",
+    ],
+  },
+  {
     role: "AI & Data Science Intern",
     company: "Data Pilot",
     date: "Jan 2026 – Present",
     points: [
       "Developing an AI email generation system with a focus on personalization.",
       "Implemented prompt optimization and backend integration for scalable AI deployment.",
-    ],
-  },
-  {
-    role: "Campus Ambassador",
-    company: "Manafa Technologies",
-    date: "Dec 2025 – Present",
-    points: [
-      "Representing Manafa Technologies on campus through student outreach and community engagement.",
-    ],
-  },
-  {
-    role: "Campus Ambassador",
-    company: "Exarta Labs",
-    date: "Feb 2025 – Jun 2025",
-    points: [
-      "Promoted AI and 3D e-commerce applications through campus and online campaigns.",
-      "Contributed to PODS beta testing with UI and UX feedback ahead of launch.",
     ],
   },
   {
@@ -536,9 +527,31 @@ export const experiences = [
   },
 ];
 
+// Shown as one short line under the experience list.
+export const experienceNote =
+  "Also: Campus Ambassador for Manafa Technologies (Dec 2025 – Present) and Exarta Labs (Feb – Jun 2025).";
+
+// How an engagement runs (owner-provided steps). Rendered after the reviews.
+export const processSteps = [
+  {
+    title: "Free 30-minute call",
+    detail: "We talk through what you want built. You leave with a plan.",
+  },
+  {
+    title: "Fixed-scope build",
+    detail: "We agree the scope before I start, then I build it.",
+  },
+  {
+    title: "Launch and support",
+    detail: "I ship it and stay on to support it.",
+  },
+];
+
 // Client reviews quoted from the owner's public Fiverr profile. Text is
 // verbatim; longer reviews are trimmed to an opening excerpt. Reviews left by
-// the owner's own account are intentionally excluded.
+// the owner's own account are intentionally excluded. `build: true` marks a
+// review of build work (not coaching): those are the three still cards under
+// the flagship. `short` is a whole sentence from the quote, used in the hero.
 export const reviewSummary = {
   count: 43,
   average: "4.9",
@@ -550,14 +563,17 @@ export const reviews = [
     country: "United States",
     rating: 5,
     gig: "AI web application",
+    build: true,
+    short: "Saad exceeded my expectations from start to finish.",
     quote:
-      "Saad exceeded my expectations from start to finish. His expertise in AI and web development is outstanding. He helped me build a web application using Claude AI with ChatGPT API integration.",
+      "Saad exceeded my expectations from start to finish. His expertise in AI and web development is outstanding.",
   },
   {
     name: "violetquark",
     country: "United States",
     rating: 5,
     gig: "Job search automation",
+    build: true,
     quote:
       "I hired Saad to set up an automated job search workflow, and it's the best investment I've made in my search.",
   },
@@ -566,6 +582,7 @@ export const reviews = [
     country: "United States",
     rating: 5,
     gig: "Fintech startup website",
+    build: true,
     quote:
       "Saad was very helpful in walking me through step by step by creating a website for my Fintech startup and deploying it using Claude and Render.",
   },

@@ -1,4 +1,4 @@
-import { experiences } from "../constants";
+import { experiences, experienceNote } from "../constants";
 import { SectionHeading } from "./Shared";
 export default function Experience() {
   return (
@@ -23,6 +23,7 @@ export default function Experience() {
             </div>
           </article>
         ))}
+        <p className="experience-note">{experienceNote}</p>
       </div>
     </section>
   );

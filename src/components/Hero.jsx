@@ -1,11 +1,13 @@
 import { Arrow } from "./Shared";
-import { reviewSummary } from "../constants";
+import { reviews, reviewSummary } from "../constants";
 import { site, asset } from "../site";
 
 // Centred hero: eyebrow, headline, subline, CTA row, trust line. Kept short so
 // the flagship title and the top of its laptop show in the first screen at
 // 1440x900 and 1366x768. The soft glow behind the headline is the page's only
 // gradient (.hero::before).
+const heroReview = reviews.find((review) => review.short);
+
 export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -14,16 +16,22 @@ export default function Hero() {
           Computer engineer <span aria-hidden="true">·</span> AI & Automation
         </p>
         <h1 id="hero-title">
-          I build AI systems that run <span>real businesses.</span>
+          AI that runs your <span>repeat work.</span>
         </h1>
         <p className="hero-description">
-          From crew portals to live building monitoring, I design, build and
-          ship the whole system.
+          I design, build and ship AI systems for founders and small businesses:
+          crew portals, live monitoring, agents and voice.
         </p>
         <div className="hero-ctas">
-          <a className="button button-primary" href="#black-rock-electric">
-            View case study
-            <Arrow diagonal={false} />
+          <a
+            className="button button-primary"
+            href={site.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book a call (opens in a new tab)"
+          >
+            Book a call
+            <Arrow />
           </a>
           <a
             className="hero-text-link"
@@ -35,7 +43,7 @@ export default function Hero() {
             Resume <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p className="hero-trust">
+        <div className="hero-trust">
           <a className="hero-proof" href="#reviews">
             <img
               className="hero-portrait"
@@ -51,8 +59,11 @@ export default function Hero() {
           <span className="hero-trust-dot" aria-hidden="true">
             ·
           </span>
-          <a href="#contact">Also coaching founders on Claude Code</a>
-        </p>
+          <p className="hero-quote">
+            <q>{heroReview.short}</q>{" "}
+            <span className="hero-quote-by">{heroReview.name}</span>
+          </p>
+        </div>
       </div>
     </section>
   );

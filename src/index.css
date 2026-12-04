@@ -717,18 +717,12 @@ ul {
 .footer .text-link {
   font-size: 11px;
 }
-.testimonials {
-  overflow: hidden;
-}
 .testimonials-heading {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 24px;
-  margin-bottom: 40px;
-}
-.testimonials-heading .eyebrow {
-  margin-bottom: 18px;
+  margin-bottom: 32px;
 }
 .testimonials-heading h2 {
   font-size: clamp(28px, 3.2vw, 40px);
@@ -747,39 +741,15 @@ ul {
 .review-summary .text-link svg {
   width: 14px;
 }
-.marquee {
-  --marquee-gap: 20px;
-  --marquee-duration: 70s;
-  position: relative;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-.marquee-track {
-  display: flex;
-  gap: var(--marquee-gap);
-  width: max-content;
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
   list-style: none;
   padding: 0;
   margin: 0;
-  animation: marquee var(--marquee-duration) linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(calc(-50% - var(--marquee-gap) / 2));
-  }
 }
 .review-card {
-  width: 340px;
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   padding: 24px;
@@ -816,9 +786,132 @@ ul {
   font-size: 12px;
   color: var(--muted);
 }
+/* Process (components/Process.jsx): three steps on hairlines, then a button.
+   Sits directly under the reviews, so it carries no top padding of its own. */
+/* Reviews and process read as one group under the flagship: the reviews sit
+   closer to it, and the process follows without a full section gap. */
+.section.testimonials {
+  padding-top: calc(var(--section-space) * 0.4);
+  padding-bottom: calc(var(--section-space) * 0.5);
+}
+.section.process {
+  padding-top: 0;
+  padding-bottom: calc(var(--section-space) * 0.5);
+}
+/* Heading and button in a left column, steps on the right (the experience
+   section's 320px | 1fr split). Below 1024px: heading, steps, button. */
+.process-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-areas:
+    "head steps"
+    "cta steps";
+  grid-template-rows: auto 1fr;
+  column-gap: 48px;
+}
+.process-heading {
+  grid-area: head;
+}
+.process-steps {
+  grid-area: steps;
+}
+.process-cta {
+  grid-area: cta;
+}
+.process-heading h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.process-step {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.process-number {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  font-variant-numeric: tabular-nums;
+}
+.process-step h3 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+.process-step p {
+  max-width: 34ch;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.process-cta {
+  margin-top: 28px;
+}
+.experience-note {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
 @media (max-width: 1023px) {
   .container {
     width: calc(100% - 56px);
+  }
+  .review-grid {
+    gap: 12px;
+  }
+  .review-card {
+    padding: 18px;
+  }
+  .review-card blockquote {
+    margin: 10px 0 14px;
+  }
+  .review-card footer {
+    padding-top: 12px;
+  }
+  .testimonials-heading {
+    margin-bottom: 28px;
+  }
+  /* Heading and button share a row; the steps run underneath. */
+  .process-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head cta"
+      "steps steps";
+    grid-template-rows: none;
+    align-items: center;
+    row-gap: 18px;
+  }
+  .process-cta {
+    margin-top: 0;
+  }
+  /* Number beside the title, so each step is two lines shorter. */
+  .process-step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+    padding-top: 16px;
+  }
+  .process-number {
+    margin: 7px 0 0;
+  }
+  .process-step p {
+    grid-column: 1 / -1;
+  }
+  .section.testimonials {
+    padding-top: calc(var(--section-space) * 0.3);
+  }
+  .process-steps {
+    gap: 20px;
   }
   .experience-section {
     grid-template-columns: 1fr;
@@ -845,6 +938,13 @@ ul {
   }
   .hero-trust-dot {
     display: none;
+  }
+  /* The name drops to its own line, so it needs no separator. */
+  .hero-quote-by {
+    display: block;
+  }
+  .hero-quote-by::before {
+    content: none;
   }
   /* The <details> menu takes over on phones. */
   .menu-button {
@@ -919,34 +1019,72 @@ ul {
   .testimonials-heading {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
-    margin-bottom: 28px;
+    gap: 12px;
+    margin-bottom: 20px;
   }
   .review-summary {
     text-align: left;
     max-width: none;
   }
-  .marquee {
-    mask-image: none;
-  }
-  .marquee-track {
-    animation: none;
-    width: auto;
+  /* Reviews: a still, swipeable row (no auto-scroll), so three cards cost
+     one card of height. */
+  .review-grid {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 0 20px 4px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-inline: 20px;
-    padding-bottom: 8px;
+    scroll-padding-inline: 20px;
     scrollbar-width: none;
   }
-  .marquee-track::-webkit-scrollbar {
+  .review-grid::-webkit-scrollbar {
     display: none;
   }
   .review-card {
+    flex: none;
     width: min(300px, 82vw);
     scroll-snap-align: start;
   }
-  .review-card[aria-hidden] {
-    display: none;
+  .process-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "steps"
+      "cta";
+    row-gap: 12px;
+  }
+  .section.testimonials {
+    padding-top: 8px;
+  }
+  .section.process {
+    padding-bottom: calc(var(--section-space) * 0.25);
+  }
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .process-step {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 8px;
+    padding-block: 12px;
+  }
+  .process-step p {
+    grid-column: 2;
+  }
+  .testimonials-heading h2,
+  .process-heading h2 {
+    font-size: min(28px, 6.6vw);
+  }
+  .process-step h3 {
+    font-size: 18px;
+  }
+  .process-step p {
+    max-width: none;
+    margin-top: 2px;
+  }
+  .process-cta .button {
+    width: 100%;
   }
   .technical-grid {
     grid-template-columns: 1fr;
@@ -1057,18 +1195,6 @@ ul {
   .client-preview:hover,
   .text-link:hover svg {
     transform: none;
-  }
-  .marquee {
-    mask-image: none;
-  }
-  .marquee-track {
-    width: auto;
-    overflow-x: auto;
-    padding-inline: max(20px, calc((100% - 1200px) / 2));
-    padding-bottom: 8px;
-  }
-  .review-card[aria-hidden] {
-    display: none;
   }
 }
 
@@ -1708,6 +1834,16 @@ ul {
 }
 .hero-trust a:hover {
   color: var(--text);
+}
+.hero-quote {
+  line-height: 1.5;
+}
+.hero-quote q {
+  color: #bdbcc2;
+}
+.hero-quote-by::before {
+  content: "· ";
+  color: #4a494e;
 }
 .hero-trust-dot {
   color: #4a494e;
