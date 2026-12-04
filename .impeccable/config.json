@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "docs-private/concepts/**"
+    ],
     "ignoreValues": [
       {
         "rule": "overused-font",
