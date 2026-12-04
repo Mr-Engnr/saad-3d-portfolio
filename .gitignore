@@ -46,3 +46,6 @@ audit/
 
 # Client-private notes (facts, rules, provenance). Local only, never commit.
 docs-private/
+
+# Impeccable design hook: keep the shared config, ignore the per-session cache
+.impeccable/hook.cache.json

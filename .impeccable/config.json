@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-04T16:08:10.789Z",
+        "reason": "Project rule in CLAUDE.md: Inter only, no new fonts; user asked on 2026-12-04 to keep the current design system"
+      }
+    ]
+  }
+}
