@@ -479,7 +479,7 @@ ul {
 .technical-card-featured {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
 }
 .technical-card-featured > .technical-image {
   aspect-ratio: 3 / 4;
@@ -490,7 +490,7 @@ ul {
   padding: 36px;
 }
 .technical-card-featured h3 {
-  font-size: 30px;
+  font-size: 26px;
 }
 .technical-card-wide {
   grid-column: 1 / -1;
@@ -512,14 +512,30 @@ ul {
   border-top: 1px solid var(--line);
 }
 .project-details summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 20px 28px;
   min-height: 44px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 500;
   color: var(--text);
+  list-style: none;
+  transition: color 0.18s ease;
+}
+.project-details summary::-webkit-details-marker {
+  display: none;
 }
 .project-details summary:hover {
   color: var(--accent);
+}
+.project-details[open] .case-chevron {
+  transform: rotate(180deg);
+}
+.project-details[open] .label-closed,
+.project-details:not([open]) .label-open {
+  display: none;
 }
 .project-details summary:focus-visible {
   outline: 2px solid var(--accent);
@@ -584,24 +600,56 @@ ul {
   margin-top: 10px;
 }
 .additional-work {
+  margin-top: 48px;
+}
+.engineering-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   border-bottom: 1px solid var(--line);
-  padding-block: 30px;
-  display: flex;
+}
+.engineering-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 8px 32px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
 }
-.additional-work > p {
-  font-size: 12px;
+.engineering-copy h3 {
+  font-size: 20px;
+}
+.engineering-copy p {
+  font-size: 15px;
+  color: #bdbcc2;
+  margin-top: 6px;
+  max-width: 680px;
+}
+.engineering-copy .engineering-stack {
+  font-size: 13px;
   color: var(--muted);
+  margin-top: 8px;
 }
-.additional-work > div {
+.engineering-row .text-link {
+  font-size: 13px;
+}
+.engineering-more {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  align-items: center;
+  gap: 4px 28px;
+  padding-top: 18px;
 }
-.additional-work .text-link {
-  font-size: 12px;
+.engineering-more ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.engineering-more .text-link {
+  font-size: 13px;
 }
 .experience-section {
   padding-top: 16px;
@@ -1125,6 +1173,9 @@ ul {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
+  .technical-card-featured > .technical-image {
+    aspect-ratio: 4 / 3;
+  }
   .technical-card-featured > .technical-copy {
     padding: 24px;
   }
@@ -1148,13 +1199,28 @@ ul {
     border-top: 1px solid var(--line);
   }
   .additional-work {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
+    margin-top: 36px;
   }
-  .additional-work > div {
+  .engineering-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-block: 20px 12px;
+  }
+  .engineering-copy h3 {
+    font-size: 18px;
+  }
+  .engineering-copy p {
+    font-size: 14px;
+  }
+  .engineering-row .text-link {
+    justify-self: start;
+  }
+  .engineering-more {
     flex-direction: column;
-    gap: 0;
+    align-items: flex-start;
+  }
+  .engineering-more ul {
+    flex-direction: column;
   }
   .experience-section {
     padding-top: 0;

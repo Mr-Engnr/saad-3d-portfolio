@@ -467,15 +467,15 @@ export const automationProjects = [
   },
 ];
 
+// Engineering background (section 05). Hydroponics is the one visual card;
+// the rest render as a compact text list in Works.jsx (no preview images).
 export const projects = [
   hydroponicsProject,
   {
     name: "Fighter Jet CNN Classifier",
     category: "Computer vision",
-    image: "classifier",
-    alt: "Fighter jet image classification project preview",
     description:
-      "A convolutional neural network for classifying fighter jet images, with a Streamlit interface for trying the model.",
+      "A convolutional neural network that classifies fighter jet images, with a Streamlit app for trying the model.",
     tags: ["Python", "TensorFlow", "CNN", "Streamlit"],
     linkLabel: "View repository",
     url: "https://github.com/Mr-Engnr/fighterjet-cnn-classifier",
@@ -483,22 +483,21 @@ export const projects = [
   {
     name: "Chicago Crime ETL Pipeline",
     category: "Data engineering",
-    image: "chicago",
-    alt: "Chicago Crime ETL Pipeline project overview",
+    // Power BI is future work per the repo README, so it is not claimed. The
+    // README states the dataset has "over 1.4 million crime records".
     description:
-      "A pipeline that cleans and transforms 1.4M+ crime records, loads them into SQLite, and makes trends available through Power BI.",
-    tags: ["Python", "SQLite", "ETL", "Power BI"],
+      "Cleans and reshapes the Chicago crime dataset (2012–2017, 1.4M+ records), builds monthly trend summaries, and exports the result to SQLite.",
+    tags: ["Python", "Pandas", "SQLite", "ETL"],
     linkLabel: "View repository",
     url: "https://github.com/Mr-Engnr/chicago-crime-etl",
   },
   {
     name: "End-to-End AWS Data Solution",
     category: "Cloud infrastructure",
-    image: "aws",
-    alt: "AWS data solution project preview",
+    // Stack owner-confirmed (2026-12-10): EC2, S3, Lambda, RDS, Power BI.
     description:
-      "A cloud pipeline connecting multi-source data ingestion, Python transformations, and Power BI reporting with AWS storage and databases.",
-    tags: ["AWS", "Python", "Lambda", "Power BI"],
+      "A cloud data pipeline that ingests data from several sources, transforms it with Python on AWS, and reports it in Power BI.",
+    tags: ["AWS EC2", "S3", "Lambda", "RDS", "Python", "Power BI"],
     linkLabel: "View documentation",
     url: "https://drive.google.com/file/d/18jDXEx8sc_0sFcKDsXNtfu2gJ7KEzcjt/view?usp=drive_link",
   },
