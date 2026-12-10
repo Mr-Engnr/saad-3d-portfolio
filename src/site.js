@@ -2,7 +2,7 @@ export const site = {
   name: "Rana Saad Safdar",
   title: "Rana Saad Safdar | AI & Automation Engineer",
   description:
-    "AI & Automation Engineer. I design, build and ship AI systems for founders and small businesses: crew portals, live monitoring and AI agents. Case study: Black Rock Electric.",
+    "AI that runs your repeat work. I design, build and ship AI systems for founders and small businesses: crew portals, live monitoring and AI agents.",
   // In-page flagship case study (#black-rock-electric). Used in JSON-LD.
   caseStudy: {
     name: "Black Rock Electric case study",
