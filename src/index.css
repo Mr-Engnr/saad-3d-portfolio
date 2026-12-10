@@ -2079,12 +2079,14 @@ ul {
 .map-piece:hover .map-name {
   color: #d6d5d9;
 }
+/* Planned: dimmed with the quieter shade, not opacity, so both lines keep AA
+   contrast on --bg (#8d8c93 is 5.7:1). */
 .map-piece-planned {
   cursor: default;
-  opacity: 0.6;
 }
+.map-piece-planned .map-name,
 .map-piece-planned:hover .map-name {
-  color: var(--muted);
+  color: #8d8c93;
 }
 .map-status {
   padding: 2px 8px;
@@ -2212,6 +2214,69 @@ ul {
   margin: 8px 0 0;
 }
 
+/* Numbered notes for the screen markers (the accessible text; the markers
+   on the screenshot are aria-hidden). In the portal only the checked screen's
+   list shows. */
+.view-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 28px;
+  margin: 8px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.view-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.view-note-number,
+.screen-marker {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #17121f;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.view-portal .view-notes {
+  display: none;
+}
+#screen-schedule:checked ~ .view-info .view-notes-schedule,
+#screen-estimate:checked ~ .view-info .view-notes-estimate {
+  display: grid;
+}
+
+/* Markers over a screenshot: centred on the callout's x/y percentages. The
+   dark 1px ring keeps them distinct on the light app screens. */
+.screen-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.screen-marker {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #17121f;
+  transform: translate(-50%, -50%);
+}
+.device-phone .screen-marker {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+
 /* Device frames, drawn in CSS around the real screenshots. Depth comes from a
    soft shadow and the lighter stage, never a glow. */
 .device-laptop {
@@ -2276,6 +2341,7 @@ ul {
   width: 100%;
 }
 .device-zoom {
+  position: relative;
   display: block;
   border-radius: inherit;
   cursor: zoom-in;
@@ -2293,6 +2359,368 @@ ul {
 /* Facts + the full case study */
 .launch-details {
   margin-top: 40px;
+}
+
+/* How the pieces fit together: a small static diagram under the stage. Two
+   columns, each a small label over a hairline: the website on its own, and
+   the portal and monitoring on the client's server with the header switch
+   between them. Stacks at <=1023px (labels stay with their nodes) and the
+   server row stacks at <=767px. */
+.launch-flow {
+  margin: 0 0 40px;
+}
+.launch-flow-title {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.launch-flow-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.1fr);
+  grid-template-areas:
+    "site-label server-label"
+    "site server";
+  gap: 0 20px;
+}
+.launch-flow-label {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #3a3940;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.launch-flow-label-site {
+  grid-area: site-label;
+}
+.launch-flow-label-server {
+  grid-area: server-label;
+}
+.launch-flow-site {
+  grid-area: site;
+}
+.launch-flow-row {
+  grid-area: server;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.45fr);
+  gap: 12px;
+}
+.launch-flow-node {
+  padding: 16px 18px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.launch-flow-name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.launch-flow-line {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.launch-flow-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 104px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+.launch-flow-link svg {
+  color: var(--accent);
+}
+.launch-flow-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.launch-flow-chain li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.launch-flow-step {
+  padding: 4px 8px;
+  border: 1px solid #38373d;
+  border-radius: 3px;
+  color: #c4c2ca;
+}
+/* The crew portal is one box: field work and monitoring sit inside it as
+   two tabs (one app, one sign-in), with the planned 3D rooms dashed below. */
+.launch-flow-portal {
+  grid-area: server;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.launch-flow-portal > .launch-flow-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+}
+.launch-flow-portal-note {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.launch-flow-portal .launch-flow-row {
+  grid-area: auto;
+}
+.launch-flow-inner {
+  background: #202023;
+}
+.launch-flow-planned {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px dashed #4a494e;
+  border-radius: 6px;
+}
+.launch-flow-planned .launch-flow-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: #c4c2ca;
+  font-size: 14px;
+}
+.launch-flow-planned .launch-flow-line {
+  color: #a7a6ad;
+}
+
+/* "Watch an alert arrive": five steps on a hairline track and a small alert
+   card. The resting state is the finished one; alertreplay.js adds .is-armed
+   below the fold, then .is-playing once in view, and every step animates
+   once (forwards). Reduced motion and print never arm it. */
+.alert-replay {
+  --replay-step: 650ms;
+  margin: 0 0 40px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.alert-replay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+.alert-replay-title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.alert-replay-caption {
+  color: var(--muted);
+  font-size: 12px;
+}
+.alert-replay-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  align-items: center;
+}
+.alert-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The track behind the dots; its lavender fill grows as the steps light. */
+.alert-steps::before,
+.alert-steps::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 12px;
+  /* Ends at the last dot: one column (of five, 16px gaps) minus half a dot. */
+  right: calc((100% - 64px) / 5 - 12px);
+  height: 1px;
+  background: #3a3940;
+}
+.alert-steps::after {
+  background: var(--accent);
+  transform-origin: left center;
+}
+.alert-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alert-step-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #17121f;
+  font-size: 12px;
+  font-weight: 600;
+}
+.alert-step-title {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.alert-step-line {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.alert-card {
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 6px;
+  background: #202023;
+}
+.alert-card-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+.alert-card-place {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.alert-card-status {
+  display: grid;
+  margin-top: 10px;
+  font-size: 13px;
+}
+/* Both status lines share one grid cell so the swap never shifts layout. */
+.alert-card-before,
+.alert-card-after {
+  grid-area: 1 / 1;
+}
+.alert-card-before {
+  opacity: 0;
+  color: var(--muted);
+}
+.alert-card-after {
+  color: var(--accent);
+}
+.alert-replay-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* Armed: the waiting state, only ever seen for a moment before it plays. */
+.alert-replay.is-armed:not(.is-done) .alert-step-dot {
+  background: transparent;
+  color: var(--accent);
+}
+.alert-replay.is-armed:not(.is-done) .alert-step-title,
+.alert-replay.is-armed:not(.is-done) .alert-step-line {
+  opacity: 0.4;
+}
+.alert-replay.is-armed:not(.is-done) .alert-steps::after {
+  transform: scaleX(0);
+}
+.alert-replay.is-armed:not(.is-done) .alert-card,
+.alert-replay.is-armed:not(.is-done) .alert-replay-cta {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.alert-replay.is-armed:not(.is-done) .alert-card-before {
+  opacity: 1;
+}
+.alert-replay.is-armed:not(.is-done) .alert-card-after {
+  opacity: 0;
+}
+/* Playing: each step lights in turn, then the card arrives, is taken, and
+   the closing line appears. ~4.4s in total, once. */
+.alert-replay.is-playing .alert-step-dot {
+  animation: replay-dot 300ms var(--ease-out) forwards;
+  animation-delay: calc(var(--step) * var(--replay-step));
+}
+.alert-replay.is-playing .alert-step-title,
+.alert-replay.is-playing .alert-step-line {
+  animation: replay-text 300ms var(--ease-out) forwards;
+  animation-delay: calc(var(--step) * var(--replay-step));
+}
+.alert-replay.is-playing .alert-steps::after {
+  animation: replay-track calc(var(--replay-step) * 4) linear forwards;
+}
+.alert-replay.is-playing .alert-card {
+  animation: replay-rise 420ms var(--ease-out) forwards;
+  animation-delay: calc(var(--replay-step) * 3);
+}
+.alert-replay.is-playing .alert-card-before {
+  animation: replay-hide 240ms linear forwards;
+  animation-delay: calc(var(--replay-step) * 4 + 300ms);
+}
+.alert-replay.is-playing .alert-card-after {
+  animation: replay-show 240ms linear forwards;
+  animation-delay: calc(var(--replay-step) * 4 + 300ms);
+}
+.alert-replay.is-playing .alert-replay-cta {
+  animation: replay-rise 420ms var(--ease-out) forwards;
+  animation-delay: calc(var(--replay-step) * 4 + 900ms);
+}
+@keyframes replay-dot {
+  to {
+    background: var(--accent);
+    color: #17121f;
+  }
+}
+@keyframes replay-text {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes replay-track {
+  to {
+    transform: none;
+  }
+}
+@keyframes replay-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes replay-hide {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes replay-show {
+  to {
+    opacity: 1;
+  }
 }
 .launch-facts {
   display: grid;
@@ -2458,6 +2886,19 @@ ul {
     opacity: 1;
     transform: none;
   }
+  .alert-replay *,
+  .alert-replay .alert-steps::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .alert-replay .alert-step-dot {
+    background: var(--accent) !important;
+    color: #17121f !important;
+  }
+  .alert-replay .alert-card-before {
+    opacity: 0 !important;
+  }
 }
 
 @media (min-width: 1440px) {
@@ -2470,17 +2911,13 @@ ul {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
-  /* The map becomes a row of pills above the device. */
+  /* The map becomes pills above the device. They wrap onto a second line
+     rather than scroll, so every piece stays visible on phones. */
   .piece-map {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
-    margin-inline: -28px;
-    padding: 2px 28px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .piece-map::-webkit-scrollbar {
-    display: none;
   }
   .map-host,
   .map-host-items {
@@ -2515,6 +2952,23 @@ ul {
   .launch-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .launch-flow-map {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "site-label"
+      "site"
+      "server-label"
+      "server";
+  }
+  .launch-flow-site {
+    margin-bottom: 24px;
+  }
+  .alert-replay-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .alert-card {
+    max-width: 320px;
+  }
 }
 @media (max-width: 767px) {
   .hero {
@@ -2534,10 +2988,6 @@ ul {
   .hero-quote-by::before {
     content: none;
   }
-  .piece-map {
-    margin-inline: -20px;
-    padding-inline: 20px;
-  }
   .launch-stage {
     padding: 14px;
     border-radius: 16px;
@@ -2554,6 +3004,71 @@ ul {
   }
   .view-detail {
     font-size: 16px;
+  }
+  .view-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Smaller markers so they cover less of the small screens. */
+  .screen-marker,
+  .device-phone .screen-marker {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+  /* The server row stacks; the switch sits between the two nodes. */
+  .launch-flow-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .launch-flow-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    max-width: none;
+    padding-left: 18px;
+    text-align: left;
+  }
+  .launch-flow-link svg {
+    transform: rotate(90deg);
+  }
+  .launch-flow-portal {
+    padding: 12px;
+  }
+  .alert-replay {
+    padding: 20px;
+  }
+  /* Steps stack; short hairlines join each dot to the next one (the dots
+     still light in turn, the long track is desktop only). */
+  .alert-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .alert-steps::before,
+  .alert-steps::after {
+    display: none;
+  }
+  .alert-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    bottom: -12px;
+    left: 11.5px;
+    width: 1px;
+    background: #3a3940;
+  }
+  .alert-step {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 2px 14px;
+  }
+  .alert-step-dot {
+    grid-row: span 2;
+  }
+  .alert-step-title {
+    margin-top: 2px;
+  }
+  .alert-card {
+    max-width: none;
   }
   .launch-facts {
     grid-template-columns: minmax(0, 1fr);

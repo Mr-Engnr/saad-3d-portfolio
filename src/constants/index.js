@@ -63,10 +63,72 @@ export const blackRockCaseStudy = {
   problem:
     "The contractor’s crews ran on off-the-shelf software. This project replaces it with a custom crew portal, alongside a new website and building monitoring for a mountain resort property in Colorado.",
   // The launch section's piece map, in display order. Each piece has a short
-  // `line` for the map and a `stack` shown as chips under the stage; screens are owner-approved redacted copies (provenance in
-  // docs-private/). Laptop screens: public/images/<src>-{640,800,1280}.webp at
-  // 16:10. Phone screen: <src>-{348,696}.webp.
+  // `line` for the map and a `stack` shown as chips under the stage; screens
+  // are owner-approved redacted copies (provenance in docs-private/). Laptop
+  // screens: public/images/<src>-{640,800,1280}.webp at 16:10. Phone screen:
+  // <src>-{348,696}.webp.
+  // `callouts` put numbered markers on a screen: x/y are the marker's centre
+  // as a percentage of the screenshot (measured on the 1280/696 files). The
+  // notes under the stage are the accessible text; describe only what is
+  // visible in the screenshot and backed by docs-private/.
+  // The piece shown before any interaction (its radio is checked by default).
+  defaultPiece: "monitoring",
   pieces: [
+    {
+      key: "monitoring",
+      name: "Building monitoring",
+      detail:
+        "Live sensor status, alerts, and device tags for a mountain resort property in Colorado.",
+      line: "Live sensor status, alerts, device tags",
+      stack: ["FastAPI", "Postgres with TimescaleDB", "Redis"],
+      hosted: true,
+      screens: [
+        {
+          key: "dashboard",
+          frame: "laptop",
+          src: "black-rock/4-monitoring",
+          caption:
+            "Monitoring dashboard: live sensor status and alerts (sample building).",
+          alt: "Building monitoring dashboard for a sample site, with a water-detected alert, a heat-tape warning, and sensor tiles grouped by room",
+          callouts: [
+            {
+              x: 30.5,
+              y: 32.5,
+              text: "Water detected: the alert names the sensor and the room, and shows that nobody has taken it yet.",
+            },
+            {
+              x: 63.5,
+              y: 32.5,
+              text: "A warning when roof heat tape draws more current than its normal level.",
+            },
+            {
+              x: 51.5,
+              y: 62.5,
+              text: "Every sensor, grouped by room, with its live reading such as temperature or humidity.",
+            },
+          ],
+        },
+        {
+          key: "mobile",
+          frame: "phone",
+          src: "black-rock/5-mobile-phone",
+          caption: "Building monitoring on mobile.",
+          alt: "Phone screen showing a building’s sensors, with a flood sensor alert at the top",
+          callouts: [
+            {
+              x: 62,
+              y: 35.5,
+              text: "On the phone: how many sensors are in alarm, in warning, or fine, and when the hub last reported.",
+            },
+            {
+              x: 89,
+              y: 56.5,
+              text: "The flood alert, with its room and the time it started.",
+            },
+          ],
+        },
+      ],
+    },
     {
       key: "portal",
       name: "Crew portal",
@@ -91,6 +153,23 @@ export const blackRockCaseStudy = {
           src: "black-rock/2-schedule",
           caption: "Crew portal schedule, week view. Customer details blurred.",
           alt: "Crew portal schedule in week view with job cards on each day; customer names and notes are blurred",
+          callouts: [
+            {
+              x: 46,
+              y: 10.5,
+              text: "Day, week and month views of the crews’ jobs.",
+            },
+            {
+              x: 27,
+              y: 27.4,
+              text: "Each job sits on its day with its time slot.",
+            },
+            {
+              x: 18.6,
+              y: 82.5,
+              text: "A clash marker warns when a job is double-booked.",
+            },
+          ],
         },
         {
           key: "estimate",
@@ -100,32 +179,23 @@ export const blackRockCaseStudy = {
           caption:
             "Crew portal estimate with line items and a total. Customer details blurred.",
           alt: "Crew portal estimate builder showing services, prices, and a total; the customer name and address are blurred",
-        },
-      ],
-    },
-    {
-      key: "monitoring",
-      name: "Building monitoring",
-      detail:
-        "Live sensor status, alerts, and device tags for a mountain resort property in Colorado.",
-      line: "Live sensor status, alerts, device tags",
-      stack: ["FastAPI", "Postgres with TimescaleDB", "Redis"],
-      hosted: true,
-      screens: [
-        {
-          key: "dashboard",
-          frame: "laptop",
-          src: "black-rock/4-monitoring",
-          caption:
-            "Monitoring dashboard: live sensor status and alerts (sample building).",
-          alt: "Building monitoring dashboard for a sample site, with a water-detected alert, a heat-tape warning, and sensor tiles grouped by room",
-        },
-        {
-          key: "mobile",
-          frame: "phone",
-          src: "black-rock/5-mobile-phone",
-          caption: "Building monitoring on mobile.",
-          alt: "Phone screen showing a building’s sensors, with a flood sensor alert at the top",
+          callouts: [
+            {
+              x: 54.7,
+              y: 19,
+              text: "The estimate is built in steps: site, scope, pricing, then review.",
+            },
+            {
+              x: 22.7,
+              y: 51,
+              text: "Line items, each with its price.",
+            },
+            {
+              x: 72.3,
+              y: 12.2,
+              text: "The total stays at the top.",
+            },
+          ],
         },
       ],
     },
@@ -148,17 +218,55 @@ export const blackRockCaseStudy = {
     {
       key: "rooms",
       name: "3D rooms",
-      detail: "Scoped, early work only.",
-      line: "Scoped, early work only",
+      // Owner-confirmed wording (2026-12-10).
+      detail: "3D room models with sensor tags. Scoped, not built yet.",
+      line: "3D room models with sensor tags",
       status: "Planned",
       screens: [],
     },
   ],
-  // Short label beside the hosted pieces in the map; the full sentence is in
-  // the full case study.
-  hostingLabel: "Hosted on DigitalOcean, behind Caddy",
+  // Plain-language label beside the hosted pieces in the map. The technical
+  // sentence (`hosting`) appears only inside the full case study.
+  hostingLabel: "Runs on the client’s own server",
   hosting:
     "The portal and monitoring run on a DigitalOcean server behind Caddy, in the client’s name.",
+  // "How the pieces fit together" diagram under the stage. Source: the code
+  // read in docs-private/black-rock-system-notes.md. Building monitoring lives
+  // inside the Crew portal (one app, one sign-in, a header switch); the
+  // website is a separate site. Alerts never create jobs and the website form
+  // does not feed the portal, so neither link is drawn.
+  flow: {
+    title: "How the pieces fit together",
+    websiteLabel: "Hosted separately",
+    portalLabel: "One app, one sign-in",
+    switchLabel: "One switch in the header",
+    monitoringChain: [
+      "Sensors in the building",
+      "A small hub sends readings out",
+      "Alerts on laptop and phone",
+    ],
+  },
+  // "Watch an alert arrive": an illustration of the built, live alert flow
+  // (docs-private/black-rock-system-notes.md, steps marked BUILT). Plays once
+  // when scrolled into view; the resting markup is the finished state.
+  alertReplay: {
+    title: "Watch an alert arrive",
+    caption: "Illustration of the alert flow",
+    steps: [
+      { title: "Water detected", line: "A leak sensor in the building gets wet." },
+      { title: "Sent out", line: "The hub in the building sends the reading. Nothing connects in." },
+      { title: "Confirmed", line: "The reading has to hold for a minute, then the card turns to Act now." },
+      { title: "On every screen", line: "Laptop and phone within seconds, plus an email and a phone notification." },
+      { title: "Taken", line: "Someone taps I’m on it, and the whole team sees who has it." },
+    ],
+    card: {
+      title: "Water detected",
+      place: "Leak sensor · Act now",
+      before: "Nobody on it yet",
+      after: "A crew member is on it",
+    },
+    cta: "Want this for your crews?",
+  },
   features: [
     {
       group: "Crew portal",
