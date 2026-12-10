@@ -20,6 +20,8 @@ const server = await createServer({
 });
 try {
   const { render } = await server.ssrLoadModule("/src/entry-server.jsx");
+  const data = await server.ssrLoadModule("/src/constants/index.js");
+  await writeFile("dist/llms.txt", buildLlmsTxt(data));
   const html = await readFile("dist/index.html", "utf8");
   await writeFile(
     "dist/index.html",
@@ -29,8 +31,85 @@ try {
     ),
   );
   console.log(
-    "Prerendered portfolio HTML, metadata, robots.txt, and sitemap.xml.",
+    "Prerendered portfolio HTML, metadata, robots.txt, sitemap.xml, and llms.txt.",
   );
 } finally {
   await server.close();
+}
+
+// llms.txt (https://llmstxt.org): a plain-text summary for AI assistants and
+// AI search, generated from the same data as the page so it never drifts.
+// Published content only: the constants already exclude unpublished work, and
+// nothing here reads docs-private/.
+function buildLlmsTxt({
+  blackRockCaseStudy: flagship,
+  automationProjects,
+  fxTradingAgent: fx,
+  aiProducts,
+  clientProjects,
+  projects,
+  additionalProjects,
+  experiences,
+  processSteps,
+  reviewSummary,
+}) {
+  const url = (path = "") => new URL(path, site.url).href;
+  const item = (name, text, link) =>
+    `- ${link ? `[${name}](${link})` : name}: ${text}`;
+  const lines = [
+    `# ${site.name}`,
+    "",
+    `> ${site.description}`,
+    "",
+    `- Book a free 30-minute call: ${site.calendly}`,
+    `- Email: ${site.email}`,
+    `- Résumé: ${url(site.resume.replace(/^\//, ""))}`,
+    `- Rating: ${reviewSummary.average} average on ${reviewSummary.platform}${site.fiverr ? ` (${site.fiverr})` : ""}`,
+    "",
+    "## How working together works",
+    "",
+    ...processSteps.map((step, i) => `${i + 1}. ${step.title}: ${step.detail}`),
+    "",
+    `## Flagship case study: ${flagship.name}`,
+    "",
+    flagship.summary,
+    "",
+    ...flagship.pieces.map((piece) =>
+      item(piece.name, `${piece.line}${piece.status ? ` (${piece.status.toLowerCase()})` : ""}.`),
+    ),
+    "",
+    `Case study: ${url(`#${flagship.slug}`)}${flagship.url ? `. Public site: ${flagship.url}` : ""}`,
+    "",
+    "## AI automation systems",
+    "",
+    ...automationProjects.map((p) => item(p.name, p.description, p.url)),
+    "",
+    "## AI systems",
+    "",
+    item(fx.name, `${fx.summary} ${fx.engagement}`),
+    ...aiProducts
+      .filter((p) => p.published)
+      .map((p) => item(p.name, p.description, p.url)),
+    "",
+    "## Client websites",
+    "",
+    ...clientProjects.map((p) => item(p.name, p.description, p.url)),
+    "",
+    "## Engineering background",
+    "",
+    ...projects.map((p) => item(p.name, p.description, p.url)),
+    ...additionalProjects.map((p) => `- [${p.name}](${p.url})`),
+    "",
+    "## Experience",
+    "",
+    ...experiences.map((e) => `- ${e.role}, ${e.company} (${e.date})`),
+    "",
+    "## Links",
+    "",
+    `- Site: ${site.url}`,
+    `- GitHub: ${site.github}`,
+    `- LinkedIn: ${site.linkedin}`,
+    "",
+  ];
+  return lines.join("\n");
 }
