@@ -136,9 +136,9 @@ function ProductSheet({ product }) {
                 <dd>
                   <ExternalLink
                     href={product.url}
-                    label={`Visit Live Site: ${product.name}`}
+                    label={`Visit site: ${product.name}`}
                   >
-                    Visit Live Site
+                    Visit site
                   </ExternalLink>
                 </dd>
               </div>
@@ -220,9 +220,9 @@ function ProductCard({ product }) {
             {product.url && (
               <ExternalLink
                 href={product.url}
-                label={`Visit Live Site: ${product.name}`}
+                label={`Visit site: ${product.name}`}
               >
-                Visit Live Site
+                Visit site
               </ExternalLink>
             )}
           </div>
@@ -265,7 +265,7 @@ export default function AISystems() {
   return (
     <section className="section" id="ai-systems" aria-labelledby="ai-title">
       <div className="container">
-        <SectionHeading number="02" title="AI Systems" id="ai-title">
+        <SectionHeading number="03" title="AI Systems" id="ai-title">
           AI agents and products I’ve built, including a trading system
           delivered for a paying client.
         </SectionHeading>

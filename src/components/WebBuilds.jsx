@@ -90,7 +90,7 @@ export default function WebBuilds() {
       id="client-work"
       aria-labelledby="web-builds-title"
     >
-      <SectionHeading number="03" title="Web builds" id="web-builds-title">
+      <SectionHeading number="04" title="Web builds" id="web-builds-title">
         Three live client websites.
       </SectionHeading>
       <div className="web-grid">
@@ -100,7 +100,7 @@ export default function WebBuilds() {
       </div>
       <p className="web-builds-cta">
         <a className="text-link" href={`mailto:${site.email}`}>
-          Don’t see your business? Talk to us.
+          Don’t see your business? Talk to me.
         </a>
       </p>
     </section>

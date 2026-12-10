@@ -10,6 +10,7 @@ export default function About() {
       <div className="container">
         <SectionHeading
           number="07"
+          label="About"
           title="An engineering foundation."
           id="about-title"
         />
@@ -27,8 +28,8 @@ export default function About() {
           />
           <div className="about-copy">
             <p className="about-lead">
-              I'm Rana Saad Safdar, a Computer Engineering graduate focused on
-              AI and automation.
+              I'm Rana Saad Safdar, a Computer Engineer focused on AI and
+              automation.
             </p>
             <p>
               I like working where software meets real systems: connecting an AI

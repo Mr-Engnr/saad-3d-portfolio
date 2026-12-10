@@ -20,7 +20,7 @@ export default function Hero() {
         </h1>
         <p className="hero-description">
           I design, build and ship AI systems for founders and small businesses:
-          crew portals, live monitoring, agents and voice.
+          crew portals, live monitoring and AI agents.
         </p>
         <div className="hero-ctas">
           <a
@@ -53,8 +53,7 @@ export default function Hero() {
               alt=""
               decoding="async"
             />
-            {reviewSummary.average} from {reviewSummary.count}{" "}
-            {reviewSummary.platform} reviews
+            {reviewSummary.average} from {reviewSummary.platform} reviews
           </a>
           <span className="hero-trust-dot" aria-hidden="true">
             ·

@@ -12,7 +12,7 @@ export default function Process() {
     >
       <div className="container process-layout">
         <header className="process-heading">
-          <h2 id="process-title">How working with me works.</h2>
+          <h2 id="process-title">How it works.</h2>
         </header>
         <ol className="process-steps">
           {processSteps.map((step, index) => (

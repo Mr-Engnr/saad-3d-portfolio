@@ -24,9 +24,9 @@ export default function App() {
         <CaseStudy />
         <Testimonials />
         <Process />
+        <AutomationSystems />
         <AISystems />
         <WebBuilds />
-        <AutomationSystems />
         <Works />
         <Experience />
         <About />

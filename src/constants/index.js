@@ -11,18 +11,19 @@ export const fxTradingAgent = {
   slug: "fx-trading-agent",
   category: "Agentic AI · Financial systems",
   summary:
-    "An autonomous FX trading system that reads live financial news, has an LLM judge each opportunity, and sends orders through Interactive Brokers only after they clear a dedicated safety layer.",
+    "Turns breaking financial news into currency (FX) trades. It reads live news, has an AI language model (LLM) judge each item as a possible trade, and sends an order to the broker, Interactive Brokers, only after it clears a dedicated safety layer.",
   engagement: "Delivered for a paying client. Details under NDA.",
   role: "AI Agent Developer & System Architect",
   tags: ["Python", "OpenAI API", "Interactive Brokers API", "LSEG Eikon"],
   stages: [
     {
       name: "News Agent",
-      detail: "Reads live financial news from LSEG Eikon.",
+      detail:
+        "Reads live financial news from LSEG Eikon, a professional news and market-data feed.",
     },
     {
       name: "LLM Judge",
-      detail: "An LLM evaluates each item as a possible trade.",
+      detail: "An AI language model weighs each news item as a possible trade.",
     },
     {
       name: "Safety Layer",
@@ -185,9 +186,9 @@ export const aiProducts = [
     name: "HealthPrep AI",
     slug: "healthprep-ai",
     published: true,
-    category: "AI · Exam prep",
+    category: "AI · Nursing exam prep",
     description:
-      "AI-powered board exam prep with NGN-style practice questions, instant rationales, and structured study programs.",
+      "Helps nursing students prepare for the NCLEX, the US nursing licensing exam, with Next Generation NCLEX (NGN) style practice questions, instant rationales and structured study programs.",
     contribution: "Built the whole site.",
     highlights: [
       "A 2,000+ question NCLEX RN/PN bank, with new questions generated live by Claude when needed.",
@@ -236,9 +237,9 @@ export const clientProjects = [
       "Built a cinematic pitching website for the client, including generated visual/video content and a scroll-driven animated experience designed for presentation and pitching.",
     url: "https://8kaifilms.com/",
     domain: "8kaifilms.com",
-    category: "AI / Digital media",
+    category: "AI · Digital media",
     description:
-      "An editorial website presenting film series, characters, and story timelines for an AI film brand.",
+      "A pitching website for an AI film brand, presenting its film series, characters and story timelines.",
     loop: "video/8k-ai-films-loop.mp4",
     shots: [
       {
@@ -260,9 +261,9 @@ export const clientProjects = [
       "Built the platform from scratch, including product logic, UI implementation, development, QA, and KYC-related workflow implementation.",
     url: "https://susukonnect.com/",
     domain: "susukonnect.com",
-    category: "Fintech / Community savings",
+    category: "Fintech · Community savings",
     description:
-      "A website for a group savings platform serving communities across Africa, the Caribbean, and the diaspora.",
+      "Lets communities across Africa, the Caribbean and the diaspora run group savings circles online, with KYC (identity checks) for members.",
     shots: [
       {
         key: "hero",
@@ -283,9 +284,9 @@ export const clientProjects = [
       "Converted an existing GoHighLevel drag-and-drop website into a standalone HTML website and deployed it on LeadEngine.",
     url: "https://www.aiinterconnect.com/",
     domain: "aiinterconnect.com",
-    category: "AI / B2B growth",
+    category: "AI · B2B growth",
     description:
-      "A business website presenting AI-powered outreach, sales workflows, and go-to-market services for B2B companies.",
+      "The website of a firm selling AI-powered outreach and sales services to B2B companies, moved off GoHighLevel and deployed on the client’s hosting platform (LeadEngine).",
     shots: [
       {
         key: "hero",
@@ -406,7 +407,12 @@ export const automationProjects = [
     name: "AI Lead Auto-Reply & Follow-Up",
     category: "AI Automation · Lead Management",
     description:
-      "An automated lead-response workflow that captures incoming enquiries from forms or Gmail, generates context-aware replies with an AI model, sends responses automatically, and logs each interaction to Google Sheets.",
+      "Every new enquiry gets a reply written for it, sent automatically, and every lead lands in one Google Sheet.",
+    example: {
+      input: "A new enquiry arrives through a web form or Gmail",
+      output:
+        "An AI model writes a reply to it, Gmail sends it, and the lead is logged in Google Sheets",
+    },
     architecture: [
       "Form / Gmail",
       "AI Reply Generation",
@@ -423,7 +429,12 @@ export const automationProjects = [
     name: "AI Customer Support Agent",
     category: "AI Agent · E-commerce",
     description:
-      "An automated support workflow that interprets customer enquiries, retrieves relevant WooCommerce order information, uses an AI model to generate a contextual response, and returns the answer through the workflow.",
+      "Customers asking about an order get an answer automatically, based on their actual order details in the store’s WooCommerce system.",
+    example: {
+      input: "A customer asks a question about their order",
+      output:
+        "The agent looks up the order in WooCommerce and an AI model replies using those details",
+    },
     architecture: [
       "Customer Message",
       "WooCommerce Data",
@@ -443,7 +454,12 @@ export const automationProjects = [
     image: "outreach",
     alt: "n8n workflow connecting job discovery, storage, and AI email generation",
     description:
-      "An n8n workflow that finds new job postings, stores them in Google Sheets, and uses Gemini to draft personalized outreach sent through Gmail.",
+      "New job postings are found and tracked automatically, and each one gets a personalized outreach email without writing it by hand.",
+    example: {
+      input: "A new job posting is found",
+      output:
+        "It is saved to Google Sheets, and Gemini drafts a personalized email that goes out through Gmail",
+    },
     architecture: ["Job Source", "Google Sheets", "Gemini", "Gmail"],
     tags: ["n8n", "Gemini", "Google Sheets", "Gmail"],
     linkLabel: "View workflow",
@@ -553,8 +569,7 @@ export const processSteps = [
 // review of build work (not coaching): those are the three still cards under
 // the flagship. `short` is a whole sentence from the quote, used in the hero.
 export const reviewSummary = {
-  count: 43,
-  average: "4.9",
+  average: "5.0",
   platform: "Fiverr",
 };
 export const reviews = [

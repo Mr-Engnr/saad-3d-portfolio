@@ -11,12 +11,12 @@ export default function AutomationSystems() {
     >
       <div className="container">
         <SectionHeading
-          number="04"
+          number="02"
           title="AI Automation Systems"
           id="automation-title"
         >
-          Intelligent workflows and agents built to automate business processes,
-          decisions, and integrations.
+          Workflows that take repeat work off a team: answering new leads,
+          handling order questions, sending outreach.
         </SectionHeading>
         <div className="technical-grid">
           {automationProjects.map((project) => (

@@ -362,9 +362,42 @@ ul {
 .technical-copy .project-role {
   font-size: 12px;
 }
-.technical-copy .image-caption {
-  margin: 0 0 14px;
+.technical-card .technical-copy > .image-caption {
+  margin-top: 14px;
+  font-size: 12px;
+}
+/* "In → Out" example row on automation cards: two cells, one hairline. */
+.project-example {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.project-example > div {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.project-example > div + div {
+  border-left: 1px solid var(--line);
+}
+.project-example dt {
+  margin-bottom: 4px;
   color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.project-example div + div dt {
+  color: var(--accent);
+}
+.project-example dd {
+  margin: 0;
+  color: #bdbcc2;
+  font-size: 13px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .project-role span {
   color: var(--text);
@@ -1107,6 +1140,13 @@ ul {
   .technical-copy h3 {
     font-size: 23px;
   }
+  .project-example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-example > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
   .additional-work {
     align-items: flex-start;
     flex-direction: column;
@@ -1261,6 +1301,8 @@ ul {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
+  /* Keeps a short last word ("NDA.") from wrapping onto its own line. */
+  text-wrap: pretty;
 }
 .fx-case-facts .tags {
   margin: 4px 0 0;
