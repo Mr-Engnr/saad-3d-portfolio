@@ -23,6 +23,7 @@ Single-page personal portfolio for Rana Saad Safdar (AI & Automation Engineer), 
 1. Regenerates `public/robots.txt` and `public/sitemap.xml` from `site.url`. It stamps today's date as `<lastmod>`, so **every build changes the tracked `public/sitemap.xml`**.
 2. Runs `vite build`. The `portfolio-metadata` plugin in `vite.config.js` fills in `%SITE_TITLE%`, `%SITE_DESCRIPTION%`, `%SITE_URL%` and injects the JSON-LD.
 3. SSR-renders `src/entry-server.jsx` with `renderToString(<App/>)` and writes the result into `dist/index.html`'s `#root`.
+4. Writes `dist/llms.txt` (an [llms.txt](https://llmstxt.org) summary for AI assistants: offer, Book a call, flagship, projects, experience) from `site.js` and `src/constants/index.js`. Published content only; it never reads `docs-private/`. It is written to `dist/` only, so it is not tracked.
 
 Because production is static HTML, **React state, effects, and event handlers do not run for visitors**. Any interactivity has to be native HTML (`<details>`, radio groups, links, CSS) or plain DOM JS initialized in `src/main.jsx` (prod) and `src/development.jsx` (dev).
 
@@ -37,10 +38,11 @@ README.md               Human-facing project notes (content, build, image proven
 CLAUDE.md               This file
 
 src/
-  main.jsx              Entry. DEV: loads development.jsx (client React). PROD: runs initializeNavigation/Carousels/Reveal/Zoom/HoverLoops()
+  main.jsx              Entry. DEV: loads development.jsx (client React). PROD: runs initializeNavigation/Carousels/Reveal/Zoom/HoverLoops/AlertReplay()
   carousel.js           Plain-DOM enhancement for [data-carousel]: prev/next, "2 / 5" counter, arrow/Home/End keys, resize re-align
   reveal.js             Scroll reveals (fade + rise, IntersectionObserver). Only elements below the first screen; off under reduced motion
   hoverloop.js          Hover loop for [data-hover-video] frames (8K AI Films card): desktop pointers only, off under reduced motion, video fetched on first hover
+  alertreplay.js        "Watch an alert arrive": arms [data-alert-replay] below the fold, plays it once in view (CSS only); off under reduced motion, finished state in print
   zoom.js               Tap-to-enlarge: turns a[data-zoom] screenshot links into a native <dialog> lightbox (link opens the image without JS)
   development.jsx       Dev-only createRoot render of <App/> (StrictMode)
   entry-server.jsx      render() via renderToString, used by the build prerender
@@ -56,13 +58,13 @@ src/
     Hero.jsx            Centred hero: eyebrow, H1, subline, CTA row (Book a call button + Resume text link), trust line (portrait, rating, one short review); soft glow (.hero::before)
     CaseStudy.jsx       01 Flagship launch (Black Rock Electric, #black-rock-electric): big title + one line, piece map (CSS radio group)
                         driving laptop/phone device frames, facts row, <details> full case study (Problem, Key features)
-    AISystems.jsx       02 AI Systems: FX Trading Agent case study (NDA wording) + product cards (feature rows / compact)
+    AISystems.jsx       03 AI Systems: FX Trading Agent case study (NDA wording) + product cards (feature rows / compact)
     Carousel.jsx        Static scroll-snap screenshot carousel (used by AI product feature rows with a `gallery`; none at the moment)
-    WebBuilds.jsx       03 Web builds: three open client-website cards (browser-frame screenshot, 2-image CSS radio switch, lightbox)
+    WebBuilds.jsx       04 Web builds: three open client-website cards (browser-frame screenshot, 2-image CSS radio switch, lightbox)
     Testimonials.jsx    Reviews (#reviews): three still cards for build work (`reviews` with `build: true`), directly under the flagship
-    Process.jsx         How working with me works (#process): three steps (`processSteps`) and the second Book a call button
-    AutomationSystems.jsx 04 AI Automation Systems: grid of ProjectCard
-    Works.jsx           05 Engineering Projects: grid of ProjectCard + "More Projects" links
+    Process.jsx         How it works (#process): three steps (`processSteps`) and the second Book a call button
+    AutomationSystems.jsx 02 AI Automation Systems: grid of ProjectCard
+    Works.jsx           05 Engineering Projects: Hydroponics as the one visual card, then a compact text list (name, one line, muted stack, link; no previews) with "More projects" as its footer
     Experience.jsx      06 Experience timeline
     About.jsx           07 About: portrait, facts, bio (copy is inline)
     Contact.jsx         08 Contact: big headline, mailto, Calendly button, socials
@@ -107,17 +109,17 @@ Defined in `src/App.jsx`. The number in the heading eyebrow is hard-coded per co
 | — | Hero | `#top` | `Hero.jsx` | `site.js`, `reviewSummary` |
 | 01 | Flagship launch: Black Rock Electric | `#black-rock-electric` (opens the full case study); its heading is `#work` (nav target, does not open it) | `CaseStudy.jsx` | `blackRockCaseStudy` |
 | — | Reviews (three still cards, build work only) | `#reviews` | `Testimonials.jsx` | `reviews` (`build: true`), `reviewSummary` |
-| — | How working with me works + Book a call | `#process` | `Process.jsx` | `processSteps`, `site.js` |
-| 02 | AI Systems | `#ai-systems` (FX `#fx-trading-agent`) | `AISystems.jsx` | `fxTradingAgent`, `aiProducts` (published only) |
-| 03 | Web builds (open, three cards) | `#client-work` | `WebBuilds.jsx` | `clientProjects` |
-| 04 | AI Automation Systems | `#automation-systems` | `AutomationSystems.jsx` | `automationProjects` |
+| — | How it works + Book a call | `#process` | `Process.jsx` | `processSteps`, `site.js` |
+| 02 | AI Automation Systems (directly after the process block: the proof for the hero's "repeat work") | `#automation-systems` | `AutomationSystems.jsx` | `automationProjects` |
+| 03 | AI Systems | `#ai-systems` (FX `#fx-trading-agent`) | `AISystems.jsx` | `fxTradingAgent`, `aiProducts` (published only) |
+| 04 | Web builds (open, three cards) | `#client-work` | `WebBuilds.jsx` | `clientProjects` |
 | 05 | Engineering Projects | `#technical-work` | `Works.jsx` | `projects`, `additionalProjects` |
 | 06 | Experience | `#experience` | `Experience.jsx` | `experiences`, `experienceNote` |
 | 07 | About | `#about` | `About.jsx` | inline copy |
 | 08 | Contact | `#contact` | `Contact.jsx` | `site.js` |
 | — | Footer | — | `Footer.jsx` | inline |
 
-Nav links (`navigation` array in `Navbar.jsx`): Work `#work` (the flagship heading, start of the case study and project sections), Experience `#experience`, About `#about`, Contact `#contact`, plus the Book a call button (Calendly). They fit inline down to 768px; at ≤767px the nav uses the `<details>` menu (panel at `top: 70px`), which also carries Resume. Hero: Book a call (Calendly, the page's primary action, filled button) and Resume ↗ (PDF, plain text link); trust line = portrait + "4.9 from 43 Fiverr reviews" (`#reviews`) · one short build-work review with the reviewer's username (the review with `short` in `reviews`). Book a call appears four times: header, hero, after the process steps, contact. Social links live in Contact and the footer, not the hero. A hash that targets a section containing a `<details>` opens it (`src/navigation.js`). If you add or reorder a numbered section, renumber the `number=` props, the case study eyebrow (hard-coded `01` in `CaseStudy.jsx`), and the Contact eyebrow (`08 / Let's talk` in `Contact.jsx`).
+Nav links (`navigation` array in `Navbar.jsx`): Work `#work` (the flagship heading, start of the case study and project sections), Experience `#experience`, About `#about`, Contact `#contact`, plus the Book a call button (Calendly). They fit inline down to 768px; at ≤767px the nav uses the `<details>` menu (panel at `top: 70px`), which also carries Resume. Hero: Book a call (Calendly, the page's primary action, filled button) and Resume ↗ (PDF, plain text link); trust line = portrait + "5.0 from Fiverr reviews" (`#reviews`) · one short build-work review with the reviewer's username (the review with `short` in `reviews`). Book a call appears four times: header, hero, after the process steps, contact. Social links live in Contact and the footer, not the hero. A hash that targets a section containing a `<details>` opens it (`src/navigation.js`). If you add or reorder a numbered section, renumber the `number=` props, the case study eyebrow (hard-coded `01` in `CaseStudy.jsx`), and the Contact eyebrow (`08 / Let's talk` in `Contact.jsx`).
 
 ## 5. Adding a project card
 
@@ -142,6 +144,7 @@ Nav links (`navigation` array in `Navbar.jsx`): Work `#work` (the flagship headi
 | `url` | no | External link. If no `imageFull` is set, the image links here too. Use `null` for none |
 | `linkLabel` | if `url` | Link text, e.g. `"View repository"`, `"View workflow"`, `"View documentation"` |
 | `featured` | no | `true` = full-width two-column card (Hydroponics uses it). Use at most one per grid |
+| `example` | no | `{ input, output }` → a compact In / Out row under the description (automation cards). Restate what the workflow does, never quoted AI output. When set, the architecture chip row is hidden (its data still dedupes tags) |
 | `details` | no | `{ overview, capabilities: [..], sections: [{ title, description, images: [{ src, width, height, alt, caption }] }] }` → `<details>` expander. `src` follows the same rule as `image`, without `.webp` |
 
 3. Images: put **two WebP files** in `public/images/` (or a subfolder):
@@ -164,6 +167,11 @@ One object: `name`, `slug` (also the section id), `category`, `status`, `summary
 - `portal` renders its screens with a small Schedule/Estimate switch; a piece with two screens renders laptop + phone together; one screen renders a single laptop.
 - `hosted: true` pieces sit beside the hosting line. `line` is the map's short line; `stack` (array) renders as chips under the stage for the selected piece only.
 - Laptop screens: `<src>-{640,800,1280}.webp` at 16:10. Phone screens: `<src>-{348,696}.webp` (portrait, 348×756). Every screen links to its largest file (`data-zoom`).
+- `defaultPiece` (piece key) picks the radio that starts checked: `monitoring`, so the strongest screen shows first.
+- `screens[].callouts: [{ x, y, text }]` (percent coordinates) draw numbered lavender markers on the screenshot (aria-hidden); the notes render as an `<ol class="view-notes">` under the stage for the selected view only. Describe only what is visible and backed by docs-private.
+- `flow` drives the static "How the pieces fit together" diagram (`.launch-flow*`) under the stage: the website on its own, and one Crew portal box (one app, one sign-in) holding Field work ⇄ Building monitoring, with 3D rooms dashed below as Planned. Only draw connections docs-private states (`docs-private/black-rock-system-notes.md`): alerts never create jobs and the website form does not feed the portal.
+- `alertReplay` (`title`, `caption`, `steps[{ title, line }]`, `card{ title, place, before, after }`, `cta`) drives "Watch an alert arrive" (`.alert-replay`, `src/alertreplay.js`): five steps light in turn, the alert card arrives and is taken, then "Want this for your crews? Book a call" (~4.4s, once). The resting markup is the finished state, so no JS, reduced motion and print all show it complete. Steps describe only the BUILT alert flow.
+- `hostingLabel` is plain language for founders ("Runs on the client’s own server"); the technical hosting sentence lives only in the full case study.
 - Facts come only from `docs-private/`; check `docs-private/client-rules.md` before editing (it lists wording rules for this client).
 
 ### A2. AI product card (`aiProducts`, section 02)
@@ -252,7 +260,7 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 
 **AI Systems components:** `.fx-case` (surface card: head grid plus a `--bg` pipeline band), `.pipeline` (5-column `<ol>` that stacks into rows at ≤1023px; the gate stage gets a 1px accent outline and an accent-tinted ground `color-mix(accent 9%, bg)` ≈ `#1f1d26`), `.status-badge` (11px accent text, 1px 45%-accent border, 3px radius, nowrap), `.product-card` / `.product-card-compact`. `color-scheme: dark` is set on `:root`.
 
-**Components/patterns:** `SectionHeading` (eyebrow + H2 + optional intro), `ExternalLink` (always `target=_blank rel="noopener noreferrer"` with an "(opens in a new tab)" aria-label), `.button` / `.button-primary` / `.button-quiet` / `.button-small`, `.tags`, `.architecture` flow chips, `.text-link`. Use `asset("images/…")` from `site.js` for public paths.
+**Components/patterns:** `SectionHeading` (eyebrow + H2 + optional intro; optional `label` sets a short eyebrow so it does not repeat the H2, e.g. About), `ExternalLink` (always `target=_blank rel="noopener noreferrer"` with an "(opens in a new tab)" aria-label), `.button` / `.button-primary` / `.button-quiet` / `.button-small`, `.tags`, `.architecture` flow chips, `.text-link`. Use `asset("images/…")` from `site.js` for public paths.
 
 ## 7. SEO setup
 
@@ -292,15 +300,15 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 | Project | Image | Link |
 |---|---|---|
 | AI-Powered IoT Hydroponics System (featured, with details) | `hydroponics/prototype` + 5 gallery images | none |
-| Fighter Jet CNN Classifier | `classifier` | https://github.com/Mr-Engnr/fighterjet-cnn-classifier |
-| Chicago Crime ETL Pipeline | `chicago` | https://github.com/Mr-Engnr/chicago-crime-etl |
-| End-to-End AWS Data Solution | `aws` | https://drive.google.com/file/d/18jDXEx8sc_0sFcKDsXNtfu2gJ7KEzcjt/view?usp=drive_link |
+| Fighter Jet CNN Classifier | none (compact list) | https://github.com/Mr-Engnr/fighterjet-cnn-classifier |
+| Chicago Crime ETL Pipeline | none (compact list) | https://github.com/Mr-Engnr/chicago-crime-etl |
+| End-to-End AWS Data Solution | none (compact list) | https://drive.google.com/file/d/18jDXEx8sc_0sFcKDsXNtfu2gJ7KEzcjt/view?usp=drive_link |
 
 **More Projects** (`additionalProjects`)
 - Game Bidding Platform: https://github.com/Mr-Engnr/game-bidding-platform
 - Enterprise Network Architecture: https://drive.google.com/drive/folders/1ItlTgba5bN4Yqpol6YGLm_LpkWXPISPN?usp=sharing
 
-**Other content:** 3 experience entries (AI Engineer at Black Rock Electric first, Data Pilot, ACM UET Lahore) plus one line for the two campus ambassador roles (`experienceNote`). 10 Fiverr reviews in the data, quoted verbatim (summary: 4.9 avg / 43 reviews); the page shows the three marked `build: true`, and the hero shows the one with `short`. Process steps (`processSteps`) are owner-provided: free 30-minute call, fixed-scope build, launch and support. Socials, resume, and Calendly are in `site.js`.
+**Other content:** 3 experience entries (AI Engineer at Black Rock Electric first, Data Pilot, ACM UET Lahore) plus one line for the two campus ambassador roles (`experienceNote`). 10 Fiverr reviews in the data, quoted verbatim (summary: 5.0 average on Fiverr, no review count shown); the page shows the three marked `build: true`, and the hero shows the one with `short`. Process steps (`processSteps`) are owner-provided: free 30-minute call, fixed-scope build, launch and support. Socials, resume, and Calendly are in `site.js`.
 
 ## 9. Rules
 
@@ -316,6 +324,7 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 - **Private screenshots:** work on copies only, exclude third-party product UI (e.g. the client's previous CRM), blur personal and client data, and get owner approval on a before/after contact sheet before anything enters `public/`.
 - **Don't run `npm run build` casually.** It rewrites the tracked `public/sitemap.xml` (lastmod). If you must, run `git checkout public/sitemap.xml` afterwards unless a sitemap change is intended.
 - SEO text belongs in `src/site.js`. Never hand-edit `public/robots.txt` / `public/sitemap.xml`.
+- **OUTPUT.txt:** every reply Claude gives in this project is also written to `OUTPUT.txt` at the repo root, replacing the previous one. A Stop hook does this automatically (`.claude/settings.json` → `.claude/hooks/write-output.py`); don't write it by hand. `OUTPUT.txt` is gitignored because replies can contain private details: never commit it, and never move it into `public/`.
 - Update this file whenever sections, data shape, tokens, or commands change.
 
 ## Change log
@@ -334,3 +343,5 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 - 2026-11-18: Web builds upgraded (branch `web-builds`): now section 03, open, directly under AI Systems (Automation → 04, Engineering → 05). Three small cards with fresh 1440×900 captures (hero + one inner section each, `public/images/web/`), a two-image CSS radio switch, the shared lightbox, and a hover loop on the 8K AI Films card (`src/hoverloop.js`, `public/video/`). The collapsed `<details>` row and the old 1280×900 previews are gone; `#client-work` stays as the section id.
 - 2026-12-04: Conversion pass (branch `web-builds`), from a blind comparison against a clean-room build. Book a call is the primary action: hero button and header button (Resume stays as the hero text link and joins the phone menu). Hero copy: "AI that runs your repeat work." with a two-line subline; trust line gains one short build-work review. The auto-scrolling reviews row is gone: three still review cards sit directly under the flagship, followed by a three-step process block (`Process.jsx`, `processSteps`) and a second Book a call. Experience leads with AI Engineer at Black Rock Electric; the campus ambassador roles are one line. The Black Rock website slide has its location blurred in the eyebrow and headline. Page length is the same or shorter at every checked width.
 - 2026-12-04: `concepts/` moved out of the repo to the gitignored `docs-private/concepts/`. `.impeccable/config.json` is tracked.
+- 2026-12-10: Critique follow-up (founders first). Order: AI Automation is now 02 (right after the process block), AI Systems 03, Web builds 04. Hero subline drops "voice" (also in `site.js`). Rating shows "5.0 from Fiverr reviews" (no count). About lead: "a Computer Engineer". Flagship: Building monitoring opens first (`defaultPiece`), numbered callouts with notes (`callouts`), a 2D "How the pieces fit together" flow (`flow`), plain hosting label, accessible 3D rooms contrast, wrapping pills on tablet/phone. Plain-language first lines and inline jargon explanations for FX, HealthPrep and web builds; automation cards lead with the outcome and gain an In / Out row (`example`); separators unified to ` · `; every external site link reads "Visit site". Engineering distilled to Hydroponics + a compact list (no previews; Power BI claims removed where unverified). Hydroponics details use the case-study chevron. "Talk to me.", About eyebrow "07 / About", Process heading "How it works.". 
+- 2026-12-10: Owner facts and signature piece. Diagram redrawn: Building monitoring inside the Crew portal (from a read-only code read, notes in `docs-private/black-rock-system-notes.md`), website separate, 3D rooms "3D room models with sensor tags" (Planned). New "Watch an alert arrive" replay (`alertReplay`, `src/alertreplay.js`). Build now writes `dist/llms.txt`. AWS stack EC2, S3, Lambda, RDS, Power BI; Chicago ETL shows 1.4M+ records (from its README); AI InterConnect "deployed on the client’s hosting platform (LeadEngine)". Unused `classifier*`, `chicago*`, `aws*` previews deleted.
