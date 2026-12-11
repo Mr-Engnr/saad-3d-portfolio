@@ -10,6 +10,24 @@
         "value": "inter",
         "createdAt": "2026-12-04T16:08:10.789Z",
         "reason": "Project rule in CLAUDE.md: Inter only, no new fonts; user asked on 2026-12-04 to keep the current design system"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "audit/og/og.html"
+        ],
+        "createdAt": "2026-12-10T20:47:37.878Z",
+        "reason": "CLAUDE.md §6/§9: uppercase NN-style eyebrows are the site's documented style; the OG template mirrors the hero eyebrow"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "audit/og/og.html"
+        ],
+        "createdAt": "2026-12-10T20:47:38.193Z",
+        "reason": "CLAUDE.md §6 Hero glow: .hero::before 17% lavender radial is the page's one sanctioned gradient; the OG template mirrors it"
       }
     ]
   }
