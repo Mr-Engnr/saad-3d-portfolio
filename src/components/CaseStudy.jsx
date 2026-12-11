@@ -3,55 +3,21 @@ import { asset, site } from "../site";
 import { ExternalLink } from "./Shared";
 import IconFlow from "./IconFlow";
 
-// 01 / Flagship case study as a full-width "launch": a large title and one
-// line, then the system itself as the control. The piece map is a native
-// radio group (CSS :checked shows the matching screens), so it works in the
-// static production build with no script. 3D rooms has no screens and is not
-// selectable. Each screen links to its full-size image; src/zoom.js turns that
-// link into an in-page lightbox when JavaScript runs.
-//
-// Screens can carry numbered `callouts`: small decorative markers over the
-// screenshot (aria-hidden), explained by a numbered list under the stage. The
-// list sits in the same view as the screens, so only the selected view's
-// notes are displayed.
+// 01 / Flagship case study as a full-width "launch", visual-first: the title,
+// one line and up to three chips, then the system itself as the control (a
+// native radio group: CSS :checked shows the matching screens, so it works in
+// the static build with no script), then the alert replay, which ends on the
+// Book a call link. Everything else (the pieces' details, what the screens
+// show, the diagram, features, hosting, facts) sits in one Read more.
+// 3D rooms has no screens and is not selectable. Each screen links to its
+// full-size image; src/zoom.js turns that link into an in-page lightbox.
 
 const LAPTOP_SIZES =
   "(max-width: 767px) calc(100vw - 72px), (max-width: 1023px) calc(100vw - 120px), 780px";
 const LAPTOP_PAIRED_SIZES =
   "(max-width: 767px) calc(70vw - 40px), (max-width: 1023px) 66vw, 600px";
 
-// Numbers each screen's callouts. Paired screens (laptop + phone) share one
-// list, so their numbers run on; the portal's screens are shown one at a time,
-// so each starts again at 1.
-function numberCallouts(screens, continuous) {
-  let next = 1;
-  return screens.map((screen) => {
-    if (!continuous) next = 1;
-    return (screen.callouts || []).map((callout) => ({
-      ...callout,
-      n: next++,
-    }));
-  });
-}
-
-function Markers({ callouts }) {
-  if (!callouts.length) return null;
-  return (
-    <span className="screen-markers" aria-hidden="true">
-      {callouts.map((callout) => (
-        <span
-          className="screen-marker"
-          key={callout.n}
-          style={{ left: `${callout.x}%`, top: `${callout.y}%` }}
-        >
-          {callout.n}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function Screen({ screen, sizes, callouts = [], priority = false }) {
+function Screen({ screen, sizes, priority = false }) {
   const isPhone = screen.frame === "phone";
   const base = asset(`images/${screen.src}`);
   const full = isPhone ? `${base}-696.webp` : `${base}-1280.webp`;
@@ -90,7 +56,6 @@ function Screen({ screen, sizes, callouts = [], priority = false }) {
           aria-label={`Enlarge screenshot: ${screen.caption}`}
         >
           {image}
-          <Markers callouts={callouts} />
         </a>
       </div>
       {!isPhone && <div className="device-base" aria-hidden="true" />}
@@ -98,49 +63,14 @@ function Screen({ screen, sizes, callouts = [], priority = false }) {
   );
 }
 
-// The numbered notes for one set of markers.
-function Notes({ callouts, className = "" }) {
-  if (!callouts.length) return null;
-  return (
-    <ol
-      className={`view-notes ${className}`.trim()}
-      aria-label="What the numbers on the screenshot show"
-    >
-      {callouts.map((callout) => (
-        <li key={callout.n}>
-          <span className="view-note-number" aria-hidden="true">
-            {callout.n}
-          </span>
-          <span>{callout.text}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-// Under the device: the piece's one-sentence detail, the numbered notes for
-// its screen markers, then its stack as chips. Only the selected piece's view
-// is displayed, so only its notes and stack show.
-function PieceInfo({ piece, notes = null }) {
-  return (
-    <div className="view-info">
-      <p className="view-detail">{piece.detail}</p>
-      {notes}
-      {piece.stack?.length > 0 && (
-        <ul className="tags view-stack" aria-label={`${piece.name} stack`}>
-          {piece.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+// Captions stay in the markup for screen readers; the visible words live in
+// Read more.
+function Caption({ children }) {
+  return <figcaption className="visually-hidden">{children}</figcaption>;
 }
 
 function PortalView({ piece, priority }) {
-  // Two screens with their own small switch (Schedule / Estimate). Each
-  // screen has its own notes list; CSS shows the one for the checked screen.
-  const numbered = numberCallouts(piece.screens, false);
+  // Two screens with their own small switch (Schedule / Estimate).
   return (
     <div className="piece-view view-portal">
       {piece.screens.map((screen, index) => (
@@ -163,10 +93,9 @@ function PortalView({ piece, priority }) {
             <Screen
               screen={screen}
               sizes={LAPTOP_SIZES}
-              callouts={numbered[index]}
               priority={priority && index === 0}
             />
-            <figcaption>{screen.caption}</figcaption>
+            <Caption>{screen.caption}</Caption>
           </figure>
         ))}
       </div>
@@ -177,23 +106,12 @@ function PortalView({ piece, priority }) {
           </label>
         ))}
       </div>
-      <PieceInfo
-        piece={piece}
-        notes={piece.screens.map((screen, index) => (
-          <Notes
-            key={screen.key}
-            callouts={numbered[index]}
-            className={`view-notes-${screen.key}`}
-          />
-        ))}
-      />
     </div>
   );
 }
 
 function PairedView({ piece, priority }) {
-  // Laptop and phone side by side (building monitoring); one notes list.
-  const numbered = numberCallouts(piece.screens, true);
+  // Laptop and phone side by side (building monitoring).
   return (
     <div className={`piece-view view-${piece.key}`}>
       <figure className="view-pair">
@@ -203,57 +121,84 @@ function PairedView({ piece, priority }) {
               key={screen.key}
               screen={screen}
               sizes={LAPTOP_PAIRED_SIZES}
-              callouts={numbered[index]}
               priority={priority && index === 0}
             />
           ))}
         </div>
-        <figcaption>
+        <Caption>
           {piece.screens.map((screen) => screen.caption).join(" ")}
-        </figcaption>
+        </Caption>
       </figure>
-      <PieceInfo piece={piece} notes={<Notes callouts={numbered.flat()} />} />
     </div>
   );
 }
 
 function SingleView({ piece, priority }) {
   const [screen] = piece.screens;
-  const [callouts] = numberCallouts(piece.screens, true);
   return (
     <div className={`piece-view view-${piece.key}`}>
       <figure className="view-screen">
-        <Screen
-          screen={screen}
-          sizes={LAPTOP_SIZES}
-          callouts={callouts}
-          priority={priority}
-        />
-        <figcaption>{screen.caption}</figcaption>
+        <Screen screen={screen} sizes={LAPTOP_SIZES} priority={priority} />
+        <Caption>{screen.caption}</Caption>
       </figure>
-      <PieceInfo piece={piece} notes={<Notes callouts={callouts} />} />
     </div>
   );
 }
 
+// The switcher: piece names only (3D rooms is shown as Planned, never
+// selectable). Each piece's line and detail are in Read more.
 function MapPiece({ piece }) {
   if (!piece.screens.length) {
-    // Planned piece: shown in the map, never selectable.
     return (
       <div className="map-piece map-piece-planned">
         <span className="map-name">
           {piece.name}
           {piece.status && <span className="map-status">{piece.status}</span>}
         </span>
-        <span className="map-line">{piece.line}</span>
       </div>
     );
   }
   return (
     <label className="map-piece" htmlFor={`piece-${piece.key}`}>
       <span className="map-name">{piece.name}</span>
-      <span className="map-line">{piece.line}</span>
     </label>
+  );
+}
+
+// Read more: what each piece is, what its screens show, and its stack.
+function PieceDetails() {
+  return (
+    <div className="case-pieces">
+      {study.pieces.map((piece) => {
+        const notes = piece.screens.flatMap((screen) =>
+          (screen.callouts || []).map((callout) => callout.text),
+        );
+        return (
+          <div className="case-piece" key={piece.key}>
+            <h4>
+              {piece.name}
+              {piece.status && (
+                <span className="map-status">{piece.status}</span>
+              )}
+            </h4>
+            <p>{piece.detail}</p>
+            {notes.length > 0 && (
+              <ul>
+                {notes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            )}
+            {piece.stack?.length > 0 && (
+              <p className="case-piece-stack">
+                <span className="visually-hidden">Built with: </span>
+                {piece.stack.join(" · ")}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -380,8 +325,10 @@ function AlertReplay() {
 
 export default function CaseStudy() {
   const selectable = study.pieces.filter((piece) => piece.screens.length);
-  const hosted = study.pieces.filter((piece) => piece.hosted);
-  const others = study.pieces.filter((piece) => !piece.hosted);
+  const ordered = [
+    ...study.pieces.filter((piece) => piece.hosted),
+    ...study.pieces.filter((piece) => !piece.hosted),
+  ];
   const defaultKey = selectable.some((piece) => piece.key === study.defaultPiece)
     ? study.defaultPiece
     : selectable[0].key;
@@ -398,7 +345,12 @@ export default function CaseStudy() {
         <h2 id="case-title" className="launch-title">
           {study.name}
         </h2>
-        <p className="launch-value">{study.summary}</p>
+        <p className="launch-value">{study.outcome}</p>
+        <ul className="tags launch-chips" aria-label="Technologies">
+          {study.chips.slice(0, 3).map((chip) => (
+            <li key={chip}>{chip}</li>
+          ))}
+        </ul>
       </header>
 
       <div
@@ -422,15 +374,7 @@ export default function CaseStudy() {
         ))}
 
         <div className="piece-map">
-          <div className="map-host">
-            <p className="map-host-label">{study.hostingLabel}</p>
-            <div className="map-host-items">
-              {hosted.map((piece) => (
-                <MapPiece piece={piece} key={piece.key} />
-              ))}
-            </div>
-          </div>
-          {others.map((piece) => (
+          {ordered.map((piece) => (
             <MapPiece piece={piece} key={piece.key} />
           ))}
         </div>
@@ -450,38 +394,13 @@ export default function CaseStudy() {
       </div>
 
       <div className="container launch-details">
-        <LaunchFlow />
         <AlertReplay />
-
-        <dl className="launch-facts">
-          <div>
-            <dt>Role</dt>
-            <dd>{study.role}</dd>
-          </div>
-          <div>
-            <dt>Client</dt>
-            <dd>An electrical contractor in Colorado.</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>
-              <span className="status-badge">{study.status}</span>
-            </dd>
-          </div>
-          <div className="launch-facts-link">
-            <dt className="visually-hidden">Live site</dt>
-            <dd>
-              <ExternalLink href={study.url} label={`Visit site: ${study.name}`}>
-                Visit site
-              </ExternalLink>
-            </dd>
-          </div>
-        </dl>
 
         <details className="case-details">
           <summary>
-            <span className="label-closed">Read the full case study</span>
-            <span className="label-open">Hide the case study</span>
+            <span className="label-closed">Read more</span>
+            <span className="label-open">Show less</span>
+            <span className="visually-hidden">: the {study.name} case study</span>
             <svg
               className="case-chevron"
               width="18"
@@ -501,7 +420,15 @@ export default function CaseStudy() {
           <div className="case-body">
             <section className="case-block" aria-labelledby="case-problem">
               <h3 id="case-problem">Problem</h3>
+              <p className="case-lead">{study.summary}</p>
               <p className="case-lead">{study.problem}</p>
+            </section>
+            <section className="case-block" aria-labelledby="case-pieces">
+              <h3 id="case-pieces">The pieces</h3>
+              <PieceDetails />
+            </section>
+            <section className="case-block" aria-labelledby="launch-flow-title">
+              <LaunchFlow />
             </section>
             <section className="case-block" aria-labelledby="case-features">
               <h3 id="case-features">Key features</h3>
@@ -520,8 +447,37 @@ export default function CaseStudy() {
             </section>
             <section className="case-block" aria-labelledby="case-hosting">
               <h3 id="case-hosting">Hosting</h3>
-              <p className="case-lead">{study.hosting}</p>
+              <p className="case-lead">
+                {study.hostingLabel}. {study.hosting}
+              </p>
             </section>
+            <dl className="launch-facts">
+              <div>
+                <dt>Role</dt>
+                <dd>{study.role}</dd>
+              </div>
+              <div>
+                <dt>Client</dt>
+                <dd>An electrical contractor in Colorado.</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>
+                  <span className="status-badge">{study.status}</span>
+                </dd>
+              </div>
+              <div className="launch-facts-link">
+                <dt className="visually-hidden">Live site</dt>
+                <dd>
+                  <ExternalLink
+                    href={study.url}
+                    label={`Visit site: ${study.name}`}
+                  >
+                    Visit site
+                  </ExternalLink>
+                </dd>
+              </div>
+            </dl>
           </div>
         </details>
       </div>

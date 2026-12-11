@@ -67,6 +67,11 @@ export const blackRockCaseStudy = {
   status: "In active development",
   summary:
     "A website, a custom crew portal, and building monitoring for an electrical contractor in Colorado, built as connected pieces.",
+  // Visible head (visual-first): one line, max 3 chips. Everything else is in
+  // the section's Read more.
+  outcome:
+    "One portal where an electrical contractor’s crews run their jobs and see building alerts live.",
+  chips: ["React", "FastAPI", "Supabase"],
   role: "Developer for the full project, in a phased engagement.",
   url: "https://blackrockelectric.pro/",
   domain: "blackrockelectric.pro",
