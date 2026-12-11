@@ -37,7 +37,7 @@ export default function Works() {
                   {project.tags?.length > 0 && (
                     <p className="engineering-stack">
                       <span className="visually-hidden">Built with: </span>
-                      {project.tags.join(" · ")}
+                      {project.tags.slice(0, 3).join(" · ")}
                     </p>
                   )}
                 </div>

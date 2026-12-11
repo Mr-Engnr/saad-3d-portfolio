@@ -19,6 +19,12 @@
   --muted: #a7a6ad;
   --accent: #b79aee;
   --line: #303034;
+  /* Icon-flow palette (owner-approved exception to the single accent,
+     2026-12-11): one muted tint per step type, used only in icon flows. */
+  --flow-input: #8fb3d6;
+  --flow-ai: #b79aee;
+  --flow-people: #d6b47e;
+  --flow-output: #86c2a0;
   color-scheme: dark;
 }
 * {
@@ -322,141 +328,13 @@ ul {
   object-fit: cover;
   object-position: top;
 }
-.architecture {
-  margin-top: 22px;
-}
-.architecture ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 8px;
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 0;
-}
-.architecture li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  line-height: 1.5;
-}
-.architecture .flow-step {
-  border: 1px solid var(--line);
-  padding: 8px 10px;
-  border-radius: 3px;
-}
+
 .flow-arrow {
   color: var(--accent);
 }
-.architecture-preview {
-  margin: 0;
-  padding: 28px;
-  aspect-ratio: 16 / 9;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: #202023;
-  border-bottom: 1px solid var(--line);
-}
-.technical-copy .project-role {
-  font-size: 12px;
-}
-.technical-card .technical-copy > .image-caption {
-  margin-top: 14px;
-  font-size: 12px;
-}
+
 /* "In → Out" example row on automation cards: two cells, one hairline. */
-.project-example {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 20px 0 0;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-.project-example > div {
-  padding: 12px 14px;
-  min-width: 0;
-}
-.project-example > div + div {
-  border-left: 1px solid var(--line);
-}
-.project-example dt {
-  margin-bottom: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-.project-example div + div dt {
-  color: var(--accent);
-}
-.project-example dd {
-  margin: 0;
-  color: #bdbcc2;
-  font-size: 13px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-.project-role span {
-  color: var(--text);
-  margin-right: 12px;
-}
-.technical-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 28px;
-}
-.technical-card {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-}
-.technical-image {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  min-width: 0;
-  background: #202023;
-  border-bottom: 1px solid var(--line);
-  padding: 20px;
-  aspect-ratio: 16 / 9;
-  transition: background-color 0.18s ease;
-}
-.technical-image img {
-  min-height: 0;
-  min-width: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-.technical-image:hover,
-.technical-image:focus-visible {
-  background-color: #29282d;
-}
-.technical-image:focus-visible {
-  outline-offset: -4px;
-}
-.technical-copy {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.technical-copy h3 {
-  font-size: 24px;
-  margin-top: 14px;
-}
-.technical-copy > p:not(.eyebrow) {
-  font-size: 14px;
-  color: var(--muted);
-  margin-top: 16px;
-}
+
 .tags {
   list-style: none;
   display: flex;
@@ -472,99 +350,11 @@ ul {
   border-radius: 3px;
   color: #c4c2ca;
 }
-.technical-copy .text-link {
-  margin-top: auto;
-  align-self: flex-start;
-}
-.technical-card-featured {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
-}
-.technical-card-featured > .technical-image {
-  aspect-ratio: 3 / 4;
-  border-bottom: 0;
-}
-.technical-card-featured > .technical-copy {
-  align-self: center;
-  padding: 36px;
-}
-.technical-card-featured h3 {
-  font-size: 26px;
-}
-.technical-card-wide {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.technical-card-wide > .technical-image {
-  align-self: stretch;
-  aspect-ratio: auto;
-  min-height: 0;
-  border-bottom: 0;
-  border-right: 1px solid var(--line);
-}
-.technical-card-wide > .technical-copy {
-  align-self: center;
-}
-.project-details {
-  grid-column: 1 / -1;
-  border-top: 1px solid var(--line);
-}
-.project-details summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 20px 28px;
-  min-height: 44px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-  list-style: none;
-  transition: color 0.18s ease;
-}
-.project-details summary::-webkit-details-marker {
-  display: none;
-}
-.project-details summary:hover {
-  color: var(--accent);
-}
-.project-details[open] .case-chevron {
-  transform: rotate(180deg);
-}
-.project-details[open] .label-closed,
-.project-details:not([open]) .label-open {
-  display: none;
-}
-.project-details summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -4px;
-}
-.project-details .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+
 .project-details-content {
   padding: 0 28px 28px;
 }
-.project-details h4 {
-  margin: 0 0 14px;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-.project-details p,
-.project-details li {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 800px;
-}
+
 .project-detail-section {
   border-top: 1px solid var(--line);
   padding-top: 28px;
@@ -1164,43 +954,8 @@ ul {
   .process-cta .button {
     width: 100%;
   }
-  .technical-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .technical-card-featured,
-  .technical-card-wide {
-    grid-template-columns: 1fr;
-  }
-  .technical-card-wide > .technical-image {
-    aspect-ratio: 16 / 9;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .technical-card-featured > .technical-image {
-    aspect-ratio: 4 / 3;
-  }
-  .technical-card-featured > .technical-copy {
-    padding: 24px;
-  }
-  .technical-card-featured h3 {
-    font-size: 26px;
-  }
   .project-details-content {
     padding-inline: 24px;
-  }
-  .technical-copy {
-    padding: 24px;
-  }
-  .technical-copy h3 {
-    font-size: 23px;
-  }
-  .project-example {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .project-example > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
   .additional-work {
     margin-top: 36px;
@@ -1301,20 +1056,7 @@ ul {
   }
 }
 
-.client-contribution {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin: 20px 0;
-}
-.client-contribution span {
-  display: block;
-  color: var(--text);
-  font-size: 12px;
-  margin-bottom: 4px;
-}
-
-/* 01 / AI Systems & Products ------------------------------------------- */
+/* Shared status pill (cards, Building now) ------------------------------ */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -1329,299 +1071,9 @@ ul {
   letter-spacing: 0.02em;
   line-height: 1.4;
 }
-.fx-case {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  overflow: hidden;
-}
-.fx-case-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 64px;
-  padding: 44px;
-}
-.fx-case-copy h3 {
-  margin-top: 20px;
-  font-size: clamp(28px, 2.8vw, 40px);
-  line-height: 1.02;
-  letter-spacing: -0.055em;
-  text-wrap: balance;
-}
-.fx-case-summary {
-  margin-top: 20px;
-  max-width: 620px;
-  color: #bdbcc2;
-  font-size: 17px;
-}
-.fx-case-facts {
-  align-self: end;
-  display: grid;
-  gap: 18px;
-  margin: 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-.fx-case-facts dt {
-  margin-bottom: 5px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.fx-case-facts dd {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  /* Keeps a short last word ("NDA.") from wrapping onto its own line. */
-  text-wrap: pretty;
-}
-.fx-case-facts .tags {
-  margin: 4px 0 0;
-}
-.fx-case-pipeline {
-  padding: 32px 44px 40px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-}
-.fx-case-pipeline > h4 {
-  margin: 0 0 20px;
-}
-.pipeline {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pipeline-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 22px 22px 24px;
-}
-.pipeline-stage + .pipeline-stage {
-  border-left: 1px solid var(--line);
-}
-.pipeline-stage + .pipeline-stage::before {
-  content: "→" / "";
-  position: absolute;
-  top: 19px;
-  left: -9px;
-  padding-block: 2px;
-  background: var(--bg);
-  color: var(--accent);
-  font-size: 14px;
-  line-height: 1;
-}
-.pipeline-step {
-  color: var(--muted);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.pipeline-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-}
-.pipeline-detail {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.pipeline-gate {
-  border-radius: 4px;
-  outline: 1px solid var(--accent);
-  outline-offset: -1px;
-  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
-}
-.pipeline-gate + .pipeline-stage {
-  border-left-color: transparent;
-}
-.pipeline-gate .pipeline-step {
-  color: var(--accent);
-}
-.pipeline-gate .pipeline-detail {
-  color: #c4c2ca;
-}
-.pipeline-note {
-  max-width: 640px;
-  margin-top: 24px;
-  font-size: 15px;
-}
-.product-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-  margin-top: 28px;
-}
-.product-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-}
-.product-card .client-preview {
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-}
-.product-card .client-preview:hover {
-  transform: none;
-}
-.product-card .client-preview:hover .preview-caption {
-  color: var(--accent);
-}
-.product-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 28px;
-}
-.product-title h3 {
-  margin-top: 12px;
-  font-size: 24px;
-}
-.product-title .status-badge {
-  margin-top: 12px;
-}
-.product-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-.product-description {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 15px;
-}
-.product-body .client-contribution {
-  margin: 18px 0;
-}
-.product-body .tags {
-  margin-top: 0;
-}
-.product-body .text-link {
-  align-self: flex-start;
-  margin-top: auto;
-}
-/* Feature rows (a product with a screenshot or a carousel): media | copy. */
-.product-main {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-.product-feature .product-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-}
-.product-media {
-  min-width: 0;
-  border-right: 1px solid var(--line);
-  background: #202023;
-}
-.product-feature .client-preview {
-  border-bottom: 0;
-}
-.product-feature .product-copy {
-  align-self: center;
-  padding: 36px;
-}
-.product-feature .product-body .text-link {
-  margin-top: 8px;
-}
+
 /* A single screenshot fills the media column's height beside taller copy. */
-.product-media > .client-preview {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.product-media > .client-preview img {
-  flex: 1;
-  min-height: 0;
-  aspect-ratio: auto;
-  object-position: top center;
-}
-.product-highlights {
-  margin: 18px 0 0;
-  padding-left: 18px;
-  color: #c4c2ca;
-  font-size: 14px;
-  line-height: 1.7;
-}
-.product-highlights li + li {
-  margin-top: 6px;
-}
-.product-stack {
-  margin-bottom: 24px;
-}
-.product-stack ul {
-  display: grid;
-  gap: 6px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.product-stack li span {
-  color: var(--text);
-  font-weight: 500;
-}
-.product-pieces {
-  padding: 28px 36px 32px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-}
-.product-pieces > h4 {
-  margin: 0 0 8px;
-}
-.product-pieces ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.product-pieces li {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
-  padding-block: 16px;
-}
-.product-pieces li + li {
-  border-top: 1px solid var(--line);
-}
-.piece-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.4;
-}
-.piece-detail {
-  color: #c4c2ca;
-  font-size: 14px;
-}
-.piece-stack {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-.piece-stack span {
-  margin-right: 10px;
-  color: var(--text);
-}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -1738,100 +1190,8 @@ ul {
     scroll-behavior: smooth;
   }
 }
-@media (max-width: 1023px) {
-  .fx-case-head {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 36px;
-  }
-  .fx-case-facts {
-    align-self: start;
-  }
-  .fx-case-pipeline {
-    padding: 28px 36px 36px;
-  }
-  .pipeline {
-    grid-template-columns: 1fr;
-  }
-  .pipeline-stage {
-    display: grid;
-    grid-template-columns: 32px minmax(0, 200px) minmax(0, 1fr);
-    gap: 16px;
-    align-items: baseline;
-    padding: 18px 16px;
-  }
-  .pipeline-stage + .pipeline-stage {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .pipeline-gate + .pipeline-stage {
-    border-top-color: transparent;
-  }
-  .pipeline-stage + .pipeline-stage::before {
-    display: none;
-  }
-  .product-feature .product-main {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .product-media {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .product-media > .client-preview img {
-    flex: none;
-    aspect-ratio: 1280 / 900;
-  }
-  .product-feature .product-copy,
-  .product-pieces {
-    padding-inline: 32px;
-  }
-  .product-pieces li {
-    grid-template-columns: 200px minmax(0, 1fr);
-  }
-}
+
 @media (max-width: 767px) {
-  .fx-case-head {
-    padding: 24px;
-    gap: 28px;
-  }
-  .fx-case-copy h3 {
-    font-size: 24px;
-    margin-top: 16px;
-  }
-  .fx-case-summary {
-    font-size: 16px;
-  }
-  .fx-case-pipeline {
-    padding: 24px;
-  }
-  .pipeline-stage {
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 6px 12px;
-    padding: 16px 14px;
-  }
-  .pipeline-detail {
-    grid-column: 2;
-  }
-  .product-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .product-copy {
-    padding: 24px;
-  }
-  .product-title h3 {
-    font-size: 23px;
-  }
-  .product-feature .product-copy {
-    padding: 24px;
-  }
-  .product-pieces {
-    padding: 22px 24px 24px;
-  }
-  .product-pieces li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
   .carousel-slide figcaption {
     padding-inline: 16px;
   }
@@ -2513,7 +1873,7 @@ ul {
    below the fold, then .is-playing once in view, and every step animates
    once (forwards). Reduced motion and print never arm it. */
 .alert-replay {
-  --replay-step: 650ms;
+  --replay-step: 800ms;
   margin: 0 0 40px;
   padding: 24px;
   border: 1px solid var(--line);
@@ -2543,60 +1903,7 @@ ul {
   gap: 24px;
   align-items: center;
 }
-.alert-steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* The track behind the dots; its lavender fill grows as the steps light. */
-.alert-steps::before,
-.alert-steps::after {
-  content: "";
-  position: absolute;
-  top: 11px;
-  left: 12px;
-  /* Ends at the last dot: one column (of five, 16px gaps) minus half a dot. */
-  right: calc((100% - 64px) / 5 - 12px);
-  height: 1px;
-  background: #3a3940;
-}
-.alert-steps::after {
-  background: var(--accent);
-  transform-origin: left center;
-}
-.alert-step {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.alert-step-dot {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: var(--accent);
-  color: #17121f;
-  font-size: 12px;
-  font-weight: 600;
-}
-.alert-step-title {
-  margin-top: 6px;
-  font-size: 14px;
-  font-weight: 500;
-}
-.alert-step-line {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
+
 .alert-card {
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
@@ -2642,17 +1949,7 @@ ul {
 }
 
 /* Armed: the waiting state, only ever seen for a moment before it plays. */
-.alert-replay.is-armed:not(.is-done) .alert-step-dot {
-  background: transparent;
-  color: var(--accent);
-}
-.alert-replay.is-armed:not(.is-done) .alert-step-title,
-.alert-replay.is-armed:not(.is-done) .alert-step-line {
-  opacity: 0.4;
-}
-.alert-replay.is-armed:not(.is-done) .alert-steps::after {
-  transform: scaleX(0);
-}
+
 .alert-replay.is-armed:not(.is-done) .alert-card,
 .alert-replay.is-armed:not(.is-done) .alert-replay-cta {
   opacity: 0;
@@ -2664,50 +1961,35 @@ ul {
 .alert-replay.is-armed:not(.is-done) .alert-card-after {
   opacity: 0;
 }
-/* Playing: each step lights in turn, then the card arrives, is taken, and
-   the closing line appears. ~4.4s in total, once. */
-.alert-replay.is-playing .alert-step-dot {
-  animation: replay-dot 300ms var(--ease-out) forwards;
+/* Playing: each icon step lights in turn, then the card arrives, is taken,
+   and the closing line appears. ~3.7s in total, once. */
+.alert-replay.is-armed:not(.is-done) .flow-node {
+  opacity: 0.3;
+}
+.alert-replay.is-playing .flow-node {
+  animation: replay-text 360ms var(--ease-out) forwards;
   animation-delay: calc(var(--step) * var(--replay-step));
 }
-.alert-replay.is-playing .alert-step-title,
-.alert-replay.is-playing .alert-step-line {
-  animation: replay-text 300ms var(--ease-out) forwards;
-  animation-delay: calc(var(--step) * var(--replay-step));
-}
-.alert-replay.is-playing .alert-steps::after {
-  animation: replay-track calc(var(--replay-step) * 4) linear forwards;
-}
+
 .alert-replay.is-playing .alert-card {
   animation: replay-rise 420ms var(--ease-out) forwards;
-  animation-delay: calc(var(--replay-step) * 3);
+  animation-delay: calc(var(--replay-step) * 2);
 }
 .alert-replay.is-playing .alert-card-before {
   animation: replay-hide 240ms linear forwards;
-  animation-delay: calc(var(--replay-step) * 4 + 300ms);
+  animation-delay: calc(var(--replay-step) * 3 + 300ms);
 }
 .alert-replay.is-playing .alert-card-after {
   animation: replay-show 240ms linear forwards;
-  animation-delay: calc(var(--replay-step) * 4 + 300ms);
+  animation-delay: calc(var(--replay-step) * 3 + 300ms);
 }
 .alert-replay.is-playing .alert-replay-cta {
   animation: replay-rise 420ms var(--ease-out) forwards;
-  animation-delay: calc(var(--replay-step) * 4 + 900ms);
-}
-@keyframes replay-dot {
-  to {
-    background: var(--accent);
-    color: #17121f;
-  }
+  animation-delay: calc(var(--replay-step) * 3 + 900ms);
 }
 @keyframes replay-text {
   to {
     opacity: 1;
-  }
-}
-@keyframes replay-track {
-  to {
-    transform: none;
   }
 }
 @keyframes replay-rise {
@@ -2890,15 +2172,10 @@ ul {
     opacity: 1;
     transform: none;
   }
-  .alert-replay *,
-  .alert-replay .alert-steps::after {
+  .alert-replay * {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-  .alert-replay .alert-step-dot {
-    background: var(--accent) !important;
-    color: #17121f !important;
   }
   .alert-replay .alert-card-before {
     opacity: 0 !important;
@@ -3041,36 +2318,6 @@ ul {
   .alert-replay {
     padding: 20px;
   }
-  /* Steps stack; short hairlines join each dot to the next one (the dots
-     still light in turn, the long track is desktop only). */
-  .alert-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-  .alert-steps::before,
-  .alert-steps::after {
-    display: none;
-  }
-  .alert-step:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    top: 28px;
-    bottom: -12px;
-    left: 11.5px;
-    width: 1px;
-    background: #3a3940;
-  }
-  .alert-step {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 2px 14px;
-  }
-  .alert-step-dot {
-    grid-row: span 2;
-  }
-  .alert-step-title {
-    margin-top: 2px;
-  }
   .alert-card {
     max-width: none;
   }
@@ -3092,100 +2339,6 @@ ul {
    same weight as the FX case study. Head: title + one-line value | facts
    (contribution, stack chips, link). Band: highlights in columns.
    --------------------------------------------------------------------------- */
-.product-sheet {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-}
-.product-sheet-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 64px;
-  padding: 44px;
-}
-.product-sheet-head.is-single {
-  grid-template-columns: minmax(0, 1fr);
-}
-.product-sheet h3 {
-  margin-top: 20px;
-  font-size: clamp(28px, 2.8vw, 40px);
-  line-height: 1.02;
-  letter-spacing: -0.055em;
-}
-.product-sheet-value {
-  max-width: 620px;
-  margin-top: 20px;
-  color: #bdbcc2;
-  font-size: 17px;
-}
-.product-sheet .status-badge {
-  margin-top: 18px;
-}
-.product-sheet-facts .text-link {
-  margin-top: -6px;
-}
-.stack-chips {
-  margin: 4px 0 0;
-}
-.stack-chips li span {
-  color: var(--muted);
-}
-.product-sheet-band {
-  padding: 32px 44px 40px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-}
-.product-sheet-band > h4 {
-  margin: 0 0 20px;
-}
-.product-sheet-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.product-sheet-highlights li {
-  padding: 4px 28px 4px 0;
-  font-size: 16px;
-  line-height: 1.6;
-}
-.product-sheet-highlights li + li {
-  padding-left: 28px;
-  border-left: 1px solid var(--line);
-}
-@media (max-width: 1023px) {
-  .product-sheet-head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding: 32px;
-  }
-  .product-sheet-band {
-    padding: 28px 32px 32px;
-  }
-  .product-sheet-highlights {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-  .product-sheet-highlights li,
-  .product-sheet-highlights li + li {
-    padding: 0 0 0 16px;
-    border-left: 2px solid var(--line);
-  }
-}
-@media (max-width: 767px) {
-  .product-sheet-head {
-    padding: 24px 20px;
-  }
-  .product-sheet-band {
-    padding: 24px 20px 28px;
-  }
-  .product-sheet h3 {
-    font-size: 24px;
-    margin-top: 16px;
-  }
-}
 
 /* ---------------------------------------------------------------------------
    03 / Web builds (components/WebBuilds.jsx): three small open cards. One
@@ -3246,11 +2399,7 @@ ul {
 .web-shot:focus-visible {
   outline-offset: -3px;
 }
-.web-radio-1:checked ~ .web-frame .web-shot-2,
-.web-radio-2:checked ~ .web-frame .web-shot-1 {
-  visibility: hidden;
-  opacity: 0;
-}
+
 .web-shot {
   transition:
     opacity 0.3s ease,
@@ -3269,83 +2418,7 @@ ul {
 .web-shots.is-playing .web-loop {
   opacity: 1;
 }
-.web-switch {
-  display: flex;
-  gap: 2px;
-  padding: 10px 14px 0;
-}
-.web-switch label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 13px;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.web-switch label::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: #4a494e;
-  transition: background-color 0.2s ease;
-}
-.web-switch label:first-child {
-  padding-left: 6px;
-}
-.web-switch label:hover {
-  color: var(--text);
-}
-.web-radio-1:checked ~ .web-switch label:nth-child(1),
-.web-radio-2:checked ~ .web-switch label:nth-child(2) {
-  color: var(--text);
-}
-.web-radio-1:checked ~ .web-switch label:nth-child(1)::before,
-.web-radio-2:checked ~ .web-switch label:nth-child(2)::before {
-  background: var(--accent);
-}
-.web-radio-1:focus-visible ~ .web-switch label:nth-child(1),
-.web-radio-2:focus-visible ~ .web-switch label:nth-child(2) {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-.web-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 6px 20px 20px;
-}
-.web-copy .category {
-  margin: 0;
-  font-size: 12px;
-}
-.web-copy h3 {
-  margin: 6px 0 0;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-.web-value {
-  margin: 10px 0 0;
-  color: #bdbcc2;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.web-copy .client-contribution {
-  margin: 14px 0 12px;
-  font-size: 13px;
-  line-height: 1.65;
-}
-.web-copy .text-link {
-  margin-top: auto;
-  font-size: 14px;
-}
+
 .web-builds-cta {
   margin-top: 28px;
 }
@@ -3354,26 +2427,347 @@ ul {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .web-card {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-  .web-frame,
-  .web-switch {
-    grid-column: 1;
-  }
-  .web-copy {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    padding: 20px 24px;
+}
+
+/* ---------------------------------------------------------------------------
+   Visual-first cards (2026-12-11). Icon flows (IconFlow.jsx), the shared
+   project card (WorkCard.jsx), its Read more disclosure, and the Building now
+   strip. Step colours come from the four --flow-* tokens only.
+   --------------------------------------------------------------------------- */
+.icon-flow {
+  display: grid;
+  grid-template-columns: repeat(var(--flow-count), minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-input {
+  --flow: var(--flow-input);
+}
+.flow-ai {
+  --flow: var(--flow-ai);
+}
+.flow-people {
+  --flow: var(--flow-people);
+}
+.flow-output {
+  --flow: var(--flow-output);
+}
+.flow-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: center;
+}
+/* Soft tinted circle behind each icon; the icon itself carries the tint. */
+.flow-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--flow) 30%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--flow) 14%, var(--surface));
+  color: var(--flow);
+}
+/* A gate step (the FX safety layer) gets a ring, not a new colour. */
+.flow-gate .flow-icon {
+  outline: 1px solid var(--flow);
+  outline-offset: 3px;
+}
+/* The arrow sits in the gap before each step, level with the icon centres. */
+.flow-link {
+  position: absolute;
+  top: 24px;
+  left: -6px;
+  display: grid;
+  color: #626067;
+  transform: translate(-50%, -50%);
+}
+.flow-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.flow-label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.flow-detail {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.icon-flow-compact {
+  gap: 8px;
+}
+.icon-flow-compact .flow-icon {
+  width: 38px;
+  height: 38px;
+}
+.icon-flow-compact .flow-link {
+  top: 19px;
+  left: -4px;
+}
+.icon-flow-compact .flow-label {
+  font-size: 12px;
+}
+
+/* One card shape for every project: visual, then title, one line, up to
+   three chips, a link and Read more. */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+.work-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.work-visual {
+  padding: 32px 24px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.web-card .work-visual,
+.work-card-photo .work-visual {
+  padding: 0;
+  background: #202023;
+}
+.work-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 28px 20px;
+}
+.work-body h3 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.work-outcome {
+  color: #bdbcc2;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.work-body .tags {
+  margin: 2px 0 0;
+}
+
+/* Read more: native <details>; the summary is a 44px target. */
+.read-more {
+  align-self: stretch;
+  /* Pinned to the card bottom, so Read more lines up across a row. */
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+.read-more summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+.read-more summary::-webkit-details-marker {
+  display: none;
+}
+.read-more summary:hover {
+  color: var(--text);
+}
+.read-more summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.read-more .case-chevron {
+  transition: transform 0.2s ease;
+}
+.read-more[open] .case-chevron {
+  transform: rotate(180deg);
+}
+.read-more[open] .label-closed,
+.read-more:not([open]) .label-open {
+  display: none;
+}
+.read-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 0 12px;
+}
+.read-more-body p,
+.read-more-body li {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.read-more-body h4 {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.read-more-body ul,
+.read-more-body ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+}
+.read-more-body strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.read-more-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.read-more-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.read-more-facts dd {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.read-more-shot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+  background: #202023;
+}
+
+/* Photo card (Hydroponics): photo | copy on desktop. */
+.work-card-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+.work-card-photo .work-visual {
+  border-right: 1px solid var(--line);
+  border-bottom: 0;
+}
+.work-photo {
+  height: 100%;
+}
+.work-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.work-card-photo .work-body {
+  justify-content: center;
+  padding: 32px;
+}
+
+/* 04 / Building now: small cards, status pill, one line, one compact flow. */
+.building-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.building-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.building-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.building-copy h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.building-copy p:not(.status-badge) {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .work-grid,
+  .building-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 @media (max-width: 767px) {
-  .web-card {
+  /* Flows stack into a vertical list: icon beside its text, arrows down. */
+  .icon-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .flow-node {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .flow-link {
+    top: -7px;
+    left: 24px;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .icon-flow-compact .flow-link {
+    top: -7px;
+    left: 19px;
+  }
+  .work-visual {
+    padding: 24px 20px;
+  }
+  .work-body,
+  .work-card-photo .work-body {
+    padding: 20px 20px 14px;
+  }
+  .work-card-photo {
     display: flex;
   }
-  .web-copy {
-    padding: 6px 20px 20px;
+  .work-card-photo .work-visual {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
+  .work-photo img {
+    min-height: 0;
+  }
+}
+/* Cards in a row line up at rest; once a Read more is open, each card keeps
+   its own height so the others don't grow empty space. */
+.work-grid:has(.read-more[open]),
+.web-grid:has(.read-more[open]) {
+  align-items: start;
 }

@@ -19,8 +19,8 @@ export default function Hero() {
           AI that runs your <span>repeat work.</span>
         </h1>
         <p className="hero-description">
-          I design, build and ship AI systems for founders and small businesses:
-          crew portals, live monitoring and AI agents.
+          I build AI systems for founders: crew portals, live monitoring and AI
+          agents.
         </p>
         <div className="hero-ctas">
           <a

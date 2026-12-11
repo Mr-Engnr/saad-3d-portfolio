@@ -1,6 +1,7 @@
 import { blackRockCaseStudy as study } from "../constants";
 import { asset, site } from "../site";
 import { ExternalLink } from "./Shared";
+import IconFlow from "./IconFlow";
 
 // 01 / Flagship case study as a full-width "launch": a large title and one
 // line, then the system itself as the control. The piece map is a native
@@ -353,21 +354,11 @@ function AlertReplay() {
         <span className="alert-replay-caption">{replay.caption}</span>
       </figcaption>
       <div className="alert-replay-body">
-        <ol className="alert-steps">
-          {replay.steps.map((step, index) => (
-            <li
-              className="alert-step"
-              key={step.title}
-              style={{ "--step": index }}
-            >
-              <span className="alert-step-dot" aria-hidden="true">
-                {index + 1}
-              </span>
-              <span className="alert-step-title">{step.title}</span>
-              <span className="alert-step-line">{step.line}</span>
-            </li>
-          ))}
-        </ol>
+        <IconFlow
+          steps={replay.steps}
+          label="How an alert reaches the crew"
+          className="alert-flow"
+        />
         <div className="alert-card" aria-hidden="true">
           <p className="alert-card-title">{replay.card.title}</p>
           <p className="alert-card-place">{replay.card.place}</p>

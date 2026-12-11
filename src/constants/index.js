@@ -14,6 +14,16 @@ export const fxTradingAgent = {
     "Turns breaking financial news into currency (FX) trades. It reads live news, has an AI language model (LLM) judge each item as a possible trade, and sends an order to the broker, Interactive Brokers, only after it clears a dedicated safety layer.",
   engagement: "Delivered for a paying client. Details under NDA.",
   role: "AI Agent Developer & System Architect",
+  // Visual-first card: one line, max 3 chips; the rest sits in Read more.
+  outcome: "Trades currency on breaking news, behind a safety gate.",
+  chips: ["Python", "OpenAI API", "Interactive Brokers"],
+  flow: [
+    { icon: "newspaper", type: "input", label: "News" },
+    { icon: "brain", type: "ai", label: "AI judge" },
+    { icon: "shield-check", type: "ai", label: "Safety gate", gate: true },
+    { icon: "arrow-left-right", type: "output", label: "Trade" },
+    { icon: "clipboard-check", type: "people", label: "Review" },
+  ],
   tags: ["Python", "OpenAI API", "Interactive Brokers API", "LSEG Eikon"],
   stages: [
     {
@@ -252,12 +262,12 @@ export const blackRockCaseStudy = {
   alertReplay: {
     title: "Watch an alert arrive",
     caption: "Illustration of the alert flow",
+    // Sensor > alert > phone > crew, drawn as an icon flow.
     steps: [
-      { title: "Water detected", line: "A leak sensor in the building gets wet." },
-      { title: "Sent out", line: "The hub in the building sends the reading. Nothing connects in." },
-      { title: "Confirmed", line: "The reading has to hold for a minute, then the card turns to Act now." },
-      { title: "On every screen", line: "Laptop and phone within seconds, plus an email and a phone notification." },
-      { title: "Taken", line: "Someone taps I’m on it, and the whole team sees who has it." },
+      { icon: "droplets", type: "input", label: "Sensor", detail: "A leak sensor gets wet." },
+      { icon: "bell-ring", type: "ai", label: "Alert", detail: "Holds a minute, then Act now." },
+      { icon: "smartphone", type: "output", label: "Phone", detail: "Laptop and phone in seconds, plus email." },
+      { icon: "hard-hat", type: "people", label: "Crew", detail: "Someone taps I’m on it." },
     ],
     card: {
       title: "Water detected",
@@ -298,6 +308,16 @@ export const aiProducts = [
     description:
       "Helps nursing students prepare for the NCLEX, the US nursing licensing exam, with Next Generation NCLEX (NGN) style practice questions, instant rationales and structured study programs.",
     contribution: "Built the whole site.",
+    outcome:
+      "Practice questions and instant AI rationales for US nursing licensing exams.",
+    chips: ["Next.js", "Claude", "Stripe"],
+    // "Subscribers only" = the server-side paywall (owner wording, 2026-12-11).
+    flow: [
+      { icon: "library", type: "input", label: "Question bank" },
+      { icon: "sparkles", type: "ai", label: "Claude" },
+      { icon: "message-square-text", type: "output", label: "Rationale" },
+      { icon: "users", type: "people", label: "Subscribers only" },
+    ],
     highlights: [
       "A 2,000+ question NCLEX RN/PN bank, with new questions generated live by Claude when needed.",
       "A server-side paywall, so only paying users get questions.",
@@ -340,6 +360,8 @@ export const aiProducts = [
 export const clientProjects = [
   {
     name: "8K AI Films",
+    outcome: "A cinematic pitching site for an AI film brand.",
+    chips: ["AI", "Digital media"],
     slug: "8k-ai-films",
     contribution:
       "Built a cinematic pitching website for the client, including generated visual/video content and a scroll-driven animated experience designed for presentation and pitching.",
@@ -364,6 +386,8 @@ export const clientProjects = [
   },
   {
     name: "SusuKonnect",
+    outcome: "Lets communities run group savings circles online, with identity checks.",
+    chips: ["Fintech", "Community savings"],
     slug: "susukonnect",
     contribution:
       "Built the platform from scratch, including product logic, UI implementation, development, QA, and KYC-related workflow implementation.",
@@ -387,6 +411,8 @@ export const clientProjects = [
   },
   {
     name: "AI InterConnect",
+    outcome: "Website for a B2B firm selling AI-powered outreach and sales.",
+    chips: ["AI", "B2B growth"],
     slug: "ai-interconnect",
     contribution:
       "Converted an existing GoHighLevel drag-and-drop website into a standalone HTML website and deployed it on LeadEngine.",
@@ -421,6 +447,8 @@ const hydroponicsProject = {
   description:
     "A smart hydroponics farming system built around Raspberry Pi, real-time sensors, automated nutrient and water control, plant health monitoring, and cloud-connected dashboards.",
   role: "Computer Engineer · AI & Embedded Systems Developer",
+  outcome: "Sensors and AI keep a hydroponic farm watered and fed.",
+  chips: ["Raspberry Pi", "Python", "IoT"],
   tags: [
     "Raspberry Pi",
     "Python",
@@ -509,69 +537,44 @@ const hydroponicsProject = {
   },
 };
 
-// The FX Trading Agent moved to `flagshipSystem` (section 01).
-export const automationProjects = [
+// 04 / Building now: the owner's own products in progress, max 3 cards.
+// Approved 2026-12-11; facts in docs-private/phase1-discovery-2026-12-11.md.
+// No links yet (none is launched). EIDOPHOR Voice: never show backend or
+// client data; any call animation shown must be labelled "Scripted demo".
+// EIDOPHOR Films: never use the reference image of a real brand's ad.
+export const buildingNow = [
   {
-    name: "AI Lead Auto-Reply & Follow-Up",
-    category: "AI Automation · Lead Management",
-    description:
-      "Every new enquiry gets a reply written for it, sent automatically, and every lead lands in one Google Sheet.",
-    example: {
-      input: "A new enquiry arrives through a web form or Gmail",
-      output:
-        "An AI model writes a reply to it, Gmail sends it, and the lead is logged in Google Sheets",
-    },
-    architecture: [
-      "Form / Gmail",
-      "AI Reply Generation",
-      "Gmail",
-      "Google Sheets",
+    name: "SiliconPrep",
+    status: "In testing",
+    line: "Interview prep for chip-design graduates in Pakistan, with a code lab and AI hints.",
+    flow: [
+      { icon: "code", type: "input", label: "Test code" },
+      { icon: "cpu", type: "ai", label: "Simulator" },
+      { icon: "sparkles", type: "ai", label: "AI hint" },
+      { icon: "graduation-cap", type: "people", label: "Graduate" },
     ],
-    tags: ["n8n", "LLM API", "Gmail", "Google Sheets"],
-    image: "automation/lead-auto-reply",
-    imageFull: "automation/lead-auto-reply-full",
-    alt: "n8n lead-response workflow with form and Gmail triggers, AI models, Gmail replies, and Google Sheets logging",
-    url: null,
   },
   {
-    name: "AI Customer Support Agent",
-    category: "AI Agent · E-commerce",
-    description:
-      "Customers asking about an order get an answer automatically, based on their actual order details in the store’s WooCommerce system.",
-    example: {
-      input: "A customer asks a question about their order",
-      output:
-        "The agent looks up the order in WooCommerce and an AI model replies using those details",
-    },
-    architecture: [
-      "Customer Message",
-      "WooCommerce Data",
-      "AI Reasoning",
-      "Response",
+    name: "EIDOPHOR Voice",
+    status: "Prototype",
+    line: "An AI receptionist that answers trade businesses’ calls and hands urgent ones to a person.",
+    flow: [
+      { icon: "phone-incoming", type: "input", label: "Call" },
+      { icon: "audio-lines", type: "ai", label: "AI answers" },
+      { icon: "clipboard-list", type: "output", label: "Job details" },
+      { icon: "users", type: "people", label: "Your team" },
     ],
-    tags: ["n8n", "LLM API", "WooCommerce API"],
-    image: "automation/customer-support",
-    imageCaption: "Workflow demo shown with mock WooCommerce order data.",
-    imageFull: "automation/customer-support-full",
-    alt: "n8n customer support demo connecting a customer webhook, mock WooCommerce order data, AI models, and a webhook response",
-    url: null,
   },
   {
-    name: "AI Job Outreach Automation",
-    category: "AI Automation · Outreach",
-    image: "outreach",
-    alt: "n8n workflow connecting job discovery, storage, and AI email generation",
-    description:
-      "New job postings are found and tracked automatically, and each one gets a personalized outreach email without writing it by hand.",
-    example: {
-      input: "A new job posting is found",
-      output:
-        "It is saved to Google Sheets, and Gemini drafts a personalized email that goes out through Gmail",
-    },
-    architecture: ["Job Source", "Google Sheets", "Gemini", "Gmail"],
-    tags: ["n8n", "Gemini", "Google Sheets", "Gmail"],
-    linkLabel: "View workflow",
-    url: "https://drive.google.com/file/d/1KChkhPhmar6gtm6Ptxj8foPxQDETVKM6/view?usp=drive_link",
+    name: "EIDOPHOR Films",
+    status: "Pre-launch",
+    line: "My AI ad studio: short product films for beauty and fragrance brands.",
+    flow: [
+      { icon: "pen-line", type: "input", label: "Brief" },
+      { icon: "wand-sparkles", type: "ai", label: "AI video" },
+      { icon: "clapperboard", type: "people", label: "Director’s edit" },
+      { icon: "film", type: "output", label: "Ad film" },
+    ],
   },
 ];
 
@@ -583,7 +586,7 @@ export const projects = [
     name: "Fighter Jet CNN Classifier",
     category: "Computer vision",
     description:
-      "A convolutional neural network that classifies fighter jet images, with a Streamlit app for trying the model.",
+      "A neural network that classifies fighter jet images, with a Streamlit demo.",
     tags: ["Python", "TensorFlow", "CNN", "Streamlit"],
     linkLabel: "View repository",
     url: "https://github.com/Mr-Engnr/fighterjet-cnn-classifier",
@@ -594,7 +597,7 @@ export const projects = [
     // Power BI is future work per the repo README, so it is not claimed. The
     // README states the dataset has "over 1.4 million crime records".
     description:
-      "Cleans and reshapes the Chicago crime dataset (2012–2017, 1.4M+ records), builds monthly trend summaries, and exports the result to SQLite.",
+      "Cleans 1.4M+ Chicago crime records (2012–2017) into monthly trends in SQLite.",
     tags: ["Python", "Pandas", "SQLite", "ETL"],
     linkLabel: "View repository",
     url: "https://github.com/Mr-Engnr/chicago-crime-etl",
@@ -604,7 +607,7 @@ export const projects = [
     category: "Cloud infrastructure",
     // Stack owner-confirmed (2026-12-10): EC2, S3, Lambda, RDS, Power BI.
     description:
-      "A cloud data pipeline that ingests data from several sources, transforms it with Python on AWS, and reports it in Power BI.",
+      "A multi-source data pipeline on AWS, reported in Power BI.",
     tags: ["AWS EC2", "S3", "Lambda", "RDS", "Python", "Power BI"],
     linkLabel: "View documentation",
     url: "https://drive.google.com/file/d/18jDXEx8sc_0sFcKDsXNtfu2gJ7KEzcjt/view?usp=drive_link",
