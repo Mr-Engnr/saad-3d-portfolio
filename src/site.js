@@ -2,7 +2,7 @@ export const site = {
   name: "Rana Saad Safdar",
   title: "Rana Saad Safdar | AI & Automation Engineer",
   description:
-    "AI & Automation Engineer. I build AI systems that run real businesses, from crew portals to live building monitoring. Case study: Black Rock Electric.",
+    "AI that runs your repeat work. I design, build and ship AI systems for founders and small businesses: crew portals, live monitoring and AI agents.",
   // In-page flagship case study (#black-rock-electric). Used in JSON-LD.
   caseStudy: {
     name: "Black Rock Electric case study",
@@ -17,7 +17,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/rana-saad-safdar/",
   resume: "/Saad_Resume.pdf",
   // Public Fiverr profile URL. Leave empty to hide the "Verified on Fiverr" link.
-  fiverr: "https://www.fiverr.com/s/Dmm29ka",
+  fiverr: "https://www.fiverr.com/engnr_saad",
   calendly: "https://calendly.com/engnr-saad/project-discussion",
 };
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`;

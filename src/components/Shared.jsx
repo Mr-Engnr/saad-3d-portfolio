@@ -73,11 +73,12 @@ export function SocialLinks({ resume = false }) {
     </div>
   );
 }
-export function SectionHeading({ number, title, children, id }) {
+// `label` is the short eyebrow text ("07 / About"); it defaults to the title.
+export function SectionHeading({ number, title, label, children, id }) {
   return (
     <header className="section-heading">
       <p className="eyebrow">
-        <span>{number}</span> / {title}
+        <span>{number}</span> / {label || title}
       </p>
       <h2 id={id}>{title}</h2>
       {children && <p className="section-intro">{children}</p>}

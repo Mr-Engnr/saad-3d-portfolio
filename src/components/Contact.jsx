@@ -25,9 +25,9 @@ export default function Contact() {
               href={site.calendly}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Book a project discussion call (opens in a new tab)"
+              aria-label="Book a call (opens in a new tab)"
             >
-              Book a project call
+              Book a call
               <Arrow />
             </a>
           </div>

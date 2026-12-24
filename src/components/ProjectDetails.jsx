@@ -1,11 +1,10 @@
 import { asset } from "../site";
 
-export default function ProjectDetails({ details, name }) {
+// The long-form content of an engineering project (overview, capabilities,
+// image sections). It renders inside the card's Read more disclosure.
+export default function ProjectDetails({ details }) {
   return (
-    <details className="project-details">
-      <summary>
-        Project details<span className="visually-hidden">: {name}</span>
-      </summary>
+    <>
       <div className="project-details-content">
         <div className="project-overview">
           <h4>Overview</h4>
@@ -49,6 +48,6 @@ export default function ProjectDetails({ details, name }) {
           </section>
         ))}
       </div>
-    </details>
+    </>
   );
 }

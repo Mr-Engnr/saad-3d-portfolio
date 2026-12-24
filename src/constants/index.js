@@ -11,18 +11,29 @@ export const fxTradingAgent = {
   slug: "fx-trading-agent",
   category: "Agentic AI · Financial systems",
   summary:
-    "An autonomous FX trading system that reads live financial news, has an LLM judge each opportunity, and sends orders through Interactive Brokers only after they clear a dedicated safety layer.",
+    "Turns breaking financial news into currency (FX) trades. It reads live news, has an AI language model (LLM) judge each item as a possible trade, and sends an order to the broker, Interactive Brokers, only after it clears a dedicated safety layer.",
   engagement: "Delivered for a paying client. Details under NDA.",
   role: "AI Agent Developer & System Architect",
+  // Visual-first card: one line, max 3 chips; the rest sits in Read more.
+  outcome: "Trades currency on breaking news, behind a safety gate.",
+  chips: ["Python", "OpenAI API", "Interactive Brokers"],
+  flow: [
+    { icon: "newspaper", type: "input", label: "News" },
+    { icon: "brain", type: "ai", label: "AI judge" },
+    { icon: "shield-check", type: "ai", label: "Safety gate", gate: true },
+    { icon: "arrow-left-right", type: "output", label: "Trade" },
+    { icon: "clipboard-check", type: "people", label: "Review" },
+  ],
   tags: ["Python", "OpenAI API", "Interactive Brokers API", "LSEG Eikon"],
   stages: [
     {
       name: "News Agent",
-      detail: "Reads live financial news from LSEG Eikon.",
+      detail:
+        "Reads live financial news from LSEG Eikon, a professional news and market-data feed.",
     },
     {
       name: "LLM Judge",
-      detail: "An LLM evaluates each item as a possible trade.",
+      detail: "An AI language model weighs each news item as a possible trade.",
     },
     {
       name: "Safety Layer",
@@ -56,16 +67,83 @@ export const blackRockCaseStudy = {
   status: "In active development",
   summary:
     "A website, a custom crew portal, and building monitoring for an electrical contractor in Colorado, built as connected pieces.",
+  // Visible head (visual-first): one line, max 3 chips. Everything else is in
+  // the section's Read more.
+  outcome:
+    "One portal where an electrical contractor’s crews run their jobs and see building alerts live.",
+  chips: ["React", "FastAPI", "Supabase"],
   role: "Developer for the full project, in a phased engagement.",
   url: "https://blackrockelectric.pro/",
   domain: "blackrockelectric.pro",
   problem:
     "The contractor’s crews ran on off-the-shelf software. This project replaces it with a custom crew portal, alongside a new website and building monitoring for a mountain resort property in Colorado.",
   // The launch section's piece map, in display order. Each piece has a short
-  // `line` for the map and a `stack` shown as chips under the stage; screens are owner-approved redacted copies (provenance in
-  // docs-private/). Laptop screens: public/images/<src>-{640,800,1280}.webp at
-  // 16:10. Phone screen: <src>-{348,696}.webp.
+  // `line` for the map and a `stack` shown as chips under the stage; screens
+  // are owner-approved redacted copies (provenance in docs-private/). Laptop
+  // screens: public/images/<src>-{640,800,1280}.webp at 16:10. Phone screen:
+  // <src>-{348,696}.webp.
+  // `callouts` put numbered markers on a screen: x/y are the marker's centre
+  // as a percentage of the screenshot (measured on the 1280/696 files). The
+  // notes under the stage are the accessible text; describe only what is
+  // visible in the screenshot and backed by docs-private/.
+  // The piece shown before any interaction (its radio is checked by default).
+  defaultPiece: "monitoring",
   pieces: [
+    {
+      key: "monitoring",
+      name: "Building monitoring",
+      detail:
+        "Live sensor status, alerts, and device tags for a mountain resort property in Colorado.",
+      line: "Live sensor status, alerts, device tags",
+      stack: ["FastAPI", "Postgres with TimescaleDB", "Redis"],
+      hosted: true,
+      screens: [
+        {
+          key: "dashboard",
+          frame: "laptop",
+          src: "black-rock/4-monitoring",
+          caption:
+            "Monitoring dashboard: live sensor status and alerts (sample building).",
+          alt: "Building monitoring dashboard for a sample site, with a water-detected alert, a heat-tape warning, and sensor tiles grouped by room",
+          callouts: [
+            {
+              x: 30.5,
+              y: 32.5,
+              text: "Water detected: the alert names the sensor and the room, and shows that nobody has taken it yet.",
+            },
+            {
+              x: 63.5,
+              y: 32.5,
+              text: "A warning when roof heat tape draws more current than its normal level.",
+            },
+            {
+              x: 51.5,
+              y: 62.5,
+              text: "Every sensor, grouped by room, with its live reading such as temperature or humidity.",
+            },
+          ],
+        },
+        {
+          key: "mobile",
+          frame: "phone",
+          src: "black-rock/5-mobile-phone",
+          caption: "Building monitoring on mobile.",
+          alt: "Phone screen showing a building’s sensors, with a flood sensor alert at the top",
+          callouts: [
+            {
+              x: 62,
+              y: 35.5,
+              text: "On the phone: how many sensors are in alarm, in warning, or fine, and when the hub last reported.",
+            },
+            {
+              x: 89,
+              y: 56.5,
+              text: "The flood alert, with its room and the time it started.",
+            },
+          ],
+        },
+      ],
+    },
     {
       key: "portal",
       name: "Crew portal",
@@ -90,6 +168,23 @@ export const blackRockCaseStudy = {
           src: "black-rock/2-schedule",
           caption: "Crew portal schedule, week view. Customer details blurred.",
           alt: "Crew portal schedule in week view with job cards on each day; customer names and notes are blurred",
+          callouts: [
+            {
+              x: 46,
+              y: 10.5,
+              text: "Day, week and month views of the crews’ jobs.",
+            },
+            {
+              x: 27,
+              y: 27.4,
+              text: "Each job sits on its day with its time slot.",
+            },
+            {
+              x: 18.6,
+              y: 82.5,
+              text: "A clash marker warns when a job is double-booked.",
+            },
+          ],
         },
         {
           key: "estimate",
@@ -99,32 +194,23 @@ export const blackRockCaseStudy = {
           caption:
             "Crew portal estimate with line items and a total. Customer details blurred.",
           alt: "Crew portal estimate builder showing services, prices, and a total; the customer name and address are blurred",
-        },
-      ],
-    },
-    {
-      key: "monitoring",
-      name: "Building monitoring",
-      detail:
-        "Live sensor status, alerts, and device tags for a mountain resort property in Colorado.",
-      line: "Live sensor status, alerts, device tags",
-      stack: ["FastAPI", "Postgres with TimescaleDB", "Redis"],
-      hosted: true,
-      screens: [
-        {
-          key: "dashboard",
-          frame: "laptop",
-          src: "black-rock/4-monitoring",
-          caption:
-            "Monitoring dashboard: live sensor status and alerts (sample building).",
-          alt: "Building monitoring dashboard for a sample site, with a water-detected alert, a heat-tape warning, and sensor tiles grouped by room",
-        },
-        {
-          key: "mobile",
-          frame: "phone",
-          src: "black-rock/5-mobile-phone",
-          caption: "Building monitoring on mobile.",
-          alt: "Phone screen showing a building’s sensors, with a flood sensor alert at the top",
+          callouts: [
+            {
+              x: 54.7,
+              y: 19,
+              text: "The estimate is built in steps: site, scope, pricing, then review.",
+            },
+            {
+              x: 22.7,
+              y: 51,
+              text: "Line items, each with its price.",
+            },
+            {
+              x: 72.3,
+              y: 12.2,
+              text: "The total stays at the top.",
+            },
+          ],
         },
       ],
     },
@@ -140,24 +226,62 @@ export const blackRockCaseStudy = {
           frame: "laptop",
           src: "black-rock/1-website",
           caption: "The public website, blackrockelectric.pro.",
-          alt: "Black Rock Electric website homepage with the headline “Your Reliable Electrician in Summit County” and a contact form",
+          alt: "Black Rock Electric website homepage with a headline and a contact form; the location is blurred",
         },
       ],
     },
     {
       key: "rooms",
       name: "3D rooms",
-      detail: "Scoped, early work only.",
-      line: "Scoped, early work only",
+      // Owner-confirmed wording (2026-12-10).
+      detail: "3D room models with sensor tags. Scoped, not built yet.",
+      line: "3D room models with sensor tags",
       status: "Planned",
       screens: [],
     },
   ],
-  // Short label beside the hosted pieces in the map; the full sentence is in
-  // the full case study.
-  hostingLabel: "Hosted on DigitalOcean, behind Caddy",
+  // Plain-language label beside the hosted pieces in the map. The technical
+  // sentence (`hosting`) appears only inside the full case study.
+  hostingLabel: "Runs on the client’s own server",
   hosting:
     "The portal and monitoring run on a DigitalOcean server behind Caddy, in the client’s name.",
+  // "How the pieces fit together" diagram under the stage. Source: the code
+  // read in docs-private/black-rock-system-notes.md. Building monitoring lives
+  // inside the Crew portal (one app, one sign-in, a header switch); the
+  // website is a separate site. Alerts never create jobs and the website form
+  // does not feed the portal, so neither link is drawn.
+  flow: {
+    title: "How the pieces fit together",
+    websiteLabel: "Hosted separately",
+    portalLabel: "One app, one sign-in",
+    switchLabel: "One switch in the header",
+    monitoringChain: [
+      "Sensors in the building",
+      "A small hub sends readings out",
+      "Alerts on laptop and phone",
+    ],
+  },
+  // "Watch an alert arrive": an illustration of the built, live alert flow
+  // (docs-private/black-rock-system-notes.md, steps marked BUILT). Plays once
+  // when scrolled into view; the resting markup is the finished state.
+  alertReplay: {
+    title: "Watch an alert arrive",
+    caption: "Illustration of the alert flow",
+    // Sensor > alert > phone > crew, drawn as an icon flow.
+    steps: [
+      { icon: "droplets", type: "input", label: "Sensor", detail: "A leak sensor gets wet." },
+      { icon: "bell-ring", type: "ai", label: "Alert", detail: "Holds a minute, then Act now." },
+      { icon: "smartphone", type: "output", label: "Phone", detail: "Laptop and phone in seconds, plus email." },
+      { icon: "hard-hat", type: "people", label: "Crew", detail: "Someone taps I’m on it." },
+    ],
+    card: {
+      title: "Water detected",
+      place: "Leak sensor · Act now",
+      before: "Nobody on it yet",
+      after: "A crew member is on it",
+    },
+    cta: "Want this for your crews?",
+  },
   features: [
     {
       group: "Crew portal",
@@ -185,10 +309,20 @@ export const aiProducts = [
     name: "HealthPrep AI",
     slug: "healthprep-ai",
     published: true,
-    category: "AI · Exam prep",
+    category: "AI · Nursing exam prep",
     description:
-      "AI-powered board exam prep with NGN-style practice questions, instant rationales, and structured study programs.",
+      "Helps nursing students prepare for the NCLEX, the US nursing licensing exam, with Next Generation NCLEX (NGN) style practice questions, instant rationales and structured study programs.",
     contribution: "Built the whole site.",
+    outcome:
+      "Practice questions and instant AI rationales for US nursing licensing exams.",
+    chips: ["Next.js", "Claude", "Stripe"],
+    // "Subscribers only" = the server-side paywall (owner wording, 2026-12-11).
+    flow: [
+      { icon: "library", type: "input", label: "Question bank" },
+      { icon: "sparkles", type: "ai", label: "Claude" },
+      { icon: "message-square-text", type: "output", label: "Rationale" },
+      { icon: "users", type: "people", label: "Subscribers only" },
+    ],
     highlights: [
       "A 2,000+ question NCLEX RN/PN bank, with new questions generated live by Claude when needed.",
       "A server-side paywall, so only paying users get questions.",
@@ -225,41 +359,85 @@ export const aiProducts = [
   },
 ];
 
-// Web builds: client websites, shown in the collapsed "Web builds" row of
-// section 01.
+// Web builds: client websites, shown as three open cards in section 03.
+// Each has two screenshots under public/images/web/<slug>-<shot.key>-{640,800,1280}.webp
+// (16:10). `loop` is an optional short muted video played on hover (desktop).
 export const clientProjects = [
   {
-    name: "SusuKonnect",
-    slug: "susukonnect",
-    contribution:
-      "Built the platform from scratch, including product logic, UI implementation, development, QA, and KYC-related workflow implementation.",
-    url: "https://susukonnect.com/",
-    domain: "susukonnect.com",
-    category: "Fintech / Community savings",
-    description:
-      "A website for a group savings platform serving communities across Africa, the Caribbean, and the diaspora.",
-  },
-  {
     name: "8K AI Films",
+    outcome: "A cinematic pitching site for an AI film brand.",
+    chips: ["AI", "Digital media"],
     slug: "8k-ai-films",
     contribution:
       "Built a cinematic pitching website for the client, including generated visual/video content and a scroll-driven animated experience designed for presentation and pitching.",
     url: "https://8kaifilms.com/",
     domain: "8kaifilms.com",
-    category: "AI / Digital media",
+    category: "AI · Digital media",
     description:
-      "An editorial website presenting film series, characters, and story timelines for an AI film brand.",
+      "A pitching website for an AI film brand, presenting its film series, characters and story timelines.",
+    loop: "video/8k-ai-films-loop.mp4",
+    shots: [
+      {
+        key: "hero",
+        label: "Hero",
+        alt: "8K AI Films homepage: a film title set over footage of an aircraft above the clouds",
+      },
+      {
+        key: "inner",
+        label: "Scene",
+        alt: "8K AI Films story scene: a chapter title over footage of a truck leaving a cargo facility at dusk",
+      },
+    ],
+  },
+  {
+    name: "SusuKonnect",
+    outcome: "Lets communities run group savings circles online, with identity checks.",
+    chips: ["Fintech", "Community savings"],
+    slug: "susukonnect",
+    contribution:
+      "Built the platform from scratch, including product logic, UI implementation, development, QA, and KYC-related workflow implementation.",
+    url: "https://susukonnect.com/",
+    domain: "susukonnect.com",
+    category: "Fintech · Community savings",
+    description:
+      "Lets communities across Africa, the Caribbean and the diaspora run group savings circles online, with KYC (identity checks) for members.",
+    shots: [
+      {
+        key: "hero",
+        label: "Hero",
+        alt: "SusuKonnect homepage: headline about digitized savings circles beside a sample circle dashboard",
+      },
+      {
+        key: "inner",
+        label: "Features",
+        alt: "SusuKonnect platform features section with six feature cards",
+      },
+    ],
   },
   {
     name: "AI InterConnect",
+    outcome: "Website for a B2B firm selling AI-powered outreach and sales.",
+    chips: ["AI", "B2B growth"],
     slug: "ai-interconnect",
     contribution:
       "Converted an existing GoHighLevel drag-and-drop website into a standalone HTML website and deployed it on LeadEngine.",
     url: "https://www.aiinterconnect.com/",
     domain: "aiinterconnect.com",
-    category: "AI / B2B growth",
+    category: "AI · B2B growth",
     description:
-      "A business website presenting AI-powered outreach, sales workflows, and go-to-market services for B2B companies.",
+      "The website of a firm selling AI-powered outreach and sales services to B2B companies, moved off GoHighLevel and deployed on the client’s hosting platform (LeadEngine).",
+    shots: [
+      {
+        key: "hero",
+        label: "Hero",
+        alt: "AI InterConnect homepage: headline about executive relationships beside a list of three growth systems",
+      },
+      {
+        key: "inner",
+        label: "Process",
+        alt: "AI InterConnect process section: a headline beside six numbered steps from target to follow-up",
+      },
+    ],
   },
 ];
 
@@ -274,6 +452,8 @@ const hydroponicsProject = {
   description:
     "A smart hydroponics farming system built around Raspberry Pi, real-time sensors, automated nutrient and water control, plant health monitoring, and cloud-connected dashboards.",
   role: "Computer Engineer · AI & Embedded Systems Developer",
+  outcome: "Sensors and AI keep a hydroponic farm watered and fed.",
+  chips: ["Raspberry Pi", "Python", "IoT"],
   tags: [
     "Raspberry Pi",
     "Python",
@@ -362,66 +542,56 @@ const hydroponicsProject = {
   },
 };
 
-// The FX Trading Agent moved to `flagshipSystem` (section 01).
-export const automationProjects = [
+// 04 / Building now: the owner's own products in progress, max 3 cards.
+// Approved 2026-12-11; facts in docs-private/phase1-discovery-2026-12-11.md.
+// No links yet (none is launched). EIDOPHOR Voice: never show backend or
+// client data; any call animation shown must be labelled "Scripted demo".
+// EIDOPHOR Films: never use the reference image of a real brand's ad.
+export const buildingNow = [
   {
-    name: "AI Lead Auto-Reply & Follow-Up",
-    category: "AI Automation · Lead Management",
-    description:
-      "An automated lead-response workflow that captures incoming enquiries from forms or Gmail, generates context-aware replies with an AI model, sends responses automatically, and logs each interaction to Google Sheets.",
-    architecture: [
-      "Form / Gmail",
-      "AI Reply Generation",
-      "Gmail",
-      "Google Sheets",
+    name: "SiliconPrep",
+    status: "In testing",
+    line: "Interview prep for chip-design graduates in Pakistan, with a code lab and AI hints.",
+    flow: [
+      { icon: "code", type: "input", label: "Test code" },
+      { icon: "cpu", type: "ai", label: "Simulator" },
+      { icon: "sparkles", type: "ai", label: "AI hint" },
+      { icon: "graduation-cap", type: "people", label: "Graduate" },
     ],
-    tags: ["n8n", "LLM API", "Gmail", "Google Sheets"],
-    image: "automation/lead-auto-reply",
-    imageFull: "automation/lead-auto-reply-full",
-    alt: "n8n lead-response workflow with form and Gmail triggers, AI models, Gmail replies, and Google Sheets logging",
-    url: null,
   },
   {
-    name: "AI Customer Support Agent",
-    category: "AI Agent · E-commerce",
-    description:
-      "An automated support workflow that interprets customer enquiries, retrieves relevant WooCommerce order information, uses an AI model to generate a contextual response, and returns the answer through the workflow.",
-    architecture: [
-      "Customer Message",
-      "WooCommerce Data",
-      "AI Reasoning",
-      "Response",
+    name: "EIDOPHOR Voice",
+    status: "Prototype",
+    line: "An AI receptionist that answers trade businesses’ calls and hands urgent ones to a person.",
+    flow: [
+      { icon: "phone-incoming", type: "input", label: "Call" },
+      { icon: "audio-lines", type: "ai", label: "AI answers" },
+      { icon: "clipboard-list", type: "output", label: "Job details" },
+      { icon: "users", type: "people", label: "Your team" },
     ],
-    tags: ["n8n", "LLM API", "WooCommerce API"],
-    image: "automation/customer-support",
-    imageCaption: "Workflow demo shown with mock WooCommerce order data.",
-    imageFull: "automation/customer-support-full",
-    alt: "n8n customer support demo connecting a customer webhook, mock WooCommerce order data, AI models, and a webhook response",
-    url: null,
   },
   {
-    name: "AI Job Outreach Automation",
-    category: "AI Automation · Outreach",
-    image: "outreach",
-    alt: "n8n workflow connecting job discovery, storage, and AI email generation",
-    description:
-      "An n8n workflow that finds new job postings, stores them in Google Sheets, and uses Gemini to draft personalized outreach sent through Gmail.",
-    architecture: ["Job Source", "Google Sheets", "Gemini", "Gmail"],
-    tags: ["n8n", "Gemini", "Google Sheets", "Gmail"],
-    linkLabel: "View workflow",
-    url: "https://drive.google.com/file/d/1KChkhPhmar6gtm6Ptxj8foPxQDETVKM6/view?usp=drive_link",
+    name: "EIDOPHOR Films",
+    status: "Pre-launch",
+    line: "My AI ad studio: short product films for beauty and fragrance brands.",
+    flow: [
+      { icon: "pen-line", type: "input", label: "Brief" },
+      { icon: "wand-sparkles", type: "ai", label: "AI video" },
+      { icon: "clapperboard", type: "people", label: "Director’s edit" },
+      { icon: "film", type: "output", label: "Ad film" },
+    ],
   },
 ];
 
+// Engineering background (section 05). Hydroponics is the one visual card;
+// the rest render as a compact text list in Works.jsx (no preview images).
 export const projects = [
   hydroponicsProject,
   {
     name: "Fighter Jet CNN Classifier",
     category: "Computer vision",
-    image: "classifier",
-    alt: "Fighter jet image classification project preview",
     description:
-      "A convolutional neural network for classifying fighter jet images, with a Streamlit interface for trying the model.",
+      "A neural network that classifies fighter jet images, with a Streamlit demo.",
     tags: ["Python", "TensorFlow", "CNN", "Streamlit"],
     linkLabel: "View repository",
     url: "https://github.com/Mr-Engnr/fighterjet-cnn-classifier",
@@ -429,22 +599,21 @@ export const projects = [
   {
     name: "Chicago Crime ETL Pipeline",
     category: "Data engineering",
-    image: "chicago",
-    alt: "Chicago Crime ETL Pipeline project overview",
+    // Power BI is future work per the repo README, so it is not claimed. The
+    // README states the dataset has "over 1.4 million crime records".
     description:
-      "A pipeline that cleans and transforms 1.4M+ crime records, loads them into SQLite, and makes trends available through Power BI.",
-    tags: ["Python", "SQLite", "ETL", "Power BI"],
+      "Cleans 1.4M+ Chicago crime records (2012–2017) into monthly trends in SQLite.",
+    tags: ["Python", "Pandas", "SQLite", "ETL"],
     linkLabel: "View repository",
     url: "https://github.com/Mr-Engnr/chicago-crime-etl",
   },
   {
     name: "End-to-End AWS Data Solution",
     category: "Cloud infrastructure",
-    image: "aws",
-    alt: "AWS data solution project preview",
+    // Stack owner-confirmed (2026-12-10): EC2, S3, Lambda, RDS, Power BI.
     description:
-      "A cloud pipeline connecting multi-source data ingestion, Python transformations, and Power BI reporting with AWS storage and databases.",
-    tags: ["AWS", "Python", "Lambda", "Power BI"],
+      "A multi-source data pipeline on AWS, reported in Power BI.",
+    tags: ["AWS EC2", "S3", "Lambda", "RDS", "Python", "Power BI"],
     linkLabel: "View documentation",
     url: "https://drive.google.com/file/d/18jDXEx8sc_0sFcKDsXNtfu2gJ7KEzcjt/view?usp=drive_link",
   },
@@ -463,29 +632,20 @@ export const additionalProjects = [
 
 export const experiences = [
   {
+    role: "AI Engineer",
+    company: "Black Rock Electric",
+    date: "Sep 2026 – Present",
+    points: [
+      "Building the contractor’s website, custom crew portal, and building monitoring as connected pieces.",
+    ],
+  },
+  {
     role: "AI & Data Science Intern",
     company: "Data Pilot",
     date: "Jan 2026 – Present",
     points: [
       "Developing an AI email generation system with a focus on personalization.",
       "Implemented prompt optimization and backend integration for scalable AI deployment.",
-    ],
-  },
-  {
-    role: "Campus Ambassador",
-    company: "Manafa Technologies",
-    date: "Dec 2025 – Present",
-    points: [
-      "Representing Manafa Technologies on campus through student outreach and community engagement.",
-    ],
-  },
-  {
-    role: "Campus Ambassador",
-    company: "Exarta Labs",
-    date: "Feb 2025 – Jun 2025",
-    points: [
-      "Promoted AI and 3D e-commerce applications through campus and online campaigns.",
-      "Contributed to PODS beta testing with UI and UX feedback ahead of launch.",
     ],
   },
   {
@@ -498,12 +658,35 @@ export const experiences = [
   },
 ];
 
+// Shown as one short line under the experience list.
+export const experienceNote =
+  "Also: Campus Ambassador for Manafa Technologies (Dec 2025 – Present) and Exarta Labs (Feb – Jun 2025).";
+
+// How an engagement runs (owner-provided steps). Rendered after the reviews.
+export const processSteps = [
+  {
+    title: "Free 30-minute call",
+    detail: "We talk through what you want built. You leave with a plan.",
+  },
+  {
+    title: "Fixed-scope build",
+    detail: "We agree the scope before I start, then I build it.",
+  },
+  {
+    title: "Launch and support",
+    detail: "I ship it and stay on to support it.",
+  },
+];
+
 // Client reviews quoted from the owner's public Fiverr profile. Text is
 // verbatim; longer reviews are trimmed to an opening excerpt. Reviews left by
-// the owner's own account are intentionally excluded.
+// the owner's own account are intentionally excluded. `build: true` marks a
+// review of build work (not coaching): those are the three still cards under
+// the flagship. `short` is a whole sentence from the quote, used in the hero.
 export const reviewSummary = {
-  count: 43,
-  average: "4.9",
+  // Owner decision: rating only, no review count. index.html (image alt) and
+  // og-image.png repeat it: update all three together.
+  average: "5.0",
   platform: "Fiverr",
 };
 export const reviews = [
@@ -512,14 +695,17 @@ export const reviews = [
     country: "United States",
     rating: 5,
     gig: "AI web application",
+    build: true,
+    short: "Saad exceeded my expectations from start to finish.",
     quote:
-      "Saad exceeded my expectations from start to finish. His expertise in AI and web development is outstanding. He helped me build a web application using Claude AI with ChatGPT API integration.",
+      "Saad exceeded my expectations from start to finish. His expertise in AI and web development is outstanding.",
   },
   {
     name: "violetquark",
     country: "United States",
     rating: 5,
     gig: "Job search automation",
+    build: true,
     quote:
       "I hired Saad to set up an automated job search workflow, and it's the best investment I've made in my search.",
   },
@@ -528,6 +714,7 @@ export const reviews = [
     country: "United States",
     rating: 5,
     gig: "Fintech startup website",
+    build: true,
     quote:
       "Saad was very helpful in walking me through step by step by creating a website for my Fintech startup and deploying it using Claude and Render.",
   },

@@ -46,3 +46,9 @@ audit/
 
 # Client-private notes (facts, rules, provenance). Local only, never commit.
 docs-private/
+
+# Impeccable design hook: keep the shared config, ignore the per-session cache
+.impeccable/hook.cache.json
+
+# Latest Claude reply, written by the Stop hook in .claude/settings.json (may contain private details)
+OUTPUT.txt

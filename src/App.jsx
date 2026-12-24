@@ -4,8 +4,9 @@ import CaseStudy from "./components/CaseStudy";
 import AISystems from "./components/AISystems";
 import WebBuilds from "./components/WebBuilds";
 import Testimonials from "./components/Testimonials";
+import Process from "./components/Process";
 import Works from "./components/Works";
-import AutomationSystems from "./components/AutomationSystems";
+import BuildingNow from "./components/BuildingNow";
 import Experience from "./components/Experience";
 import About from "./components/About";
 import Contact from "./components/Contact";
@@ -21,12 +22,13 @@ export default function App() {
       <main id="main">
         <Hero />
         <CaseStudy />
-        <AISystems />
-        <AutomationSystems />
-        <Works />
-        <WebBuilds />
-        <Experience />
         <Testimonials />
+        <Process />
+        <AISystems />
+        <WebBuilds />
+        <BuildingNow />
+        <Works />
+        <Experience />
         <About />
         <Contact />
       </main>
