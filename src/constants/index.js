@@ -264,22 +264,16 @@ export const blackRockCaseStudy = {
   // "Watch an alert arrive": an illustration of the built, live alert flow
   // (docs-private/black-rock-system-notes.md, steps marked BUILT). Plays once
   // when scrolled into view; the resting markup is the finished state.
-  alertReplay: {
-    title: "Watch an alert arrive",
-    caption: "Illustration of the alert flow",
-    // Sensor > alert > phone > crew, drawn as an icon flow.
-    steps: [
-      { icon: "droplets", type: "input", label: "Sensor", detail: "A leak sensor gets wet." },
-      { icon: "bell-ring", type: "ai", label: "Alert", detail: "Holds a minute, then Act now." },
-      { icon: "smartphone", type: "output", label: "Phone", detail: "Laptop and phone in seconds, plus email." },
-      { icon: "hard-hat", type: "people", label: "Crew", detail: "Someone taps I’m on it." },
+  // Four illustrated scenes, one at a time, in plain words
+  // (components/AlertScenes.jsx draws them in this order).
+  alertStory: {
+    title: "From leak to help",
+    captions: [
+      "A pipe leaks",
+      "The sensor feels water",
+      "The phone buzzes",
+      "The crew responds",
     ],
-    card: {
-      title: "Water detected",
-      place: "Leak sensor · Act now",
-      before: "Nobody on it yet",
-      after: "A crew member is on it",
-    },
     cta: "Want this for your crews?",
   },
   features: [
@@ -679,16 +673,45 @@ export const processSteps = [
 ];
 
 // Client reviews quoted from the owner's public Fiverr profile. Text is
-// verbatim; longer reviews are trimmed to an opening excerpt. Reviews left by
-// the owner's own account are intentionally excluded. `build: true` marks a
-// review of build work (not coaching): those are the three still cards under
-// the flagship. `short` is a whole sentence from the quote, used in the hero.
+// word for word, spelling included; longer ones are cut only at whole
+// sentences. Reviews left by the owner's own account are intentionally
+// excluded. `build: true` marks a review of build work (not coaching): those
+// are the three cards under the flagship.
 export const reviewSummary = {
   // Owner decision: rating only, no review count. index.html (image alt) and
   // og-image.png repeat it: update all three together.
   average: "5.0",
   platform: "Fiverr",
 };
+// The hero shows one at a time: short, five stars, whole sentences only.
+export const heroReviews = [
+  {
+    name: "annatambini",
+    quote: "Saad exceeded my expectations from start to finish.",
+  },
+  {
+    name: "violetquark",
+    quote:
+      "I hired Saad to set up an automated job search workflow, and it’s the best investment I’ve made in my search.",
+  },
+  {
+    name: "buddha3324",
+    quote: "I own two businesses. I use Saad exclusively now. He is worth it.",
+  },
+  {
+    name: "conakry224",
+    quote: "As always Saad is very proactive and goes above and beyond.",
+  },
+  {
+    name: "sambadaoui",
+    quote: "He is truly a professional.",
+  },
+  {
+    name: "juliocarrizales",
+    quote:
+      "Working with Saad was great! Awesome to work and extremely knowledgeable!",
+  },
+];
 export const reviews = [
   {
     name: "annatambini",
@@ -696,7 +719,6 @@ export const reviews = [
     rating: 5,
     gig: "AI web application",
     build: true,
-    short: "Saad exceeded my expectations from start to finish.",
     quote:
       "Saad exceeded my expectations from start to finish. His expertise in AI and web development is outstanding.",
   },
@@ -707,7 +729,7 @@ export const reviews = [
     gig: "Job search automation",
     build: true,
     quote:
-      "I hired Saad to set up an automated job search workflow, and it's the best investment I've made in my search.",
+      "I hired Saad to set up an automated job search workflow, and it’s the best investment I’ve made in my search.",
   },
   {
     name: "conakry224",
@@ -732,7 +754,7 @@ export const reviews = [
     rating: 5,
     gig: "Repeat client",
     quote:
-      "Very good developer! Has helped me in lot of projects, I will work with him again!",
+      "Very good developer! has helped me in lot of projects, i will work with him again!",
   },
   {
     name: "violetquark",
@@ -740,14 +762,14 @@ export const reviews = [
     rating: 5,
     gig: "Second brain system",
     quote:
-      "He went through everything step by step with me and explained how the system works.",
+      "So glad to work with Saad, he went through everything step by step with me and explained how the system works.",
   },
   {
     name: "ilange405",
     country: "Israel",
     rating: 5,
     gig: "AI integrations",
-    quote: "Exceptional delivery, great experience. Thank you.",
+    quote: "Exceptional delivery, great experiance. Thank you.",
   },
   {
     name: "lienerschnitzel",
@@ -769,6 +791,6 @@ export const reviews = [
     country: "Poland",
     rating: 5,
     gig: "Coding sessions",
-    quote: "Great teacher! Will definitely do more sessions together.",
+    quote: "Great teacher! Will definitely do more sessions together",
   },
 ];

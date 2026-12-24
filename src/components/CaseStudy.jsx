@@ -1,13 +1,19 @@
 import { blackRockCaseStudy as study } from "../constants";
 import { asset, site } from "../site";
 import { ExternalLink } from "./Shared";
-import IconFlow from "./IconFlow";
+import Story from "./Story";
+import {
+  CrewResponds,
+  PhoneBuzzes,
+  PipeLeaks,
+  SensorFeelsWater,
+} from "./AlertScenes";
 
 // 01 / Flagship case study as a full-width "launch", visual-first: the title,
 // one line and up to three chips, then the system itself as the control (a
 // native radio group: CSS :checked shows the matching screens, so it works in
-// the static build with no script), then the alert replay, which ends on the
-// Book a call link. Everything else (the pieces' details, what the screens
+// the static build with no script), then the illustrated alert story, which ends
+// on the Book a call link. Everything else (the pieces' details, what the screens
 // show, the diagram, features, hosting, facts) sits in one Read more.
 // 3D rooms has no screens and is not selectable. Each screen links to its
 // full-size image; src/zoom.js turns that link into an in-page lightbox.
@@ -281,45 +287,28 @@ function LaunchFlow() {
   );
 }
 
-// "Watch an alert arrive". The markup is the finished state; alertreplay.js
-// arms it below the fold and plays it once (CSS only, off under reduced
-// motion and in print).
-function AlertReplay() {
-  const replay = study.alertReplay;
+// The alert as a picture story, then the section's Book a call link.
+const ALERT_ART = [PipeLeaks, SensorFeelsWater, PhoneBuzzes, CrewResponds];
+function AlertStory() {
+  const { title, captions, cta } = study.alertStory;
   return (
-    <figure
-      className="alert-replay"
-      aria-labelledby="alert-replay-title"
-      data-alert-replay
-    >
-      <figcaption className="alert-replay-head">
-        <span className="alert-replay-title" id="alert-replay-title">
-          {replay.title}
-        </span>
-        <span className="alert-replay-caption">{replay.caption}</span>
-      </figcaption>
-      <div className="alert-replay-body">
-        <IconFlow
-          steps={replay.steps}
-          label="How an alert reaches the crew"
-          className="alert-flow"
-        />
-        <div className="alert-card" aria-hidden="true">
-          <p className="alert-card-title">{replay.card.title}</p>
-          <p className="alert-card-place">{replay.card.place}</p>
-          <p className="alert-card-status">
-            <span className="alert-card-before">{replay.card.before}</span>
-            <span className="alert-card-after">{replay.card.after}</span>
-          </p>
-        </div>
-      </div>
-      <p className="alert-replay-cta">
-        {replay.cta}{" "}
+    <div className="launch-story">
+      <h3 className="launch-story-title">{title}</h3>
+      <Story
+        id="alert-story"
+        label={title}
+        scenes={captions.map((caption, index) => ({
+          caption,
+          Art: ALERT_ART[index],
+        }))}
+      />
+      <p className="launch-story-cta">
+        {cta}{" "}
         <ExternalLink href={site.calendly} label="Book a call">
           Book a call
         </ExternalLink>
       </p>
-    </figure>
+    </div>
   );
 }
 
@@ -394,7 +383,7 @@ export default function CaseStudy() {
       </div>
 
       <div className="container launch-details">
-        <AlertReplay />
+        <AlertStory />
 
         <details className="case-details">
           <summary>

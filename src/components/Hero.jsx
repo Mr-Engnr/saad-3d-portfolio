@@ -1,20 +1,14 @@
 import { Arrow } from "./Shared";
-import { reviews, reviewSummary } from "../constants";
-import { site, asset } from "../site";
+import { heroReviews, reviewSummary } from "../constants";
+import { site } from "../site";
 
-// Centred hero: eyebrow, headline, subline, CTA row, trust line. Kept short so
-// the flagship title and the top of its laptop show in the first screen at
-// 1440x900 and 1366x768. The soft glow behind the headline is the page's only
-// gradient (.hero::before).
-const heroReview = reviews.find((review) => review.short);
-
+// The hero fills the first screen alone: headline, subline, two actions and
+// one review. The reviews share one grid cell, so the block keeps the height of
+// the longest one; src/rotator.js swaps them. Without it the first one stays.
 export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container hero-inner">
-        <p className="eyebrow hero-eyebrow">
-          Computer engineer <span aria-hidden="true">·</span> AI & Automation
-        </p>
         <h1 id="hero-title">
           AI that runs your <span>repeat work.</span>
         </h1>
@@ -43,25 +37,44 @@ export default function Hero() {
             Resume <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div className="hero-trust">
-          <a className="hero-proof" href="#reviews">
-            <img
-              className="hero-portrait"
-              src={asset("images/portrait-320.webp")}
-              width="320"
-              height="320"
-              alt=""
-              decoding="async"
-            />
-            {reviewSummary.average} on {reviewSummary.platform}
-          </a>
-          <span className="hero-trust-dot" aria-hidden="true">
-            ·
-          </span>
-          <p className="hero-quote">
-            <q>{heroReview.short}</q>{" "}
-            <span className="hero-quote-by">{heroReview.name}</span>
-          </p>
+        <div
+          className="hero-reviews"
+          role="group"
+          aria-label={`Reviews from ${reviewSummary.platform}`}
+          data-rotator
+        >
+          <div className="rotator-stack">
+            {heroReviews.map((review, index) => (
+              <figure
+                className={`rotator-item${index === 0 ? " is-current" : ""}`}
+                key={review.name}
+                aria-hidden={index === 0 ? undefined : true}
+                data-rotator-item
+              >
+                <blockquote>
+                  <p>“{review.quote}”</p>
+                </blockquote>
+                <figcaption>{review.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="hero-reviews-foot">
+            <a href="#reviews">
+              {reviewSummary.average} on {reviewSummary.platform}
+            </a>
+            <button
+              className="rotator-toggle"
+              type="button"
+              aria-label="Pause reviews"
+              data-rotator-toggle
+              hidden
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+                <path className="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+                <path className="icon-play" d="M8 5l11 7-11 7z" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>

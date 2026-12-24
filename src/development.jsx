@@ -6,14 +6,16 @@ import { initializeCarousels } from "./carousel";
 import { initializeReveal } from "./reveal";
 import { initializeZoom } from "./zoom";
 import { initializeHoverLoops } from "./hoverloop";
-import { initializeAlertReplay } from "./alertreplay";
+import { initializeRotators } from "./rotator";
+import { initializeStories } from "./story";
 function DevelopmentApp() {
   useEffect(initializeNavigation, []);
   useEffect(initializeCarousels, []);
   useEffect(initializeReveal, []);
   useEffect(initializeZoom, []);
   useEffect(initializeHoverLoops, []);
-  useEffect(initializeAlertReplay, []);
+  useEffect(initializeRotators, []);
+  useEffect(initializeStories, []);
   return <App />;
 }
 createRoot(document.getElementById("root")).render(
