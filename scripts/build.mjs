@@ -64,7 +64,7 @@ function buildLlmsTxt({
     `- Book a free 30-minute call: ${site.calendly}`,
     `- Email: ${site.email}`,
     `- Résumé: ${url(site.resume.replace(/^\//, ""))}`,
-    `- Rating: ${reviewSummary.average} average on ${reviewSummary.platform}${site.fiverr ? ` (${site.fiverr})` : ""}`,
+    `- Rating: ${reviewSummary.average} from ${reviewSummary.count} ${reviewSummary.platform} reviews${site.fiverr ? ` (${site.fiverr})` : ""}`,
     "",
     "## How working together works",
     "",

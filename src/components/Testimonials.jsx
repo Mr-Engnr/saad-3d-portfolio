@@ -39,7 +39,8 @@ export default function Testimonials() {
         <div className="testimonials-heading">
           <h2 id="reviews-title">What clients say.</h2>
           <p className="review-summary">
-            {reviewSummary.average} average on {reviewSummary.platform}.
+            {reviewSummary.average} from {reviewSummary.count}{" "}
+            {reviewSummary.platform} reviews.
             {site.fiverr && (
               <>
                 {" "}

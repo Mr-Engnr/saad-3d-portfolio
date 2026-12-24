@@ -53,7 +53,8 @@ export default function Hero() {
               alt=""
               decoding="async"
             />
-            {reviewSummary.average} from {reviewSummary.platform} reviews
+            {reviewSummary.average} from {reviewSummary.count}{" "}
+            {reviewSummary.platform} reviews
           </a>
           <span className="hero-trust-dot" aria-hidden="true">
             ·
