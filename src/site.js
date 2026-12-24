@@ -17,7 +17,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/rana-saad-safdar/",
   resume: "/Saad_Resume.pdf",
   // Public Fiverr profile URL. Leave empty to hide the "Verified on Fiverr" link.
-  fiverr: "https://www.fiverr.com/s/Dmm29ka",
+  fiverr: "https://www.fiverr.com/engnr_saad",
   calendly: "https://calendly.com/engnr-saad/project-discussion",
 };
 export const asset = (path) => `${import.meta.env.BASE_URL}${path}`;

@@ -684,10 +684,9 @@ export const processSteps = [
 // review of build work (not coaching): those are the three still cards under
 // the flagship. `short` is a whole sentence from the quote, used in the hero.
 export const reviewSummary = {
-  // From the live Fiverr profile (engnr_saad), checked 2026-12-24. Also in
-  // index.html (image alt) and og-image.png: update all three together.
+  // Owner decision: rating only, no review count. index.html (image alt) and
+  // og-image.png repeat it: update all three together.
   average: "5.0",
-  count: 71,
   platform: "Fiverr",
 };
 export const reviews = [
