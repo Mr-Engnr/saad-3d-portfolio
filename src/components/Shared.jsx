@@ -1,33 +1,4 @@
-import { site, asset } from "../site";
-
-// Screenshot of a live site in a browser-chrome frame. Expects the
-// public/images/<slug>-640|800|1280.webp set (1280×900).
-export function BrowserPreview({ project, sizes, className = "" }) {
-  return (
-    <a
-      className={`client-preview ${className}`}
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${project.domain}: visit ${project.name} (opens in a new tab)`}
-    >
-      <div className="preview-caption">
-        <span>{project.domain}</span>
-        <span aria-hidden="true">↗</span>
-      </div>
-      <img
-        src={asset(`images/${project.slug}-1280.webp`)}
-        srcSet={`${asset(`images/${project.slug}-640.webp`)} 640w, ${asset(`images/${project.slug}-800.webp`)} 800w, ${asset(`images/${project.slug}-1280.webp`)} 1280w`}
-        sizes={sizes}
-        width="1280"
-        height="900"
-        alt={`${project.name} website homepage`}
-        loading="lazy"
-        decoding="async"
-      />
-    </a>
-  );
-}
+import { site } from "../site";
 
 export function Arrow({ diagonal = true }) {
   return (
@@ -83,5 +54,30 @@ export function SectionHeading({ number, title, label, children, id }) {
       <h2 id={id}>{title}</h2>
       {children && <p className="section-intro">{children}</p>}
     </header>
+  );
+}
+// Pause / play for rotating reviews. src/rotator.js reveals it, so it never
+// shows where nothing rotates (no JS, reduced motion).
+export function RotatorToggle() {
+  return (
+    <button
+      className="rotator-toggle"
+      type="button"
+      aria-label="Pause reviews"
+      data-rotator-toggle
+      hidden
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path className="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+        <path className="icon-play" d="M8 5l11 7-11 7z" />
+      </svg>
+    </button>
   );
 }

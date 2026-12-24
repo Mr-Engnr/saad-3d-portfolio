@@ -24,8 +24,8 @@ const schema = {
   },
   hasPart: {
     "@type": "CreativeWork",
-    "@id": site.url + "#" + site.caseStudy.anchor,
-    url: site.url + "#" + site.caseStudy.anchor,
+    "@id": site.url + site.caseStudy.path + "#case-study",
+    url: site.url + site.caseStudy.path,
     name: site.caseStudy.name,
     description: site.caseStudy.description,
     creator: { "@id": site.url + "#person" },

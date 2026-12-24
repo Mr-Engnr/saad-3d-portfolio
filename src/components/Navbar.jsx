@@ -11,11 +11,11 @@ const navigation = [
 ];
 // `menu` adds the resume, which the header button no longer carries, to the
 // phone menu only (the desktop row has no room for a fifth link at 768px).
-function NavigationLinks({ menu = false }) {
+function NavigationLinks({ home, menu = false }) {
   return (
     <>
       {navigation.map(({ label, href }) => (
-        <a key={label} href={href}>
+        <a key={label} href={`${home}${href}`}>
           {label}
         </a>
       ))}
@@ -32,16 +32,17 @@ function NavigationLinks({ menu = false }) {
     </>
   );
 }
-export default function Navbar() {
+// `home` is "/" on other pages, so the links lead back to the home sections.
+export default function Navbar({ home = "" }) {
   return (
     <header className="site-header">
       <nav className="container nav" aria-label="Main navigation">
-        <a className="wordmark" href="#top">
+        <a className="wordmark" href={home || "#top"}>
           saad safdar<span aria-hidden="true">.</span>
         </a>
         <div className="nav-actions">
           <div className="nav-links desktop-navigation">
-            <NavigationLinks />
+            <NavigationLinks home={home} />
           </div>
           <a
             className="button button-small"
@@ -68,7 +69,7 @@ export default function Navbar() {
               </svg>
             </summary>
             <div className="nav-links">
-              <NavigationLinks menu />
+              <NavigationLinks home={home} menu />
             </div>
           </details>
         </div>

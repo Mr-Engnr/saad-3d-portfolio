@@ -1,31 +1,30 @@
-import { reviews, reviewSummary } from "../constants";
+import { reviewCards, reviewSummary } from "../constants";
 import { site } from "../site";
-import { Arrow } from "./Shared";
+import { Arrow, RotatorToggle } from "./Shared";
 
-// Three still review cards for build work, directly under the flagship.
-const buildReviews = reviews.filter((review) => review.build);
-
-function Stars({ rating }) {
+// Three cards directly under the flagship. Each card stacks its reviews in one
+// grid cell, and src/rotator.js moves all three to their next review together
+// (one rotation, one pause button). Without JS the first set stays.
+function Review({ review, index }) {
   return (
-    <span className="stars" aria-label={`${rating} out of 5 stars`}>
-      {"★★★★★".slice(0, rating)}
-    </span>
-  );
-}
-function ReviewCard({ review }) {
-  return (
-    <li className="review-card">
-      <Stars rating={review.rating} />
+    <div
+      className={`rotator-item review${index === 0 ? " is-current" : ""}`}
+      aria-hidden={index === 0 ? undefined : true}
+      data-rotator-item={index}
+    >
+      <span className="stars" role="img" aria-label="5 out of 5 stars">
+        ★★★★★
+      </span>
       <blockquote>
         <p>{review.quote}</p>
       </blockquote>
       <footer>
         <span className="review-name">{review.name}</span>
         <span className="review-meta">
-          {review.country} · {review.gig}
+          {[review.country, review.gig].filter(Boolean).join(" · ")}
         </span>
       </footer>
-    </li>
+    </div>
   );
 }
 export default function Testimonials() {
@@ -35,31 +34,33 @@ export default function Testimonials() {
       id="reviews"
       aria-labelledby="reviews-title"
     >
-      <div className="container">
+      <div className="container" data-rotator>
         <div className="testimonials-heading">
           <h2 id="reviews-title">What clients say.</h2>
-          <p className="review-summary">
-            {reviewSummary.average} on {reviewSummary.platform}.
-            {site.fiverr && (
-              <>
-                {" "}
-                <a
-                  className="text-link"
-                  href={site.fiverr}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View reviews on ${reviewSummary.platform} (opens in a new tab)`}
-                >
-                  Verified on {reviewSummary.platform}
-                  <Arrow />
-                </a>
-              </>
-            )}
-          </p>
+          <div className="review-summary">
+            <p>
+              {reviewSummary.average} on {reviewSummary.platform}.{" "}
+              <a
+                className="text-link"
+                href={site.fiverr}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Verified on ${reviewSummary.platform}: view reviews (opens in a new tab)`}
+              >
+                Verified on {reviewSummary.platform}
+                <Arrow />
+              </a>
+            </p>
+            <RotatorToggle />
+          </div>
         </div>
         <ul className="review-grid">
-          {buildReviews.map((review) => (
-            <ReviewCard key={review.gig} review={review} />
+          {reviewCards.map((card) => (
+            <li className="review-card rotator-stack" key={card[0].quote}>
+              {card.map((review, index) => (
+                <Review review={review} index={index} key={review.quote} />
+              ))}
+            </li>
           ))}
         </ul>
       </div>

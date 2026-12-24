@@ -3,10 +3,11 @@ export const site = {
   title: "Rana Saad Safdar | AI & Automation Engineer",
   description:
     "AI that runs your repeat work. I design, build and ship AI systems for founders and small businesses: crew portals, live monitoring and AI agents.",
-  // In-page flagship case study (#black-rock-electric). Used in JSON-LD.
+  // The flagship case study page: its path, meta tags, JSON-LD and sitemap entry.
   caseStudy: {
     name: "Black Rock Electric case study",
-    anchor: "black-rock-electric",
+    path: "work/black-rock-electric/",
+    title: "Black Rock Electric case study | Rana Saad Safdar",
     description:
       "A website, a custom crew portal, and building monitoring for an electrical contractor in Colorado.",
   },

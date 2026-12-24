@@ -1,6 +1,8 @@
 // An illustrated story: one large scene and one short line at a time. A native
 // radio group picks the scene (CSS :checked), so it works with no script;
-// src/story.js plays it once in view. `scenes`: [{ caption, Art }].
+// src/story.js plays it once in view. `scenes`: [{ caption, Art, note?,
+// highlight? }]. The highlighted scene gets an accent frame and caption, a
+// wider bar and more time. A story has at most five scenes (index.css).
 export default function Story({ id, label, scenes }) {
   return (
     <div className="story" role="group" aria-label={label} data-story>
@@ -16,8 +18,11 @@ export default function Story({ id, label, scenes }) {
         />
       ))}
       <div className="story-stage">
-        {scenes.map(({ caption, Art }) => (
-          <figure className="story-scene" key={caption}>
+        {scenes.map(({ caption, Art, note, highlight }) => (
+          <figure
+            className={`story-scene${highlight ? " story-highlight" : ""}`}
+            key={caption}
+          >
             <svg
               viewBox="0 0 800 450"
               preserveAspectRatio="xMidYMid slice"
@@ -26,15 +31,19 @@ export default function Story({ id, label, scenes }) {
             >
               <Art />
             </svg>
-            <figcaption>{caption}</figcaption>
+            <figcaption>
+              {caption}
+              {note && <span className="story-note">{note}</span>}
+            </figcaption>
           </figure>
         ))}
       </div>
       <div className="story-controls">
         <div className="story-bars" aria-hidden="true">
-          {scenes.map(({ caption }, index) => (
+          {scenes.map(({ caption, highlight }, index) => (
             <label
               key={caption}
+              className={highlight ? "story-bar-highlight" : undefined}
               htmlFor={`${id}-${index + 1}`}
               title={caption}
             >

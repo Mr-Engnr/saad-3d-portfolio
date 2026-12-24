@@ -1,6 +1,8 @@
 import React, { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import CaseStudyPage from "./components/CaseStudyPage";
+import { site } from "./site";
 import { initializeNavigation } from "./navigation";
 import { initializeCarousels } from "./carousel";
 import { initializeReveal } from "./reveal";
@@ -16,7 +18,9 @@ function DevelopmentApp() {
   useEffect(initializeHoverLoops, []);
   useEffect(initializeRotators, []);
   useEffect(initializeStories, []);
-  return <App />;
+  // The dev server answers every path with index.html, so pick the page here.
+  const isCaseStudy = location.pathname.startsWith(`/${site.caseStudy.path}`);
+  return isCaseStudy ? <CaseStudyPage /> : <App />;
 }
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

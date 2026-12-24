@@ -1,7 +1,7 @@
 import { ExternalLink } from "./Shared";
 
 // Native disclosure for everything beyond a card's one line. Same summary
-// treatment as the flagship's .case-details: no default marker, a label that
+// treatment as the flagship section: no default marker, a label that
 // swaps on open, and a chevron that turns. Works without JavaScript.
 export function ReadMore({ name, children, className = "" }) {
   return (
@@ -28,6 +28,25 @@ export function ReadMore({ name, children, className = "" }) {
       </summary>
       <div className="read-more-body">{children}</div>
     </details>
+  );
+}
+
+// The technical row at the end of a Read more: the stack in one line per entry
+// and a diagram (children). The text above it stays plain English, max 40 words.
+export function ForEngineers({ stack, rows = false, children }) {
+  return (
+    <div className="for-engineers">
+      <h4>For engineers</h4>
+      <ul
+        className={`for-engineers-stack${rows ? " for-engineers-rows" : ""}`}
+        aria-label="Stack"
+      >
+        {stack.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      {children}
+    </div>
   );
 }
 

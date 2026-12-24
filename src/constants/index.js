@@ -10,52 +10,39 @@ export const fxTradingAgent = {
   name: "News-Driven FX Trading Agent",
   slug: "fx-trading-agent",
   category: "Agentic AI · Financial systems",
+  // `summary` feeds llms.txt; `plain` is the Read more text (max 40 words).
   summary:
     "Turns breaking financial news into currency (FX) trades. It reads live news, has an AI language model (LLM) judge each item as a possible trade, and sends an order to the broker, Interactive Brokers, only after it clears a dedicated safety layer.",
+  plain:
+    "It reads live financial news and judges whether each story is worth a trade. The AI only suggests: every trade must pass a safety check before it reaches the broker. Built for a paying client, so details stay private.",
   engagement: "Delivered for a paying client. Details under NDA.",
   role: "AI Agent Developer & System Architect",
-  // Visual-first card: one line, max 3 chips; the rest sits in Read more.
   outcome: "Trades currency on breaking news, behind a safety gate.",
-  chips: ["Python", "OpenAI API", "Interactive Brokers"],
+  // The illustrated story (components/FxScenes.jsx draws the scenes in order).
+  scenes: [
+    { caption: "News breaks" },
+    { caption: "AI reads it" },
+    {
+      caption: "Safety check",
+      note: "Every trade must pass here first.",
+      highlight: true,
+    },
+    { caption: "Trade placed" },
+    { caption: "Reviewed" },
+  ],
+  // "For engineers": the diagram and the stack.
   flow: [
-    { icon: "newspaper", type: "input", label: "News" },
-    { icon: "brain", type: "ai", label: "AI judge" },
-    { icon: "shield-check", type: "ai", label: "Safety gate", gate: true },
-    { icon: "arrow-left-right", type: "output", label: "Trade" },
-    { icon: "clipboard-check", type: "people", label: "Review" },
+    { icon: "newspaper", type: "input", label: "News Agent", detail: "LSEG Eikon" },
+    { icon: "brain", type: "ai", label: "LLM Judge", detail: "OpenAI API" },
+    { icon: "shield-check", type: "ai", label: "Safety Layer", detail: "Gates every order", gate: true },
+    { icon: "arrow-left-right", type: "output", label: "Execution", detail: "Interactive Brokers API" },
+    { icon: "clipboard-check", type: "people", label: "Post-Trade Review", detail: "Every executed trade" },
   ],
   tags: ["Python", "OpenAI API", "Interactive Brokers API", "LSEG Eikon"],
-  stages: [
-    {
-      name: "News Agent",
-      detail:
-        "Reads live financial news from LSEG Eikon, a professional news and market-data feed.",
-    },
-    {
-      name: "LLM Judge",
-      detail: "An AI language model weighs each news item as a possible trade.",
-    },
-    {
-      name: "Safety Layer",
-      detail:
-        "Validation and safety checks gate every proposed order before it can reach the broker.",
-      gate: true,
-    },
-    {
-      name: "Execution",
-      detail: "Orders that pass are sent through the Interactive Brokers API.",
-    },
-    {
-      name: "Post-Trade Review",
-      detail: "Every executed trade is reviewed after the fact.",
-    },
-  ],
-  safetyNote:
-    "The LLM proposes. It never places an order directly: every trade has to clear the safety layer first.",
 };
 
 // ---------------------------------------------------------------------------
-// 01 / Flagship case study: Black Rock Electric (in-page, #black-rock-electric).
+// 01 / Flagship case study: Black Rock Electric (home section + own page).
 // Facts only from docs-private/ (local only); content rules in
 // docs-private/client-rules.md. Never name the end client's building or its
 // owner; never link the private portal.
@@ -67,8 +54,11 @@ export const blackRockCaseStudy = {
   status: "In active development",
   summary:
     "A website, a custom crew portal, and building monitoring for an electrical contractor in Colorado, built as connected pieces.",
-  // Visible head (visual-first): one line, max 3 chips. Everything else is in
-  // the section's Read more.
+  // Home page Read more: plain English, max 40 words. The full case study is
+  // its own page (components/CaseStudyPage.jsx).
+  plain:
+    "The contractor’s crews used off-the-shelf software. I’m replacing it with one app for jobs, schedules and estimates. The same app watches a building’s sensors and tells the crew when something goes wrong.",
+  // Visible head (visual-first): one line, max 3 chips.
   outcome:
     "One portal where an electrical contractor’s crews run their jobs and see building alerts live.",
   chips: ["React", "FastAPI", "Supabase"],
@@ -261,9 +251,6 @@ export const blackRockCaseStudy = {
       "Alerts on laptop and phone",
     ],
   },
-  // "Watch an alert arrive": an illustration of the built, live alert flow
-  // (docs-private/black-rock-system-notes.md, steps marked BUILT). Plays once
-  // when scrolled into view; the resting markup is the finished state.
   // Four illustrated scenes, one at a time, in plain words
   // (components/AlertScenes.jsx draws them in this order).
   alertStory: {
@@ -306,7 +293,6 @@ export const aiProducts = [
     category: "AI · Nursing exam prep",
     description:
       "Helps nursing students prepare for the NCLEX, the US nursing licensing exam, with Next Generation NCLEX (NGN) style practice questions, instant rationales and structured study programs.",
-    contribution: "Built the whole site.",
     outcome:
       "Practice questions and instant AI rationales for US nursing licensing exams.",
     chips: ["Next.js", "Claude", "Stripe"],
@@ -317,10 +303,15 @@ export const aiProducts = [
       { icon: "message-square-text", type: "output", label: "Rationale" },
       { icon: "users", type: "people", label: "Subscribers only" },
     ],
-    highlights: [
-      "A 2,000+ question NCLEX RN/PN bank, with new questions generated live by Claude when needed.",
-      "A server-side paywall, so only paying users get questions.",
-      "Self-serve billing.",
+    plain:
+      "Nursing students practise for the US licensing exam with 2,000+ questions and an instant explanation of the answers. When more are needed, the AI writes new ones. I built the whole site.",
+    // "For engineers" diagram. The paywall is server-side: only paying users
+    // get questions.
+    engineerFlow: [
+      { icon: "code", type: "input", label: "Next.js", detail: "API routes" },
+      { icon: "shield-check", type: "people", label: "Server-side paywall", detail: "Stripe subscription" },
+      { icon: "library", type: "input", label: "Supabase", detail: "Postgres, Auth" },
+      { icon: "sparkles", type: "ai", label: "Claude", detail: "New questions, live" },
     ],
     stack: [
       { name: "Next.js", detail: "API routes" },
@@ -348,7 +339,7 @@ export const aiProducts = [
     description:
       "An AI receptionist that answers a business's calls. Also known as MyVoiceAgent.",
     // Renders as a typographic sheet (title + value only until these exist):
-    // TODO(owner): 3 `highlights`, `stack` ([{ name, detail? }]), live `url` +
+    // TODO(owner): `plain`, `flow`, `engineerFlow`, `stack` ([{ name, detail? }]), live `url` +
     // `domain`, optional `contribution`. Screenshot → `image` (1280×900 set).
   },
 ];
@@ -435,107 +426,6 @@ export const clientProjects = [
   },
 ];
 
-const hydroponicsProject = {
-  name: "AI-Powered IoT Hydroponics System",
-  category: "AI · IoT · Embedded Systems · Cloud",
-  featured: true,
-  image: "hydroponics/prototype",
-  imageWidth: 800,
-  imageHeight: 1067,
-  alt: "Hydroponics prototype exhibited with lettuce, nutrient reservoirs, Raspberry Pi control hardware, and monitoring dashboards",
-  description:
-    "A smart hydroponics farming system built around Raspberry Pi, real-time sensors, automated nutrient and water control, plant health monitoring, and cloud-connected dashboards.",
-  role: "Computer Engineer · AI & Embedded Systems Developer",
-  outcome: "Sensors and AI keep a hydroponic farm watered and fed.",
-  chips: ["Raspberry Pi", "Python", "IoT"],
-  tags: [
-    "Raspberry Pi",
-    "Python",
-    "IoT Sensors",
-    "Relay Control",
-    "Machine Learning",
-    "Azure IoT",
-    "Dashboard",
-  ],
-  url: null,
-  details: {
-    overview:
-      "An AI-powered hydroponics system that monitors environmental and water conditions in real time, automates actuation through pumps and relays, and uses machine learning for plant disease detection and nutrient-status prediction. A live dashboard and physical prototype bring the sensing, control, and monitoring workflow together.",
-    capabilities: [
-      "Monitors pH, EC/TDS, water level, temperature, and humidity.",
-      "Uses Raspberry Pi as the edge controller, with relays and pumps for nutrient and water control.",
-      "Includes plant disease detection and nutrient-status / deficiency prediction.",
-      "Connects sensor data to a live dashboard and a cloud-connected monitoring workflow.",
-    ],
-    sections: [
-      {
-        title: "Physical Prototype",
-        description:
-          "The working prototype demonstrated physically, with plants, reservoirs, sensing hardware, and actuation connected on the exhibition bench.",
-        images: [
-          {
-            src: "hydroponics/exhibition",
-            width: 1139,
-            height: 1600,
-            alt: "Exhibited hydroponics prototype with lettuce, grow lights, reservoirs, tubing, and control electronics",
-            caption: "Physical prototype at the exhibition.",
-          },
-        ],
-      },
-      {
-        title: "System Architecture",
-        description:
-          "Raspberry Pi connects sensing, actuation, and machine-learning workflows. The diagram outlines an Azure-connected, digital-twin-oriented monitoring architecture; it is not a claim that every depicted cloud or mobile component was fully deployed.",
-        images: [
-          {
-            src: "hydroponics/architecture",
-            width: 1100,
-            height: 560,
-            alt: "HydroGrow architecture linking real-time sensors, Raspberry Pi, nutrient pumps, machine learning, and Azure-oriented monitoring",
-            caption: "System overview and cloud monitoring architecture.",
-          },
-        ],
-      },
-      {
-        title: "Hardware and Sensors",
-        description:
-          "The annotated hardware identifies the Raspberry Pi 4B, relay module, ADS1115 ADC, pH probe, TDS/EC sensing, DHT22 temperature/humidity sensor, and nutrient and water reservoirs.",
-        images: [
-          {
-            src: "hydroponics/hardware",
-            width: 528,
-            height: 632,
-            alt: "Annotated Raspberry Pi controller, relay board, pH and TDS sensor modules, reservoirs, and DHT22 sensor",
-            caption: "Labeled sensing and control hardware.",
-          },
-        ],
-      },
-      {
-        title: "Dashboard / Monitoring",
-        description:
-          "Dashboard views from the physical demonstration show water and environmental readings, system alerts, and plant disease and nutrient-status outputs.",
-        images: [
-          {
-            src: "hydroponics/dashboard",
-            width: 1200,
-            height: 900,
-            alt: "HydroGrow dashboard on a laptop showing pH, EC, water level, temperature, humidity, and alerts",
-            caption: "Live dashboard photographed during the demonstration.",
-          },
-          {
-            src: "hydroponics/analytics",
-            width: 1200,
-            height: 900,
-            alt: "Plant analytics monitoring view showing disease and nutrient-status outputs",
-            caption:
-              "Plant analytics and digital-twin-oriented monitoring view.",
-          },
-        ],
-      },
-    ],
-  },
-};
-
 // 04 / Building now: the owner's own products in progress, max 3 cards.
 // Approved 2026-12-11; facts in docs-private/phase1-discovery-2026-12-11.md.
 // No links yet (none is launched). EIDOPHOR Voice: never show backend or
@@ -577,49 +467,61 @@ export const buildingNow = [
   },
 ];
 
-// Engineering background (section 05). Hydroponics is the one visual card;
-// the rest render as a compact text list in Works.jsx (no preview images).
+// Engineering background (section 05): one picture and one `line` each.
+// `image` is a real photo; `art` names a drawing in EngineeringArt.jsx.
+// `description` is the fuller text for llms.txt.
 export const projects = [
-  hydroponicsProject,
+  {
+    name: "AI-Powered IoT Hydroponics System",
+    image: "hydroponics/prototype",
+    alt: "Hydroponics prototype exhibited with lettuce, nutrient reservoirs, Raspberry Pi control hardware, and monitoring dashboards",
+    line: "Sensors and AI keep a hydroponic farm watered and fed.",
+    description:
+      "A smart hydroponics farming system built around Raspberry Pi, real-time sensors, automated nutrient and water control, plant health monitoring, and cloud-connected dashboards.",
+  },
   {
     name: "Fighter Jet CNN Classifier",
-    category: "Computer vision",
+    art: "jet",
+    line: "An AI that recognises fighter jets in photos.",
     description:
       "A neural network that classifies fighter jet images, with a Streamlit demo.",
-    tags: ["Python", "TensorFlow", "CNN", "Streamlit"],
-    linkLabel: "View repository",
+    linkLabel: "View code",
     url: "https://github.com/Mr-Engnr/fighterjet-cnn-classifier",
   },
   {
     name: "Chicago Crime ETL Pipeline",
-    category: "Data engineering",
+    art: "city",
     // Power BI is future work per the repo README, so it is not claimed. The
     // README states the dataset has "over 1.4 million crime records".
+    line: "Turns 1.4M+ Chicago crime records into monthly trends.",
     description:
       "Cleans 1.4M+ Chicago crime records (2012–2017) into monthly trends in SQLite.",
-    tags: ["Python", "Pandas", "SQLite", "ETL"],
-    linkLabel: "View repository",
+    linkLabel: "View code",
     url: "https://github.com/Mr-Engnr/chicago-crime-etl",
   },
   {
     name: "End-to-End AWS Data Solution",
-    category: "Cloud infrastructure",
+    art: "cloud",
     // Stack owner-confirmed (2026-12-10): EC2, S3, Lambda, RDS, Power BI.
-    description:
-      "A multi-source data pipeline on AWS, reported in Power BI.",
-    tags: ["AWS EC2", "S3", "Lambda", "RDS", "Python", "Power BI"],
+    line: "Brings data from several sources into one report.",
+    description: "A multi-source data pipeline on AWS, reported in Power BI.",
     linkLabel: "View documentation",
     url: "https://drive.google.com/file/d/18jDXEx8sc_0sFcKDsXNtfu2gJ7KEzcjt/view?usp=drive_link",
   },
-];
-
-export const additionalProjects = [
   {
     name: "Game Bidding Platform",
+    art: "gavel",
+    line: "A website where people bid on games.",
+    description: "A bidding platform for games, built with React and SQL Server.",
+    linkLabel: "View code",
     url: "https://github.com/Mr-Engnr/game-bidding-platform",
   },
   {
     name: "Enterprise Network Architecture",
+    art: "network",
+    line: "A network design that connects a company’s departments.",
+    description: "A network design that connects a company’s departments.",
+    linkLabel: "View documentation",
     url: "https://drive.google.com/drive/folders/1ItlTgba5bN4Yqpol6YGLm_LpkWXPISPN?usp=sharing",
   },
 ];
@@ -672,18 +574,17 @@ export const processSteps = [
   },
 ];
 
-// Client reviews quoted from the owner's public Fiverr profile. Text is
+// Client reviews from the owner's public Fiverr profile, all five stars. Text is
 // word for word, spelling included; longer ones are cut only at whole
-// sentences. Reviews left by the owner's own account are intentionally
-// excluded. `build: true` marks a review of build work (not coaching): those
-// are the three cards under the flagship.
+// sentences. Never edit a quote: leave it out instead. Reviews left by the
+// owner's own account are excluded.
 export const reviewSummary = {
   // Owner decision: rating only, no review count. index.html (image alt) and
   // og-image.png repeat it: update all three together.
   average: "5.0",
   platform: "Fiverr",
 };
-// The hero shows one at a time: short, five stars, whole sentences only.
+// The hero shows one at a time: short and typo-free.
 export const heroReviews = [
   {
     name: "annatambini",
@@ -699,98 +600,88 @@ export const heroReviews = [
     quote: "I own two businesses. I use Saad exclusively now. He is worth it.",
   },
   {
-    name: "conakry224",
-    quote: "As always Saad is very proactive and goes above and beyond.",
-  },
-  {
     name: "sambadaoui",
-    quote: "He is truly a professional.",
-  },
-  {
-    name: "juliocarrizales",
     quote:
-      "Working with Saad was great! Awesome to work and extremely knowledgeable!",
-  },
-];
-export const reviews = [
-  {
-    name: "annatambini",
-    country: "United States",
-    rating: 5,
-    gig: "AI web application",
-    build: true,
-    quote:
-      "Saad exceeded my expectations from start to finish. His expertise in AI and web development is outstanding.",
+      "I can highly recommend working with Saad. He is truly a professional.",
   },
   {
-    name: "violetquark",
-    country: "United States",
-    rating: 5,
-    gig: "Job search automation",
-    build: true,
-    quote:
-      "I hired Saad to set up an automated job search workflow, and it’s the best investment I’ve made in my search.",
-  },
-  {
-    name: "conakry224",
-    country: "United States",
-    rating: 5,
-    gig: "Fintech startup website",
-    build: true,
-    quote:
-      "Saad was very helpful in walking me through step by step by creating a website for my Fintech startup and deploying it using Claude and Render.",
-  },
-  {
-    name: "sambadaoui",
-    country: "Netherlands",
-    rating: 5,
-    gig: "AI coaching",
-    quote:
-      "Saad is amazingly knowledgeable in AI. He is also a very good communicator, which helps me to accelerate my objectives even more.",
-  },
-  {
-    name: "georgex9",
-    country: "Greece",
-    rating: 5,
-    gig: "Repeat client",
-    quote:
-      "Very good developer! has helped me in lot of projects, i will work with him again!",
-  },
-  {
-    name: "violetquark",
-    country: "United States",
-    rating: 5,
-    gig: "Second brain system",
-    quote:
-      "So glad to work with Saad, he went through everything step by step with me and explained how the system works.",
-  },
-  {
-    name: "ilange405",
-    country: "Israel",
-    rating: 5,
-    gig: "AI integrations",
-    quote: "Exceptional delivery, great experiance. Thank you.",
+    name: "andy90192",
+    quote: "Thank you for the session; it was incredibly helpful.",
   },
   {
     name: "lienerschnitzel",
-    country: "United States",
-    rating: 5,
-    gig: "Claude coaching",
     quote: "Thank you for your patience and deep knowledge of Claude!",
   },
-  {
-    name: "juliocarrizales",
-    country: "United States",
-    rating: 5,
-    gig: "Coding sessions",
-    quote:
-      "Working with Saad was great! Awesome to work and extremely knowledgeable!",
-  },
-  {
-    name: "jonmatrix",
-    country: "Poland",
-    rating: 5,
-    gig: "Coding sessions",
-    quote: "Great teacher! Will definitely do more sessions together",
-  },
+];
+// The three client cards: each inner list is one card's reviews, in turn. The
+// first of each is build work. `gig` is optional; never guess it.
+export const reviewCards = [
+  [
+    {
+      name: "annatambini",
+      country: "United States",
+      gig: "AI web application",
+      quote:
+        "Saad exceeded my expectations from start to finish. His expertise in AI and web development is outstanding.",
+    },
+    {
+      name: "conakry224",
+      country: "United States",
+      gig: "Repeat client",
+      quote:
+        "He knows what he is doing, and he is always available to you at anytime.",
+    },
+    {
+      name: "violetquark",
+      country: "United States",
+      gig: "Second brain system",
+      quote:
+        "So glad to work with Saad, he went through everything step by step with me and explained how the system works.",
+    },
+  ],
+  [
+    {
+      name: "violetquark",
+      country: "United States",
+      gig: "Job search automation",
+      quote:
+        "I hired Saad to set up an automated job search workflow, and it’s the best investment I’ve made in my search.",
+    },
+    {
+      name: "sambadaoui",
+      country: "Netherlands",
+      gig: "AI coaching",
+      quote:
+        "Saad is amazingly knowledgeable in AI. He is also a very good communicator, which helps me to accelerate my objectives even more.",
+    },
+    {
+      name: "buddha3324",
+      country: "United States",
+      gig: "Repeat client",
+      quote:
+        "I have been working with Saad for a while now. I would highly recommend his services.",
+    },
+  ],
+  [
+    {
+      name: "conakry224",
+      country: "United States",
+      gig: "Fintech startup website",
+      quote:
+        "Saad was very helpful in walking me through step by step by creating a website for my Fintech startup and deploying it using Claude and Render.",
+    },
+    {
+      name: "annatambini",
+      country: "United States",
+      gig: "AI web application",
+      quote:
+        "He genuinely cared about building the right solution, not just finishing the project.",
+    },
+    {
+      name: "ammarmx",
+      country: "United Arab Emirates",
+      quote:
+        "Had a great practical and hands-on session with Saad, would highly recommend!",
+    },
+  ],
 ];

@@ -1,6 +1,6 @@
-import { Arrow } from "./Shared";
+import { Arrow, RotatorToggle } from "./Shared";
 import { heroReviews, reviewSummary } from "../constants";
-import { site } from "../site";
+import { asset, site } from "../site";
 
 // The hero fills the first screen alone: headline, subline, two actions and
 // one review. The reviews share one grid cell, so the block keeps the height of
@@ -13,8 +13,10 @@ export default function Hero() {
           AI that runs your <span>repeat work.</span>
         </h1>
         <p className="hero-description">
-          I build AI systems for founders: crew portals, live monitoring and AI
-          agents.
+          I build{" "}
+          {/* Left out on phones so the line stays within two rows at 20px. */}
+          <span className="hero-wide">AI systems for founders: </span>crew
+          portals, live monitoring and AI agents.
         </p>
         <div className="hero-ctas">
           <a
@@ -43,18 +45,26 @@ export default function Hero() {
           aria-label={`Reviews from ${reviewSummary.platform}`}
           data-rotator
         >
+          <img
+            className="hero-portrait"
+            src={asset("images/portrait-320.webp")}
+            width="320"
+            height="320"
+            alt="Saad Safdar"
+            decoding="async"
+          />
           <div className="rotator-stack">
             {heroReviews.map((review, index) => (
               <figure
                 className={`rotator-item${index === 0 ? " is-current" : ""}`}
                 key={review.name}
                 aria-hidden={index === 0 ? undefined : true}
-                data-rotator-item
+                data-rotator-item={index}
               >
                 <blockquote>
                   <p>“{review.quote}”</p>
                 </blockquote>
-                <figcaption>{review.name}</figcaption>
+                <figcaption>{review.name}, Fiverr client</figcaption>
               </figure>
             ))}
           </div>
@@ -62,18 +72,7 @@ export default function Hero() {
             <a href="#reviews">
               {reviewSummary.average} on {reviewSummary.platform}
             </a>
-            <button
-              className="rotator-toggle"
-              type="button"
-              aria-label="Pause reviews"
-              data-rotator-toggle
-              hidden
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
-                <path className="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
-                <path className="icon-play" d="M8 5l11 7-11 7z" />
-              </svg>
-            </button>
+            <RotatorToggle />
           </div>
         </div>
       </div>
