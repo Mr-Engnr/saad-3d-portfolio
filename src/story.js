@@ -2,7 +2,7 @@ import { prefer, register, settle } from "./motion";
 
 // Illustrated stories ([data-story]): one large scene at a time. The scenes are
 // a native radio group, so without JS (and under prefers-reduced-motion) the
-// visitor steps through them with the bars. This script plays them once, on
+// visitor picks them from the steps. This script plays them once, on
 // the story's turn (src/motion.js). The CSS progress bar is the clock: when its
 // animation ends the next scene shows, so pausing the bar pauses the story.
 const SETTLE_TIME = 4000; // the longest movement inside a single scene

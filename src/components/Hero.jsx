@@ -1,4 +1,4 @@
-import { Arrow, RotatorToggle } from "./Shared";
+import { Arrow, Rating, RotatorToggle } from "./Shared";
 import { heroReviews, reviewSummary } from "../constants";
 import { asset, site } from "../site";
 
@@ -57,7 +57,7 @@ export default function Hero() {
             {heroReviews.map((review, index) => (
               <figure
                 className={`rotator-item${index === 0 ? " is-current" : ""}`}
-                key={review.name}
+                key={review.quote}
                 aria-hidden={index === 0 ? undefined : true}
                 data-rotator-item={index}
               >
@@ -69,9 +69,7 @@ export default function Hero() {
             ))}
           </div>
           <div className="hero-reviews-foot">
-            <a href="#reviews">
-              {reviewSummary.average} on {reviewSummary.platform}
-            </a>
+            <Rating />
             <RotatorToggle />
           </div>
         </div>

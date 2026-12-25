@@ -1,6 +1,6 @@
 import { reviewCards, reviewSummary } from "../constants";
 import { site } from "../site";
-import { Arrow, RotatorToggle } from "./Shared";
+import { Arrow, Rating, RotatorToggle } from "./Shared";
 
 // Three cards directly under the flagship. Each card stacks its reviews in one
 // grid cell, and src/rotator.js moves all three to their next review together
@@ -38,9 +38,8 @@ export default function Testimonials() {
         <div className="testimonials-heading">
           <h2 id="reviews-title">What clients say.</h2>
           <div className="review-summary">
-            <p>
-              {reviewSummary.average} on {reviewSummary.platform}.{" "}
-              <a
+            <Rating />
+            <a
                 className="text-link"
                 href={site.fiverr}
                 target="_blank"
@@ -50,7 +49,6 @@ export default function Testimonials() {
                 Verified on {reviewSummary.platform}
                 <Arrow />
               </a>
-            </p>
             <RotatorToggle />
           </div>
         </div>

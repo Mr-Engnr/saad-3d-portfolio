@@ -584,16 +584,17 @@ export const reviewSummary = {
   average: "5.0",
   platform: "Fiverr",
 };
-// The hero shows one at a time: short and typo-free.
+// The hero shows one at a time: typo-free, build work first.
 export const heroReviews = [
-  {
-    name: "annatambini",
-    quote: "Saad exceeded my expectations from start to finish.",
-  },
   {
     name: "violetquark",
     quote:
       "I hired Saad to set up an automated job search workflow, and it’s the best investment I’ve made in my search.",
+  },
+  {
+    name: "annatambini",
+    quote:
+      "He helped me build a web application using Claude AI with ChatGPT API integration, and his technical knowledge was evident in every step of the project.",
   },
   {
     name: "buddha3324",

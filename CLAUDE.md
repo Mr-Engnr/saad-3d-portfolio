@@ -38,13 +38,14 @@ README.md               Human-facing project notes (content, build, image proven
 CLAUDE.md               This file
 
 src/
-  main.jsx              Entry. DEV: loads development.jsx (client React). PROD: runs initializeNavigation/Carousels/Reveal/Zoom/HoverLoops/AlertReplay()
+  main.jsx              Entry. DEV: loads development.jsx (client React). PROD: runs the initialize*() enhancements below
   carousel.js           Plain-DOM enhancement for [data-carousel]: prev/next, "2 / 5" counter, arrow/Home/End keys, resize re-align
   reveal.js             Scroll reveals (fade + rise, IntersectionObserver). Only elements below the first screen; off under reduced motion
   hoverloop.js          Hover loop for [data-hover-video] frames (8K AI Films card): desktop pointers only, off under reduced motion, video fetched on first hover
   motion.js             One mover at a time: stories and rotators register here; only the visible one nearest the screen centre gets the turn
-  story.js              Illustrated stories ([data-story]): plays the scenes once in view, pause / play again, click a bar to pick a scene
+  story.js              Illustrated stories ([data-story]): plays the scenes once in view, pause / play again, click a step to pick a scene
   rotator.js            Rotating reviews ([data-rotator]): every 7s, soft fade, pause on hover/focus/button, still under reduced motion
+  analytics.js          Click tracking (Book a call, Resume, Fiverr, email) as Vercel custom events with the page section; recorded only on Vercel Pro
   zoom.js               Tap-to-enlarge: turns a[data-zoom] screenshot links into a native <dialog> lightbox (link opens the image without JS)
   development.jsx       Dev-only createRoot render of <App/> (StrictMode)
   entry-server.jsx      render() via renderToString, used by the build prerender
@@ -58,7 +59,7 @@ src/
                         buildingNow, projects, experiences, reviewSummary, heroReviews, reviewCards
   components/
     Navbar.jsx          Sticky header: wordmark, desktop links (`navigation` array), Book a call button (Calendly), <details> mobile menu (adds Resume)
-    Hero.jsx            Fills the first screen alone: H1, subline, CTA row, portrait beside one rotating review, "5.0 on Fiverr"
+    Hero.jsx            Fills the first screen alone: H1, subline, CTA row, portrait beside one rotating review, star rating linked to Fiverr
     CaseStudy.jsx       01 Flagship launch (Black Rock Electric, #black-rock-electric): title, one line, chips, piece switcher + devices, "From leak to help" story,
                         link to the case study page, short Read more
     AISystems.jsx       02 AI Systems: FX agent as an illustrated story, HealthPrep as a wide WorkCard
@@ -76,11 +77,11 @@ src/
     Footer.jsx          Copyright (year fixed at build time), back-to-top
     CaseStudyPage.jsx   The full Black Rock case study page (/work/black-rock-electric/)
     BlackRockParts.jsx  Screen (device screenshots) and LaunchFlow (diagram), shared by the home section and the page
-    Story.jsx           Illustrated story shell (scenes, captions, progress bars, controls); radios + CSS, works without JS
+    Story.jsx           Illustrated story shell (picture left, clickable steps right, stacked on phones); radios + CSS, works without JS
     AlertScenes.jsx     The four "From leak to help" drawings
     FxScenes.jsx        The five FX agent drawings
     EngineeringArt.jsx  Drawings for engineering projects without a photo
-    Shared.jsx          Arrow icon, ExternalLink, SocialLinks, SectionHeading, RotatorToggle
+    Shared.jsx          Arrow icon, ExternalLink, SocialLinks, SectionHeading, Rating (five stars + "5.0 rating on Fiverr"), RotatorToggle
 
 public/                 Copied verbatim to dist/
   images/               Optimized WebP previews (see §5 for naming)
@@ -126,7 +127,7 @@ Defined in `src/App.jsx`. The number in the heading eyebrow is hard-coded per co
 | 08 | Contact | `#contact` | `Contact.jsx` | `site.js` |
 | — | Footer | — | `Footer.jsx` | inline |
 
-Nav links (`navigation` array in `Navbar.jsx`): Work `#work` (the flagship heading, start of the case study and project sections), Experience `#experience`, About `#about`, Contact `#contact`, plus the Book a call button (Calendly). They fit inline down to 768px; at ≤767px the nav uses the `<details>` menu (panel at `top: 70px`), which also carries Resume. Hero: Book a call (filled button), Resume ↗ (text link), portrait + rotating review + "5.0 on Fiverr" (links to `#reviews`). On the case study page the nav links point back to the home sections (`home` prop). Book a call appears in the header, hero, alert story, process, contact and at the end of the case study page. Social links live in Contact and the footer, not the hero. A hash that targets a section containing a `<details>` opens it (`src/navigation.js`). If you add or reorder a numbered section, renumber the `number=` props, the case study eyebrow (hard-coded `01` in `CaseStudy.jsx`), and the Contact eyebrow (`08 / Let's talk` in `Contact.jsx`).
+Nav links (`navigation` array in `Navbar.jsx`): Work `#work` (the flagship heading, start of the case study and project sections), Experience `#experience`, About `#about`, Contact `#contact`, plus the Book a call button (Calendly). They fit inline down to 768px; at ≤767px the nav uses the `<details>` menu (panel at `top: 70px`), which also carries Resume. Hero: Book a call (filled button), Resume ↗ (text link), portrait + rotating review + five stars and "5.0 rating on Fiverr" (links to the Fiverr profile). On the case study page the nav links point back to the home sections (`home` prop). Book a call appears in the header, hero, alert story, process, contact and at the end of the case study page. Social links live in Contact and the footer, not the hero. A hash that targets a section containing a `<details>` opens it (`src/navigation.js`). If you add or reorder a numbered section, renumber the `number=` props, the case study eyebrow (hard-coded `01` in `CaseStudy.jsx`), and the Contact eyebrow (`08 / Let's talk` in `Contact.jsx`).
 
 ## 5. Adding a project card
 
@@ -227,9 +228,9 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 
 **Carousel:** `.carousel` (column: viewport, controls), `.carousel-viewport` (scroll-snap x mandatory, `scroll-snap-stop: always`, hidden scrollbar, focusable with accent focus ring, smooth scroll only under `prefers-reduced-motion: no-preference`), `.carousel-frame` (16:10, `#202023`), `figcaption` 13px muted, `.carousel-controls` hidden until `.is-ready`, `.carousel-button` 44×44 with the button border `#4a494e` / hover `#242327` / active `#29282d`, disabled at 0.35 opacity, counter in tabular numerals. A global `.visually-hidden` utility now exists. 
 
-**Hero:** fills the first screen exactly (`100svh`); the flagship starts below the fold. The glow must fade out on every side with no visible edge.
+**Hero:** fills the first screen exactly (`100svh`) and everything in it, rating included, must fit without scrolling at 1097×486, 1280×567, 1366×650, 1536×730 and 1440×900. Type and spacing follow the height (`svh`) as well as the width; the headline shrinks first and text stays ≥16px. The flagship starts below the fold. The glow must fade out on every side with no visible edge.
 
-**Hero reviews:** `.hero-reviews` (portrait 72px, 56px on phones | rotating review), `.hero-reviews-foot` ("5.0 on Fiverr" and the pause button). `.hero-wide` is the part of the subline dropped on phones to keep it on two lines.
+**Hero reviews:** `.hero-reviews` (portrait 72px, 56px on phones | rotating review, build work first), `.hero-reviews-foot` (`.rating` and the pause button). `.hero-wide` is the part of the subline dropped on phones to keep it on two lines.
 
 **Reviews + process:** `.review-grid` (3 columns; swipe row at ≤767px), `.review-card` (surface, 1px border). `.process-layout` (heading + button in a 320px left column, `.process-steps` on the right; ≤1023px heading and button share a row above the steps; ≤767px heading, steps as rows, full-width button), `.process-step` (1px top hairline, accent `.process-number`, h3 20px, 14px muted line). These two sections have no eyebrow and use reduced section padding so the page did not grow. `.experience-note` is the one-line footer of the experience list.
 
@@ -241,7 +242,7 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 
 **Web builds components:** `.web-grid` (3 columns), `.web-card` (a `.work-card`; the screenshot sits flush in `.work-visual`), `.web-frame-bar` (three dots + domain), `.web-shots` (fixed 16:10), `.web-loop` (hover video, fades in once playing), `.read-more-shot` (the second screenshot, inside Read more).
 
-**Stories:** `.story` (radios + CSS `:checked`; `is-live`, `is-playing`, `has-turn` set by `story.js`), `.story-highlight` / `.story-bar-highlight`. Flat drawings in site colours plus the icon-flow tints. `.for-engineers` (box inside Read more), `.engineering-grid`, `.work-card-wide`. **Case study page:** `.case-page`, `.case-head`, `.case-block`, `.case-shot`, `.case-stack`, `.case-features`, `.case-end`.
+**Stories:** `.story` (grid: `.story-stage` picture | `.story-side` with `.story-steps` and the toggle; one column at ≤767px). Radios + CSS `:checked`; `is-live`, `is-playing`, `has-turn` set by `story.js`. The active `.story-step` gets the surface fill, a 2px accent bar and the progress bar (the clock). The picture width is capped by the screen height so heading, picture and steps fit one laptop screen. `.story-highlight` / `.story-step-highlight` mark the FX safety check. Flat drawings in site colours plus the icon-flow tints. `.for-engineers` (box inside Read more), `.engineering-grid`, `.work-card-wide`. **Case study page:** `.case-page`, `.case-head`, `.case-block`, `.case-shot`, `.case-stack`, `.case-features`, `.case-end`.
 
 **Icon flows** (`IconFlow.jsx`, `.icon-flow`): Lucide icons (ISC, `src/icons.js`) in soft tinted circles, left to right with arrows, stacking into a vertical list with down arrows at ≤767px. **Fixed 4-colour palette by step type, consistent across the site** (owner-approved exception to the single-accent rule, 2026-12-11; muted tints, used only in icon flows): `input` (input/data) `--flow-input` `#8fb3d6`, `ai` (AI/logic) `--flow-ai` `#b79aee` (the accent), `people` `--flow-people` `#d6b47e`, `output` `--flow-output` `#86c2a0`. Circle = `color-mix(type 14%, --surface)` with a 1px 30% ring; the icon takes the type colour; labels 13px `--text` (12px in `.icon-flow-compact`), details 12px muted. A `gate: true` step gets a 1px outline ring, never a new colour. Never use these colours outside icon flows, and never pick a step's colour for looks: the type decides it. To add an icon, copy its node data from the `lucide-static` package into `src/icons.js`.
 
@@ -328,3 +329,4 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 - 2026-12-11: Flagship goes visual-first. Visible: title, a 15-word outcome, 3 chips (React, FastAPI, Supabase), the piece switcher (names only) with the devices, and the alert replay ending on Book a call. The diagram, piece details, screen notes (markers removed from the screenshots), stacks, features, hosting and facts moved into one Read more. Laptop still peeks into the first screen (172px at 1440×900, 56px at 1366×768).
 - 2026-12-24: Rating reads "5.0 on Fiverr" everywhere, no review count (hero, reviews heading, `llms.txt`, image alt, `og-image.png`). Fiverr links go to https://www.fiverr.com/engnr_saad.
 - 2026-12-24: Coherence pass (branch `coherence`). One type scale (14px minimum, 18px running text). Hero fills the first screen with the portrait beside a rotating verbatim review; the three client cards rotate too. Illustrated stories for the Black Rock alert ("From leak to help") and the FX agent (safety check highlighted), with `motion.js` allowing one mover at a time. Read more is ≤40 plain words plus For engineers. The full Black Rock case study moved to `/work/black-rock-electric/` (own meta, in the sitemap). Engineering: one picture and one line each; About: portrait and two sentences. Hydroponics gallery photos moved to `src/assets/projects/hydroponics`.
+- 2026-12-25: Hero sized by height as well as width (fits short laptops down to 1097×486). Rating is five stars + "5.0 rating on Fiverr", linked to the profile; build reviews lead the hero. Stories are two columns: picture left, clickable steps right. New `analytics.js` click tracking (needs Vercel Pro to be recorded).

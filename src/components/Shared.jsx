@@ -1,4 +1,5 @@
 import { site } from "../site";
+import { reviewSummary } from "../constants";
 
 export function Arrow({ diagonal = true }) {
   return (
@@ -54,6 +55,26 @@ export function SectionHeading({ number, title, label, children, id }) {
       <h2 id={id}>{title}</h2>
       {children && <p className="section-intro">{children}</p>}
     </header>
+  );
+}
+// The Fiverr rating, linked to the public profile. The stars are drawn as text,
+// so the words carry the meaning for screen readers.
+export function Rating() {
+  return (
+    <a
+      className="rating"
+      href={site.fiverr}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${reviewSummary.average} rating on ${reviewSummary.platform} (opens in a new tab)`}
+    >
+      <span className="stars" aria-hidden="true">
+        ★★★★★
+      </span>
+      <span className="rating-text">
+        {reviewSummary.average} rating on {reviewSummary.platform}
+      </span>
+    </a>
   );
 }
 // Pause / play for rotating reviews. src/rotator.js reveals it, so it never
