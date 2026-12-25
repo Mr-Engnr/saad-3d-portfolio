@@ -426,44 +426,44 @@ export const clientProjects = [
   },
 ];
 
-// 04 / Building now: the owner's own products in progress, max 3 cards.
-// Approved 2026-12-11; facts in docs-private/phase1-discovery-2026-12-11.md.
-// No links yet (none is launched). EIDOPHOR Voice: never show backend or
+// 04 / Building now: the owner's own products in progress, max 3 rows.
+// Text approved 2026-12-25, max 60 words each. `art` names a drawing in
+// BuildingArt.jsx. `url` ("Try it") only after the public site has been tested
+// logged out on desktop and phone. EIDOPHOR Voice: never show backend or
 // client data; any call animation shown must be labelled "Scripted demo".
 // EIDOPHOR Films: never use the reference image of a real brand's ad.
 export const buildingNow = [
   {
     name: "SiliconPrep",
-    status: "In testing",
-    line: "Interview prep for chip-design graduates in Pakistan, with a code lab and AI hints.",
-    flow: [
-      { icon: "code", type: "input", label: "Test code" },
-      { icon: "cpu", type: "ai", label: "Simulator" },
-      { icon: "sparkles", type: "ai", label: "AI hint" },
-      { icon: "graduation-cap", type: "people", label: "Graduate" },
-    ],
+    art: "quiz",
+    status: "Live pilot",
+    problem:
+      "Students applying for chip design training face an entry test and an interview, with little to prepare with.",
+    does: "Free practice that shows them their weak topics.",
+    works: "A 20-minute test with every answer explained, plus interview questions.",
+    next: "Reviewing every question, then sign-up and AI mock interviews.",
+    url: "https://siliconprep.vercel.app/",
   },
   {
     name: "EIDOPHOR Voice",
+    art: "call",
     status: "Prototype",
-    line: "An AI receptionist that answers trade businesses’ calls and hands urgent ones to a person.",
-    flow: [
-      { icon: "phone-incoming", type: "input", label: "Call" },
-      { icon: "audio-lines", type: "ai", label: "AI answers" },
-      { icon: "clipboard-list", type: "output", label: "Job details" },
-      { icon: "users", type: "people", label: "Your team" },
-    ],
+    problem: "Repair businesses lose jobs when nobody can pick up the phone.",
+    does: "An AI receptionist answers, takes the job details and flags emergencies for the team.",
+    works:
+      "The call rules and website are built and pass automated tests. No real calls yet.",
+    next: "Put it online and connect a phone number.",
   },
   {
     name: "EIDOPHOR Films",
+    art: "film",
     status: "Pre-launch",
-    line: "My AI ad studio: short product films for beauty and fragrance brands.",
-    flow: [
-      { icon: "pen-line", type: "input", label: "Brief" },
-      { icon: "wand-sparkles", type: "ai", label: "AI video" },
-      { icon: "clapperboard", type: "people", label: "Director’s edit" },
-      { icon: "film", type: "output", label: "Ad film" },
-    ],
+    problem:
+      "Small beauty brands need ad films but can’t always afford a full shoot.",
+    does: "Turns a brief into a short AI-made film for beauty and fragrance brands.",
+    works:
+      "Four sample films for made-up brands, and a website on a private test address.",
+    next: "Its own domain and public launch.",
   },
 ];
 

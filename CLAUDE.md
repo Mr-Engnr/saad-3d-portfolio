@@ -9,7 +9,7 @@ Personal portfolio (home page plus one case study page) for Rana Saad Safdar (AI
 - **Framework:** React 18 (authoring only), Vite 7, plain CSS (no Tailwind, no CSS modules, no UI library).
 - **Runtime deps:** `react`, `react-dom`. **Dev deps:** `vite`, `@vitejs/plugin-react`, `@types/react*`. No lint/test/format tooling is configured.
 - **Node:** `^20.19.0 || >=22.12.0`.
-- **Hosting:** Vercel (project `3-d-portfolio`, linked in the gitignored `.vercel/`). No `vercel.json`: Vercel uses the `build` script and serves `dist/`. Custom domain `saadsafdar.dev`. Vercel Web Analytics is loaded from `/_vercel/insights/script.js` in `index.html`. This 404s in local dev; that is expected.
+- **Hosting:** Vercel (project `3-d-portfolio`, linked in the gitignored `.vercel/`). No `vercel.json`: Vercel uses the `build` script and serves `dist/`. Custom domain `saadsafdar.dev`. Vercel Web Analytics is loaded from `/_vercel/insights/script.js` in `index.html`. This 404s in local dev; that is expected. Umami (`cloud.umami.is/script.js`, in `index.html`) records page views and the click events; its `data-domains` limits it to the live domain, so previews and local runs are never counted.
 
 | Task | Command |
 |---|---|
@@ -45,7 +45,7 @@ src/
   motion.js             One mover at a time: stories and rotators register here; only the visible one nearest the screen centre gets the turn
   story.js              Illustrated stories ([data-story]): plays the scenes once in view, pause / play again, click a step to pick a scene
   rotator.js            Rotating reviews ([data-rotator]): every 7s, soft fade, pause on hover/focus/button, still under reduced motion
-  analytics.js          Click tracking (Book a call, Resume, Fiverr, email) as Vercel custom events with the page section; recorded only on Vercel Pro
+  analytics.js          Click tracking (Book a call, Resume, Fiverr, email) as Umami events with the page section
   zoom.js               Tap-to-enlarge: turns a[data-zoom] screenshot links into a native <dialog> lightbox (link opens the image without JS)
   development.jsx       Dev-only createRoot render of <App/> (StrictMode)
   entry-server.jsx      render() via renderToString, used by the build prerender
@@ -65,7 +65,8 @@ src/
     AISystems.jsx       02 AI Systems: FX agent as an illustrated story, HealthPrep as a wide WorkCard
     Carousel.jsx        Static scroll-snap screenshot carousel (not rendered at the moment; kept for future galleries)
     WebBuilds.jsx       03 Web builds: three WorkCards (browser-frame screenshot, lightbox; second shot in Read more)
-    BuildingNow.jsx     04 Building now: max 3 small cards (status pill, name, one line, compact icon flow), no links
+    BuildingNow.jsx     04 Building now: max 3 full-width rows (picture | status, problem, what it does, works today, what’s next), alternating sides
+    BuildingArt.jsx     Drawings for the Building now rows
     IconFlow.jsx        Icon flow (left-to-right icon steps with arrows, vertical on phones) + Icon
     WorkCard.jsx        Visual-first project card (visual, title, one line, ≤3 chips, link) + ReadMore (<details>)
     Testimonials.jsx    Reviews (#reviews): three cards (`reviewCards`) that rotate together, only while on screen
@@ -120,7 +121,7 @@ Defined in `src/App.jsx`. The number in the heading eyebrow is hard-coded per co
 | — | How it works + Book a call | `#process` | `Process.jsx` | `processSteps`, `site.js` |
 | 02 | AI Systems (with the flagship, the proof for the hero's "repeat work") | `#ai-systems` (FX `#fx-trading-agent`) | `AISystems.jsx` | `fxTradingAgent`, `aiProducts` (published only) |
 | 03 | Web builds (three cards) | `#client-work` | `WebBuilds.jsx` | `clientProjects` |
-| 04 | Building now (own products in progress, max 3, no links) | `#building-now` | `BuildingNow.jsx` | `buildingNow` |
+| 04 | Building now (own products in progress, max 3 rows) | `#building-now` | `BuildingNow.jsx` | `buildingNow` |
 | 05 | Engineering Projects | `#technical-work` | `Works.jsx` | `projects` |
 | 06 | Experience | `#experience` | `Experience.jsx` | `experiences`, `experienceNote` |
 | 07 | About | `#about` | `About.jsx` | inline copy |
@@ -171,7 +172,7 @@ Every published product renders as a `WorkCard` in a 2-column grid (1 column at 
 
 ### A3. Building now (`buildingNow`, section 04)
 
-The owner's own products in progress: **max 3** cards (the component renders the first three). Fields: `name`, `status` (short pill, e.g. `"Prototype"`), `line` (one sentence), `flow` (compact icon flow). No links and no screenshots until a product launches. Approved list and facts: `docs-private/phase1-discovery-2026-12-11.md`. Rules: EIDOPHOR Voice never shows backend or client data, and any call animation shown must be labelled "Scripted demo"; EIDOPHOR Films never uses the reference image of a real brand's ad; projects not on the approved list stay out of tracked files (list in docs-private).
+The owner's own products in progress: **max 3** full-width rows, picture and text alternating sides (stacked on phones, picture first). Fields: `name`, `status` (short pill), `problem`, `does`, `works` (true today), `next` (**max 60 words together**, plain English), `art` (a key in `BuildingArt.jsx`), optional `url` ("Try it"; only once the public site has been tested logged out on desktop and phone). Each row fits one 1280×567 screen under the header. Text changes need owner approval. Approved list and facts: `docs-private/phase1-discovery-2026-12-11.md`. Rules: EIDOPHOR Voice never shows backend or client data, and any call animation shown must be labelled "Scripted demo"; EIDOPHOR Films never uses the reference image of a real brand's ad; projects not on the approved list stay out of tracked files (list in docs-private).
 
 ### B. Web build card (`clientProjects`, section 03)
 
@@ -244,9 +245,9 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 
 **Stories:** `.story` (grid: `.story-stage` picture | `.story-side` with `.story-steps` and the toggle; one column at ≤767px). Radios + CSS `:checked`; `is-live`, `is-playing`, `has-turn` set by `story.js`. The active `.story-step` gets the surface fill, a 2px accent bar and the progress bar (the clock). The picture width is capped by the screen height so heading, picture and steps fit one laptop screen. `.story-highlight` / `.story-step-highlight` mark the FX safety check. Flat drawings in site colours plus the icon-flow tints. `.for-engineers` (box inside Read more), `.engineering-grid`, `.work-card-wide`. **Case study page:** `.case-page`, `.case-head`, `.case-block`, `.case-shot`, `.case-stack`, `.case-features`, `.case-end`.
 
-**Icon flows** (`IconFlow.jsx`, `.icon-flow`): Lucide icons (ISC, `src/icons.js`) in soft tinted circles, left to right with arrows, stacking into a vertical list with down arrows at ≤767px. **Fixed 4-colour palette by step type, consistent across the site** (owner-approved exception to the single-accent rule, 2026-12-11; muted tints, used only in icon flows): `input` (input/data) `--flow-input` `#8fb3d6`, `ai` (AI/logic) `--flow-ai` `#b79aee` (the accent), `people` `--flow-people` `#d6b47e`, `output` `--flow-output` `#86c2a0`. Circle = `color-mix(type 14%, --surface)` with a 1px 30% ring; the icon takes the type colour; labels 13px `--text` (12px in `.icon-flow-compact`), details 12px muted. A `gate: true` step gets a 1px outline ring, never a new colour. Never use these colours outside icon flows, and never pick a step's colour for looks: the type decides it. To add an icon, copy its node data from the `lucide-static` package into `src/icons.js`.
+**Icon flows** (`IconFlow.jsx`, `.icon-flow`): Lucide icons (ISC, `src/icons.js`) in soft tinted circles, left to right with arrows, stacking into a vertical list with down arrows at ≤767px. **Fixed 4-colour palette by step type, consistent across the site** (owner-approved exception to the single-accent rule, 2026-12-11; muted tints, used only in icon flows): `input` (input/data) `--flow-input` `#8fb3d6`, `ai` (AI/logic) `--flow-ai` `#b79aee` (the accent), `people` `--flow-people` `#d6b47e`, `output` `--flow-output` `#86c2a0`. Circle = `color-mix(type 14%, --surface)` with a 1px 30% ring; the icon takes the type colour; labels and details use the type scale. A `gate: true` step gets a 1px outline ring, never a new colour. Never use these colours outside icon flows, and never pick a step's colour for looks: the type decides it. To add an icon, copy its node data from the `lucide-static` package into `src/icons.js`.
 
-**Cards:** `.work-grid` (2 columns, 1 at ≤1023px; cards line up at rest, size independently once a Read more opens), `.work-card` (surface, 1px border, radius 6px), `.work-visual` (`--bg` band for icon flows, flush for screenshots/photos), `.work-body` (h3 22px, `.work-outcome` 15px `#bdbcc2`, `.tags`, link), `.read-more` (native `<details>`, 44px summary pinned to the card bottom, label swaps Read more / Show less, chevron turns), `.read-more-body` / `.read-more-facts` / `.read-more-steps`, `.work-card-photo` (photo | copy). `.building-grid` / `.building-card` (3 small cards, 1 column at ≤1023px). `.status-badge` (11px accent text, 1px 45%-accent border, 3px radius, nowrap). `color-scheme: dark` is set on `:root`.
+**Cards:** `.work-grid` (2 columns, 1 at ≤1023px; cards line up at rest, size independently once a Read more opens), `.work-card` (surface, 1px border, radius 6px), `.work-visual` (`--bg` band for icon flows, flush for screenshots/photos), `.work-body` (h3 22px, `.work-outcome` 15px `#bdbcc2`, `.tags`, link), `.read-more` (native `<details>`, 44px summary pinned to the card bottom, label swaps Read more / Show less, chevron turns), `.read-more-body` / `.read-more-facts` / `.read-more-steps`, `.work-card-photo` (photo | copy). `.building-rows` / `.building-row` (`.building-picture` | `.building-copy` with `.building-facts`; even rows swap sides; one column at ≤767px). `.status-badge` (11px accent text, 1px 45%-accent border, 3px radius, nowrap). `color-scheme: dark` is set on `:root`.
 
 **Components/patterns:** `SectionHeading` (eyebrow + H2 + optional intro; optional `label` sets a short eyebrow so it does not repeat the H2, e.g. About), `ExternalLink` (always `target=_blank rel="noopener noreferrer"` with an "(opens in a new tab)" aria-label), `.button` / `.button-primary` / `.button-quiet` / `.button-small`, `.tags`, `.text-link`. Use `asset("images/…")` from `site.js` for public paths.
 
@@ -277,12 +278,12 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 | SusuKonnect | Fintech / Community savings | https://susukonnect.com/ |
 | AI InterConnect | AI / B2B growth | https://www.aiinterconnect.com/ |
 
-**Building now** (`buildingNow`, section 04, no links)
-| Project | Status pill | Flow |
+**Building now** (`buildingNow`, section 04)
+| Project | Status pill | Link |
 |---|---|---|
-| SiliconPrep | In testing | Test code → Simulator → AI hint → Graduate |
-| EIDOPHOR Voice | Prototype | Call → AI answers → Job details → Your team |
-| EIDOPHOR Films | Pre-launch | Brief → AI video → Director’s edit → Ad film |
+| SiliconPrep | Live pilot | https://siliconprep.vercel.app/ |
+| EIDOPHOR Voice | Prototype | none |
+| EIDOPHOR Films | Pre-launch | none |
 
 **Engineering Projects** (`projects`): Hydroponics (photo, no link), Fighter Jet CNN Classifier, Chicago Crime ETL Pipeline, End-to-End AWS Data Solution, Game Bidding Platform, Enterprise Network Architecture (drawings; links in the data).
 
@@ -330,3 +331,4 @@ Hard-coded supporting shades (not tokenized): image wells `#202023`, caption bar
 - 2026-12-24: Rating reads "5.0 on Fiverr" everywhere, no review count (hero, reviews heading, `llms.txt`, image alt, `og-image.png`). Fiverr links go to https://www.fiverr.com/engnr_saad.
 - 2026-12-24: Coherence pass (branch `coherence`). One type scale (14px minimum, 18px running text). Hero fills the first screen with the portrait beside a rotating verbatim review; the three client cards rotate too. Illustrated stories for the Black Rock alert ("From leak to help") and the FX agent (safety check highlighted), with `motion.js` allowing one mover at a time. Read more is ≤40 plain words plus For engineers. The full Black Rock case study moved to `/work/black-rock-electric/` (own meta, in the sitemap). Engineering: one picture and one line each; About: portrait and two sentences. Hydroponics gallery photos moved to `src/assets/projects/hydroponics`.
 - 2026-12-25: Hero sized by height as well as width (fits short laptops down to 1097×486). Rating is five stars + "5.0 rating on Fiverr", linked to the profile; build reviews lead the hero. Stories are two columns: picture left, clickable steps right. New `analytics.js` click tracking (needs Vercel Pro to be recorded).
+- 2026-12-25: Building now is three alternating picture-and-text rows (`BuildingArt.jsx`; status, problem, what it does, works today, what’s next); SiliconPrep is a live pilot with a "Try it" link. Click events go to Umami (live domain only); Vercel Analytics still counts page views. `icon-flow-compact` removed.

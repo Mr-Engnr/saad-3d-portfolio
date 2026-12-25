@@ -1,8 +1,8 @@
 // Click tracking for the links that matter: Book a call, Resume, Fiverr and
 // email. One listener covers every such link on every page; `where` is the part
-// of the page it was in. Sent as Vercel Web Analytics custom events, which are
-// only recorded on a Vercel Pro plan (Hobby counts page views only). No
-// cookies and nothing about the visitor is sent.
+// of the page it was in. Sent as Umami events (the script is in index.html and
+// only counts on the live domain). Page views also go to Vercel Web Analytics.
+// No cookies and nothing about the visitor is sent.
 import { site } from "./site";
 
 const TARGETS = [
@@ -26,7 +26,7 @@ export function initializeAnalytics() {
     const link = event.target.closest?.("a[href]");
     const match = link && TARGETS.find(([, test]) => test(link.href));
     if (!match) return;
-    window.va?.("event", { name: match[0], data: { where: placeOf(link) } });
+    window.umami?.track(match[0], { where: placeOf(link) });
   };
   document.addEventListener("click", onClick);
   document.addEventListener("auxclick", onClick); // middle click

@@ -9,7 +9,7 @@ const FADE_TARGETS = [
   ".launch-head",
   ".launch-details",
   ".work-card",
-  ".building-card",
+  ".building-row",
   ".engineering-card",
   ".fx-story-head",
   ".case-shot",

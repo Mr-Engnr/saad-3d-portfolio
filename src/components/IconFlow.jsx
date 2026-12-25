@@ -33,13 +33,13 @@ export function Icon({ name, size = 20 }) {
 
 // A left-to-right flow of icon steps joined by arrows; it stacks into a
 // vertical list on phones (CSS). Each step: { icon, label, type, detail?,
-// gate? }. `compact` is the smaller size used inside "Building now" cards.
+// gate? }.
 // The list is the accessible text: the label (and detail) are read in order,
 // the icons and arrows are decorative.
-export default function IconFlow({ steps, label, compact = false, className = "" }) {
+export default function IconFlow({ steps, label, className = "" }) {
   return (
     <ol
-      className={`icon-flow${compact ? " icon-flow-compact" : ""} ${className}`}
+      className={`icon-flow ${className}`}
       aria-label={label}
       style={{ "--flow-count": steps.length }}
     >
@@ -59,7 +59,7 @@ export default function IconFlow({ steps, label, compact = false, className = ""
               </span>
             )}
             <span className="flow-icon">
-              <Icon name={step.icon} size={compact ? 18 : 22} />
+              <Icon name={step.icon} size={22} />
             </span>
             <span className="flow-text">
               <span className="flow-label">{step.label}</span>
