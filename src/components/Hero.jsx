@@ -1,26 +1,22 @@
-import { Arrow } from "./Shared";
-import { reviews, reviewSummary } from "../constants";
-import { site, asset } from "../site";
+import { Arrow, Rating, RotatorToggle } from "./Shared";
+import { heroReviews, reviewSummary } from "../constants";
+import { asset, site } from "../site";
 
-// Centred hero: eyebrow, headline, subline, CTA row, trust line. Kept short so
-// the flagship title and the top of its laptop show in the first screen at
-// 1440x900 and 1366x768. The soft glow behind the headline is the page's only
-// gradient (.hero::before).
-const heroReview = reviews.find((review) => review.short);
-
+// The hero fills the first screen alone: headline, subline, two actions and
+// one review. The reviews share one grid cell, so the block keeps the height of
+// the longest one; src/rotator.js swaps them. Without it the first one stays.
 export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container hero-inner">
-        <p className="eyebrow hero-eyebrow">
-          Computer engineer <span aria-hidden="true">·</span> AI & Automation
-        </p>
         <h1 id="hero-title">
           AI that runs your <span>repeat work.</span>
         </h1>
         <p className="hero-description">
-          I build AI systems for founders: crew portals, live monitoring and AI
-          agents.
+          I build{" "}
+          {/* Left out on phones so the line stays within two rows at 20px. */}
+          <span className="hero-wide">AI systems for founders: </span>crew
+          portals, live monitoring and AI agents.
         </p>
         <div className="hero-ctas">
           <a
@@ -43,25 +39,39 @@ export default function Hero() {
             Resume <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div className="hero-trust">
-          <a className="hero-proof" href="#reviews">
-            <img
-              className="hero-portrait"
-              src={asset("images/portrait-320.webp")}
-              width="320"
-              height="320"
-              alt=""
-              decoding="async"
-            />
-            {reviewSummary.average} on {reviewSummary.platform}
-          </a>
-          <span className="hero-trust-dot" aria-hidden="true">
-            ·
-          </span>
-          <p className="hero-quote">
-            <q>{heroReview.short}</q>{" "}
-            <span className="hero-quote-by">{heroReview.name}</span>
-          </p>
+        <div
+          className="hero-reviews"
+          role="group"
+          aria-label={`Reviews from ${reviewSummary.platform}`}
+          data-rotator
+        >
+          <img
+            className="hero-portrait"
+            src={asset("images/portrait-320.webp")}
+            width="320"
+            height="320"
+            alt="Saad Safdar"
+            decoding="async"
+          />
+          <div className="rotator-stack">
+            {heroReviews.map((review, index) => (
+              <figure
+                className={`rotator-item${index === 0 ? " is-current" : ""}`}
+                key={review.quote}
+                aria-hidden={index === 0 ? undefined : true}
+                data-rotator-item={index}
+              >
+                <blockquote>
+                  <p>“{review.quote}”</p>
+                </blockquote>
+                <figcaption>{review.name}, Fiverr client</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="hero-reviews-foot">
+            <Rating />
+            <RotatorToggle />
+          </div>
         </div>
       </div>
     </section>

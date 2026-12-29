@@ -1,45 +1,48 @@
 import { aiProducts, fxTradingAgent } from "../constants";
 import { SectionHeading } from "./Shared";
 import IconFlow from "./IconFlow";
-import WorkCard from "./WorkCard";
+import Story from "./Story";
+import WorkCard, { ForEngineers, ReadMore } from "./WorkCard";
+import {
+  AiReads,
+  NewsBreaks,
+  Reviewed,
+  SafetyCheck,
+  TradePlaced,
+} from "./FxScenes";
 
-// FX agent (client work under NDA: no link, no numbers, no screenshots).
-function FxCard({ system }) {
+const FX_ART = [NewsBreaks, AiReads, SafetyCheck, TradePlaced, Reviewed];
+
+// FX agent (client work under NDA: no link, no numbers, no screenshots), told
+// as an illustrated story like the leak alert.
+function FxStory({ system }) {
   return (
-    <WorkCard
+    <article
+      className="fx-story"
       id={system.slug}
-      name={system.name}
-      outcome={system.outcome}
-      chips={system.chips}
-      visual={
-        <IconFlow steps={system.flow} label={`How ${system.name} works`} />
-      }
+      aria-labelledby={`${system.slug}-title`}
     >
-      <p>{system.summary}</p>
-      <dl className="read-more-facts">
-        <div>
-          <dt>Engagement</dt>
-          <dd>{system.engagement}</dd>
-        </div>
-        <div>
-          <dt>Role</dt>
-          <dd>{system.role}</dd>
-        </div>
-        <div>
-          <dt>Stack</dt>
-          <dd>{system.tags.join(" · ")}</dd>
-        </div>
-      </dl>
-      <h4>How an order moves</h4>
-      <ol className="read-more-steps">
-        {system.stages.map((stage) => (
-          <li key={stage.name}>
-            <strong>{stage.name}.</strong> {stage.detail}
-          </li>
-        ))}
-      </ol>
-      <p>{system.safetyNote}</p>
-    </WorkCard>
+      <header className="fx-story-head">
+        <h3 id={`${system.slug}-title`}>{system.name}</h3>
+        <p>{system.outcome}</p>
+      </header>
+      <Story
+        id="fx-story"
+        label={`How the ${system.name} works`}
+        scenes={system.scenes.map((scene, index) => ({
+          ...scene,
+          Art: FX_ART[index],
+        }))}
+      />
+      <div className="story-more">
+        <ReadMore name={system.name}>
+          <p>{system.plain}</p>
+          <ForEngineers stack={system.tags}>
+            <IconFlow steps={system.flow} label="The five stages of the agent" />
+          </ForEngineers>
+        </ReadMore>
+      </div>
+    </article>
   );
 }
 
@@ -51,48 +54,27 @@ function ProductCard({ product }) {
       outcome={product.outcome}
       chips={product.chips}
       url={product.url}
+      className="work-card-wide"
       visual={
         <IconFlow steps={product.flow} label={`How ${product.name} works`} />
       }
     >
-      <p>{product.description}</p>
-      {product.contribution && (
-        <dl className="read-more-facts">
-          <div>
-            <dt>My contribution</dt>
-            <dd>{product.contribution}</dd>
-          </div>
-        </dl>
-      )}
-      {product.highlights?.length > 0 && (
-        <>
-          <h4>Highlights</h4>
-          <ul>
-            {product.highlights.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </>
-      )}
-      {product.stack?.length > 0 && (
-        <>
-          <h4>Stack</h4>
-          <ul>
-            {product.stack.map((item) => (
-              <li key={item.name}>
-                {item.name}
-                {item.detail && <>: {item.detail}</>}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <p>{product.plain}</p>
+      <ForEngineers
+        stack={product.stack.map(({ name, detail }) =>
+          detail ? `${name} (${detail})` : name,
+        )}
+      >
+        <IconFlow
+          steps={product.engineerFlow}
+          label={`${product.name}, technical view`}
+        />
+      </ForEngineers>
     </WorkCard>
   );
 }
 
-// 02 / AI Systems: the FX agent and published AI products, one card each.
-// Every product needs `outcome` and `flow` (see CLAUDE.md §5 A2).
+// 02 / AI Systems: the FX story and one card per published AI product.
 export default function AISystems() {
   const products = aiProducts.filter((product) => product.published);
   return (
@@ -102,12 +84,10 @@ export default function AISystems() {
           AI agents I’ve built, including a trading system delivered for a
           paying client.
         </SectionHeading>
-        <div className="work-grid">
-          <FxCard system={fxTradingAgent} />
-          {products.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </div>
+        <FxStory system={fxTradingAgent} />
+        {products.map((product) => (
+          <ProductCard key={product.slug} product={product} />
+        ))}
       </div>
     </section>
   );

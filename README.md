@@ -1,6 +1,6 @@
 # Rana Saad Safdar — Portfolio V2
 
-A minimal, client-first portfolio authored with React, Vite, and CSS. Production builds include static HTML and a small native-menu enhancement. React runs during development and build time only; it is not shipped to visitors. Content and navigation also work without JavaScript. No WebGL or animation library is used.
+A minimal, client-first portfolio authored with React, Vite, and CSS. Production builds include static HTML and small plain-DOM scripts. React runs during development and build time only; it is not shipped to visitors. Content and navigation also work without JavaScript. No WebGL or animation library is used.
 
 ## Local development
 
@@ -25,7 +25,7 @@ The preview path follows the production URL in `src/site.js`. With the current p
 ## Content
 
 - `src/site.js`: name, production URL, email, GitHub, optional LinkedIn and resume.
-- `src/constants/index.js`: AI systems and products, web builds, automation and engineering projects, and experience.
+- `src/constants/index.js`: AI systems and products, web builds, reviews and engineering projects, and experience.
 - `docs-private/` (gitignored, local only): project facts, client content rules, and image provenance. The repository is public, so client-private details stay there.
 - `src/components/`: page sections.
 - `src/index.css`: responsive layout and design tokens.
@@ -36,15 +36,15 @@ The production URL is the custom domain https://saadsafdar.dev/, configured in `
 
 Client screenshots were captured from their public websites for this portfolio. Descriptions identify the products; they do not claim an unverified technology stack, responsibility, or business outcome. Update screenshots and descriptions when those sites change.
 
-The Hydroponics project is published first in Engineering Projects. Its native Project details disclosure includes the prototype, architecture, hardware, and dashboard photographs. Image provenance is documented in src/assets/projects/hydroponics/README.md.
+The Hydroponics project shows one photo; its other photos are kept, unshipped, in src/assets/projects/hydroponics, with their provenance.
 
 ## Build and SEO
 
-`npm run build` builds the client bundle and prerenders the full React page. Metadata and JSON-LD derive from `src/site.js`. The build regenerates `public/robots.txt` and `public/sitemap.xml` from the same URL. If hosting under a path, publish robots.txt at the origin root as well where hosting permits.
+`npm run build` builds the client bundle and prerenders the home page and the Black Rock case study page (`/work/black-rock-electric/`). Metadata and JSON-LD derive from `src/site.js`. The build regenerates `public/robots.txt` and `public/sitemap.xml` from the same URL. If hosting under a path, publish robots.txt at the origin root as well where hosting permits.
 
 The production artifact is `dist/`. The old tracked `docs/` build and unused assets are preserved under `archive/legacy/`, outside the production build. The site is live at https://saadsafdar.dev/ on Vercel, which builds with `npm run build` and serves `dist/`.
 
-Images use local WebP variants, fixed dimensions, and lazy loading. Inter is self-hosted with its OFL license. The hero has no image dependency. Reduced-motion preferences disable transitions and smooth scrolling.
+Images use local WebP variants, fixed dimensions, and lazy loading. Inter is self-hosted with its OFL license. Reduced-motion preferences disable transitions and smooth scrolling.
 
 Contact uses a mailto link to the email already documented in this repository; no EmailJS configuration is used or bundled. Existing private environment files remain local.
 

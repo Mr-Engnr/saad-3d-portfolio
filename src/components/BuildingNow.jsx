@@ -1,10 +1,17 @@
 import { buildingNow } from "../constants";
-import { SectionHeading } from "./Shared";
-import IconFlow from "./IconFlow";
+import { ExternalLink, SectionHeading } from "./Shared";
+import BuildingArt from "./BuildingArt";
 
-// 04 / Building now: small cards for the owner's own products in progress.
-// Each is a status pill, a name, one line and one visual (a compact icon
-// flow). No links until a product launches.
+const FACTS = [
+  ["problem", "The problem"],
+  ["does", "What it does"],
+  ["works", "Works today"],
+  ["next", "What’s next"],
+];
+
+// 04 / Building now: one full-width row per product of the owner's own, picture
+// on one side and text on the other, alternating. A product gets a "Try it"
+// link (`url`) only once its public site has been tested.
 export default function BuildingNow() {
   return (
     <section
@@ -14,20 +21,32 @@ export default function BuildingNow() {
     >
       <div className="container">
         <SectionHeading number="04" title="Building now" id="building-title">
-          My own products in progress. None is launched yet.
+          My own products in progress.
         </SectionHeading>
-        <ul className="building-grid">
+        <ul className="building-rows">
           {buildingNow.slice(0, 3).map((item) => (
-            <li className="building-card" key={item.name}>
-              <IconFlow
-                steps={item.flow}
-                label={`How ${item.name} works`}
-                compact
-              />
+            <li className="building-row" key={item.name}>
+              <div className="building-picture">
+                <BuildingArt name={item.art} />
+              </div>
               <div className="building-copy">
-                <p className="status-badge">{item.status}</p>
-                <h3>{item.name}</h3>
-                <p>{item.line}</p>
+                <div className="building-head">
+                  <h3>{item.name}</h3>
+                  <p className="status-badge">{item.status}</p>
+                </div>
+                <dl className="building-facts">
+                  {FACTS.map(([key, label]) => (
+                    <div key={key}>
+                      <dt>{label}</dt>
+                      <dd>{item[key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {item.url && (
+                  <ExternalLink href={item.url} label={`Try it: ${item.name}`}>
+                    Try it
+                  </ExternalLink>
+                )}
               </div>
             </li>
           ))}

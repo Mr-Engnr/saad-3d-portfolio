@@ -1,7 +1,7 @@
 # Hydroponics image provenance
 
 All source images were found in D:/FYP and inspected before use.
-Optimized WebP copies are in public/images/hydroponics. Originals were not modified.
+The published photo (prototype) is in public/images/hydroponics; the other optimized WebP copies are kept in this folder and are not shipped. Originals were not modified.
 
 - IMG_5333.jpeg -> prototype.webp and prototype-400.webp: lead card photograph.
 - IMG_5399.jpeg -> exhibition.webp: physical prototype detail.
