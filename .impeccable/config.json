@@ -28,6 +28,15 @@
         ],
         "createdAt": "2026-12-10T20:47:38.193Z",
         "reason": "CLAUDE.md §6 Hero glow: .hero::before 17% lavender radial is the page's one sanctioned gradient; the OG template mirrors it"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-29T23:09:49.549Z",
+        "reason": "Documented design in CLAUDE.md §6: active .story-step and selected .map-piece use a 2px lavender inset bar; not user-confirmed in this session"
       }
     ]
   }
